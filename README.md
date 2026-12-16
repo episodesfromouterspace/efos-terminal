@@ -2,13 +2,13 @@
 
 A generative drum, bass and synth instrument for the Ableton Move, as a module for [Schwung](https://github.com/charlesvestal/schwung). Eight tracks write their own rhythms, melodies and sounds; you steer, mutate, record and perform them. EFOS Terminal takes over the whole Move (screen, pads, knobs and buttons).
 
-**Version 1.0.0** (16 December 2026), the first public release.
+**Version 1.0.1** (16 December 2026).
 
 ## Install
 
 1. Install Schwung on your Move.
 2. Open the Schwung Manager in a browser on the same network: <http://move.local:7700>.
-3. **Install Custom Module > From Tarball** and pick `efos-module-1.0.0.tar.gz` from this repository.
+3. **Install Custom Module > From Tarball** and pick `efos-module-1.0.1.tar.gz` from this repository.
 4. Start **EFOS Terminal** from Schwung's overtake modules.
 
 Installing a newer tarball later updates EFOS; your presets and settings stay.
