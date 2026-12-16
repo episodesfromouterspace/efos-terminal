@@ -2,6 +2,11 @@
 
 All notable changes to EFOS Terminal are listed here, newest first. The latest build is always in [`latest/`](latest/).
 
+## 1.0.2 - 2026-12-16
+
+### Changed
+- Text that does not fit on the screen now scrolls as a marquee: the hint line, toasts, the value of the touched knob and the picked row of a list. No sound changes.
+
 ## 1.0.1 - 2026-12-16
 
 ### Changed
