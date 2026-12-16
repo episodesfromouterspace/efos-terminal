@@ -4,6 +4,16 @@ A generative drum, bass and synth instrument for the Ableton Move, as a module f
 
 **Version 1.0.2** (16 December 2026).
 
+## Highlights
+
+- **Drums, bass and synths** with a pile of engines, all calculated by EFOS's own C engine. No samples needed.
+- **Generative rhythms**: Euclidean patterns plus extra rhythm algorithms (interval, double, hemiola, phrase, Markov).
+- **Mutate and evolve**: randomise, or let it drift slowly over many bars (EVOLVE).
+- **Arpeggiator, trig conditions** and its own sequencer, with presets.
+- **Sends and FX** on the Move's own controls, including dirty BBD and freaky delays.
+- **Performance pages** for playing it live.
+- **Sampler, granular and radio engines**: load your own WAV/.sfz files if you like.
+
 ## Install
 
 1. Install Schwung on your Move.
