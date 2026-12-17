@@ -25,8 +25,8 @@ Installing a newer tarball later updates EFOS; your presets and settings stay.
 
 ## Documents
 
-- [`latest/EFOS-Terminal-quickstart.pdf`](latest/EFOS-Terminal-quickstart.pdf): two pages, enough to start playing.
-- [`latest/EFOS-Terminal-manual.pdf`](latest/EFOS-Terminal-manual.pdf): the full manual.
+- [`latest/EFOS-Terminal-quickstart-1.0.2.pdf`](latest/EFOS-Terminal-quickstart-1.0.2.pdf): two pages, enough to start playing.
+- [`latest/EFOS-Terminal-manual-1.0.2.pdf`](latest/EFOS-Terminal-manual-1.0.2.pdf): the full manual.
 
 ## Audio files
 
