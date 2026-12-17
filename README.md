@@ -1,5 +1,7 @@
 # EFOS Terminal
 
+**[Overview: what it is, all links, all engines](EFOS-Terminal-Overview.md)**
+
 A generative drum, bass and synth instrument for the Ableton Move, as a module for [Schwung](https://github.com/charlesvestal/schwung). Eight tracks write their own rhythms, melodies and sounds; you steer, mutate, record and perform them. EFOS Terminal takes over the whole Move (screen, pads, knobs and buttons).
 
 **Version 1.0.2** (16 December 2026).
