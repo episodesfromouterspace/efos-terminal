@@ -2,7 +2,8 @@ name: Release
 
 # Publishes a GitHub Release automatically whenever release.json or latest/
 # changes on main. The release tag is v<version> from release.json and the
-# asset is latest/efos-module-<version>.tar.gz, uploaded as efos-module.tar.gz.
+# module asset is latest/efos-module-<version>.tar.gz, uploaded as efos-module.tar.gz.
+# Every PDF in latest/ is uploaded as an extra asset under its own name.
 
 on:
   push:
@@ -29,6 +30,7 @@ jobs:
           test -f "$src" || { echo "missing $src"; exit 1; }
           mkdir -p dist
           cp "$src" dist/efos-module.tar.gz
+          cp latest/*.pdf dist/
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Create or update release
@@ -37,9 +39,9 @@ jobs:
         run: |
           tag="v${{ steps.v.outputs.version }}"
           if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" dist/efos-module.tar.gz --clobber
+            gh release upload "$tag" dist/efos-module.tar.gz dist/*.pdf --clobber
           else
-            gh release create "$tag" dist/efos-module.tar.gz \
+            gh release create "$tag" dist/efos-module.tar.gz dist/*.pdf \
               --title "$tag" --target "$GITHUB_SHA" \
               --notes "EFOS Terminal ${{ steps.v.outputs.version }}. See CHANGELOG.md."
           fi
