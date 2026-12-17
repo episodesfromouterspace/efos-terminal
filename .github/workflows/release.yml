@@ -3,7 +3,10 @@ name: Release
 # Publishes a GitHub Release automatically whenever release.json or latest/
 # changes on main. The release tag is v<version> from release.json and the
 # module asset is latest/efos-module-<version>.tar.gz, uploaded as efos-module.tar.gz.
-# Every PDF in latest/ is uploaded as an extra asset under its own name.
+# Every PDF in latest/ is uploaded as an extra asset under its own name
+# (EFOS-Terminal-<Type>-<version>.pdf). Assets of the release that are not
+# part of the current set are deleted, so the release never keeps old or
+# duplicate files.
 
 on:
   push:
@@ -45,3 +48,13 @@ jobs:
               --title "$tag" --target "$GITHUB_SHA" \
               --notes "EFOS Terminal ${{ steps.v.outputs.version }}. See CHANGELOG.md."
           fi
+
+      - name: Remove stale release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${{ steps.v.outputs.version }}"
+          keep=$(ls dist)
+          gh release view "$tag" --json assets --jq '.assets[].name' | while read -r name; do
+            echo "$keep" | grep -qxF "$name" || { echo "deleting $name"; gh release delete-asset "$tag" "$name" -y; }
+          done

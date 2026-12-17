@@ -6,6 +6,7 @@ All notable changes to EFOS Terminal are listed here, newest first. The latest b
 
 ### Added
 - Two showcase PDFs (Arsenal and All Engines) in `latest/`. All PDFs (manual, quickstart, both showcases) are now also attached to the GitHub Release as separate files.
+- All documents follow one naming scheme, `EFOS-Terminal-<Type>-<version>.pdf` (Manual, Quickstart, Arsenal, All-Engines), with exactly one file per document in `latest/` and in the release. The module stays `efos-module.tar.gz` in the release.
 
 ### Changed
 - Text that does not fit on the screen now scrolls as a marquee: the hint line, toasts, the value of the touched knob and the picked row of a list. No sound changes.
