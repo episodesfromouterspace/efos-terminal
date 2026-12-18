@@ -1,0 +1,22 @@
+{
+  "id": "efos",
+  "name": "EFOS Terminal",
+  "abbrev": "EFOS",
+  "version": "1.0.10",
+  "description": "EFOS Terminal: 8-track percussion synth with its own sequencer, sends and performance pages",
+  "author": "screechpowers",
+  "ui": "ui.js",
+  "dsp": "dsp.so",
+  "api_version": 2,
+  "component_type": "overtake",
+  "capabilities": {
+    "audio_out": true,
+    "midi_in": true,
+    "midi_out": true,
+    "raw_midi": true,
+    "suspend_keeps_js": true,
+    "suspend_self_managed": true,
+    "audio_in": true,
+    "wants_sysex": true
+  }
+}

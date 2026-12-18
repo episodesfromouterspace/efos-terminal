@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>EFOS MIRROR</title>
+<style>html,body{margin:0;height:100%;background:#000;color:#888;font:14px monospace}</style>
+</head>
+<body>
+<p id="msg" style="padding:16px">loading mirror...</p>
+<script>
+/* EFOS mirror: served by Schwung from the EFOS module folder. Schwung's /mirror may not be framed
+   (X-Frame-Options: DENY), so its page is fetched and written into this one (same origin), then patched:
+   the screen as wide as the Move below it, double tap = fullscreen on / off, and the phone stays awake. */
+(async () => {
+  const vid = new URL('nosleep.mp4', location.href).href;
+  let html;
+  try { const r = await fetch('/mirror', { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); html = await r.text(); }
+  catch (e) { document.getElementById('msg').textContent = 'mirror not reachable: ' + e.message; return; }
+  const add = '<script>(' + efos.toString() + ')(' + JSON.stringify(vid) + ');<\/script>';
+  html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + '<base href="/mirror">') : '<base href="/mirror">' + html;
+  html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, add + '</body>') : html + add;
+  document.open(); document.write(html); document.close();
+})();
+function efos(vid) {
+  const d = document, v = d.createElement('video');
+  v.src = vid; v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
+  v.style.cssText = 'position:fixed;right:0;bottom:0;width:8px;height:8px;opacity:0.01;pointer-events:none;z-index:9999';   /* iOS only keeps a video that is (just) on screen awake */
+  v.addEventListener('pause', () => { if (!d.hidden) setTimeout(awake, 300); });   /* iOS pauses it now and then: start again */
+  setInterval(() => { if (!d.hidden) awake(); }, 5000);
+  /* keep the screen on: Wake Lock where the browser allows it (https only), else a hidden looping video (the idea of NoSleep.js, MIT) */
+  let lock = null;
+  async function awake() {
+    try { if (navigator.wakeLock && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); return; } } catch (e) {}
+    try { if (v.paused) await v.play(); } catch (e) {}
+  }
+  d.addEventListener('visibilitychange', () => { if (!d.hidden) { lock = null; awake(); } });
+  ['pointerdown', 'touchstart', 'click'].forEach(ev => d.addEventListener(ev, awake, { capture: true, passive: true }));
+  function patch() {
+    if (d.__efos) return;
+    const h = d.getElementById('hero'), dev = d.getElementById('device'); if (!h || !d.body) return;
+    d.__efos = 1;
+    d.body.appendChild(v);
+    const st = d.createElement('style');
+    st.textContent = '#hero{max-width:' + (dev ? '920px' : '100%') + '!important;touch-action:manipulation}';
+    d.head.appendChild(st);
+    let last = 0;
+    d.addEventListener('click', e => {
+      if (e.target !== h && !h.contains(e.target)) return;
+      e.stopImmediatePropagation(); e.preventDefault();
+      const t = Date.now();
+      if (t - last < 400) { d.body.classList.toggle('fs'); last = 0; } else last = t;
+    }, true);
+    if (h.title) h.title = 'Double tap: fullscreen on / off';
+  }
+  d.addEventListener('DOMContentLoaded', patch);
+  const iv = setInterval(() => { patch(); if (d.__efos) clearInterval(iv); }, 300);
+}
+</script>
+</body>
+</html>
