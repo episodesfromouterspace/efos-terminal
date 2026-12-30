@@ -1,4 +1,4 @@
-/* EFOS GRAINBRAIN: engine 25, a granular sampler for the TEXTURE group.
+/* EFOS GRAINBRAIN: engine 25 (Lef 10 dec), a granular sampler for the TEXTURE group.
  * The source is the track's own sample buffer (sm_buf, loaded with LOAD or recorded with REC, the SAMPLE machinery of
  * efs_sample.h). Grains of SIZE (5 ms .. 500 ms) start DENS times a second (1 .. 200 / s) while the envelope runs,
  * HEADS (1 .. 4) playheads are spread evenly over the sample, SPREAD apart (also in the stereo field); POS is where the

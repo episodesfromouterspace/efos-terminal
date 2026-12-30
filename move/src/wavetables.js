@@ -1,5 +1,5 @@
 
-/* ---------- WAVETABLE / WT DRUM: WAV files as tables ----------
+/* ---------- WAVETABLE / WT DRUM: WAV files as tables (Lef 20 nov) ----------
  * File work only here, in the UI process (Schwung rule); the DSP gets finished frames (move/dsp/efos_plugin.c wtb / wtd / wte / wtx).
  *  - At start the whole list is read: first the Wavetables folder, then every other WAV of the Samples folder (subfolders too).
  *  - A table is loaded only when a track picks it (RAM): into a free core slot (4..18) and a free part of the core's 1024-frame pool;
@@ -9,7 +9,7 @@
  *  - Until a table is in the core, the track plays SIN>SAW. */
 const WT_DIR = SM_LIB + '/Wavetables', WT_FN = 2048, WT_POOL = 1024, WT_MAXFR = 256, WT_WAIT = 300;
 /* have: name -> {slot, off, frames, used}; req: name -> time it was asked for. A table loads only when a track still uses it
-   WT_WAIT ms after it was asked for, so turning TBL past names loads nothing on the way */
+   WT_WAIT ms after it was asked for, so turning TBL past names loads nothing on the way (Lef 20 nov) */
 const _wt = { path: new Map(), have: new Map(), req: new Map(), job: null, listed: false, bad: new Set() };
 function _wtList() {
   const out = [], seen = new Set();
@@ -22,7 +22,7 @@ function _wtList() {
     if (depth < 4) for (const n of names) if (!/\.wav$/i.test(n) && dir + '/' + n !== skip && _isDir(dir + '/' + n)) walk(dir + '/' + n, depth + 1, skip);
   };
   walk(WT_DIR, 0, null);                 /* the Wavetables folder first */
-  walk(SM_LIB, 0, WT_DIR);               /* then any WAV of the Samples folder */
+  walk(SM_LIB, 0, WT_DIR);               /* then any WAV of the Samples folder (Lef 20 nov) */
   return out;
 }
 /* the frame size from Serum's 'clm ' chunk ("<!>2048 ..."), or 0 */

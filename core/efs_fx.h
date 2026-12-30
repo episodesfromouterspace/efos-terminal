@@ -11,8 +11,8 @@
 #define DL_BUF 131072           /* master delay, ~2.7 s at 48 kHz */
 
 enum { FX_FILTER, FX_DRIVE, FX_CRUSH, FX_RING, FX_RESO, FX_DELAY, FX_GRAIN, FX_OFF, FX_SPRING,   /* FX_OFF: the slot passes the sound through */
-       /* GRID FX LIBRARY: Airwindows (efs_aw.h), then PHASER and FLANGER from the send code, WIDE and ENSMBL (stereo, own code) */
-       FX_MAXIM, FX_DENSE, FX_TUBE, FX_SPIRAL, FX_FOLD, FX_TAPE, FX_PRESS, FX_HUGE, FX_PHASER, FX_FLANGER, FX_WIDE, FX_ENSMBL, FX_TANK, FX_OTT, FX_NEBULA, FX_ECHO, FX_VOCODER, FX_AUTOTUNE, FX_BBD, FX_FREAK, FX_TYPES };   /* VOCODER, AUTOTUNE */   /* FX_ECHO = TP.DLY: a tape delay on the clock, the send TAPE's loop */   /* FX_NEBULA: the Clouds of GRAIN with the NEBULA engine's ALGO */
+       /* GRID FX LIBRARY (Lef 20 nov): Airwindows (efs_aw.h), then PHASER and FLANGER from the send code, WIDE and ENSMBL (stereo, own code) */
+       FX_MAXIM, FX_DENSE, FX_TUBE, FX_SPIRAL, FX_FOLD, FX_TAPE, FX_PRESS, FX_HUGE, FX_PHASER, FX_FLANGER, FX_WIDE, FX_ENSMBL, FX_TANK, FX_OTT, FX_NEBULA, FX_ECHO, FX_VOCODER, FX_AUTOTUNE, FX_BBD, FX_FREAK, FX_TYPES };   /* VOCODER, AUTOTUNE (Lef 3 dec, efs_vt.h) */   /* FX_ECHO = TP.DLY (Lef 24 nov): a tape delay on the clock, the send TAPE's loop */   /* FX_NEBULA (Lef 24 nov): the Clouds of GRAIN with the NEBULA engine's ALGO */
 #define FX_STEREO(t) ((t) == FX_GRAIN || (t) == FX_NEBULA || (t) == FX_SPRING || (t) == FX_PHASER || (t) == FX_FLANGER || (t) == FX_WIDE || (t) == FX_ENSMBL)   /* these make width (side) */
 #define GR_FREEZE 0.97f         /* GRAIN: FEEDBACK above this is FREEZE */
 
@@ -51,7 +51,7 @@ static inline float buf_read(const float *b, int w, float d, int mask) {
 #include "efs_tank.h"
 #include "efs_aw.h"
 
-/* ---------- OTT: three-band upward + downward compressor ----------
+/* ---------- OTT: three-band upward + downward compressor (Lef 22 nov) ----------
  * After TinyHouse's processCompMulti (BSD-3, (c) 2026 Mathew Taylor; its own code, not one of its Vital ports): Linkwitz-Riley
  * crossovers at 120 Hz and 2.4 kHz (the low crossover's phase on the high band, so the bands sum flat), per band an rms detector (20 ms),
  * a downward soft-knee curve above the threshold and an upward one below a floor 11 dB under it, capped at +12 dB, smoothed in dB.
@@ -160,16 +160,16 @@ static void fx_update(Fx *x, float rate, float step_s) {
         x->fold = x->b;
         svf_set(&x->f, 60.f * efs_exp2(x->c * 7.64f), 0.663f, rate);   /* bell EQ after the drive: 60 Hz..12 kHz, Q about 1.4 */
         x->eqa = efs_exp2((x->eqg - 0.5f) * 24.f * 0.1661f) - 1.f;    /* -12..+12 dB */
-        x->mix = x->d;                                       /* MIX on the slot's last knob */
+        x->mix = x->d;                                       /* MIX on the slot's last knob (Lef 15 nov) */
         break;
     case FX_CRUSH:
-        /* knobs FILTER BITS RATE: FILTER sits first on the knobs but works after the crush */
+        /* knobs FILTER BITS RATE (Lef 15 nov): FILTER sits first on the knobs but works after the crush */
         x->levels = efs_exp2(1.f + (1.f - x->b) * 15.f);     /* 2^16..2 levels */
         x->len = efs_exp2(x->c * 6.f);                       /* hold 1..64 samples */
         if (x->a < 0.47f) { x->bits_on = 1; svf_set(&x->f, 20000.f * efs_exp2(-(0.47f - x->a) / 0.47f * 7.6f), 0.35f, rate); }   /* low-pass < open > high-pass */
         else if (x->a > 0.53f) { x->bits_on = 2; svf_set(&x->f, 20.f * efs_exp2((x->a - 0.53f) / 0.47f * 8.6f), 0.35f, rate); }
         else x->bits_on = 0;
-        x->mix = x->d;                                       /* no MIX knob: the page sends it full, only MIX.1 / MIX.2 modulation moves it */
+        x->mix = x->d;                                       /* no MIX knob: the page sends it full, only MIX.1 / MIX.2 modulation moves it (Lef 15 nov) */
         break;
     case FX_RING:
         x->phinc = 1.f * efs_exp2(x->a * 12.3f) / rate;      /* 1 Hz..5 kHz */
@@ -213,7 +213,7 @@ static void fx_update(Fx *x, float rate, float step_s) {
             svf_set(&x->f2, fk > 0.53f ? 20.f * efs_exp2((fk - 0.53f) / 0.47f * 7.6f) : 20.f, 0.3f, rate); }
         x->mix = x->d;
         break; }
-    case FX_BBD: {   /* TIME FDBK GRIT MIX; Shift + FDBK = LFO.D. A bucket-brigade delay (4096 stages): the clock sets both the time and the bandwidth */
+    case FX_BBD: {   /* TIME FDBK GRIT MIX; Shift + FDBK = LFO.D. A bucket-brigade delay (4096 stages): the clock sets both the time and the bandwidth (Lef 15 dec) */
         float T = 0.015f * efs_exp2(x->a * 5.06f);                           /* 15 ms .. 500 ms */
         x->len = efs_clamp(T * rate, 8.f, (float)(FX_BUF - 600));
         x->fbk = x->b * 1.08f;                                               /* above 1 runs away, held by the tanh in the loop */
@@ -225,7 +225,7 @@ static void fx_update(Fx *x, float rate, float step_s) {
         x->phinc = 0.37f / rate; x->winc2 = x->center / rate;
         x->mix = x->d;
         break; }
-    case FX_FREAK: {   /* TIME FDBK CHAOS MIX; Shift: SYNC MOD RESO. Two taps through two resonators, an internal LFO pair and a logistic-map chaos source */
+    case FX_FREAK: {   /* TIME FDBK CHAOS MIX; Shift: SYNC MOD RESO. Two taps through two resonators, an internal LFO pair and a logistic-map chaos source (Lef 15 dec) */
         int i = (int)(x->a * 8.f); if (i > 7) i = 7;
         float tf = 0.025f * efs_exp2(x->a * 5.4f) * rate;                    /* free: 25 ms .. 1 s */
         float ts = DELAY_STEPS[i] * step_s * rate;                           /* synced: 1/32 .. 1/2 bar, on the clock */
@@ -275,7 +275,7 @@ static void fx_update(Fx *x, float rate, float step_s) {
     case FX_WIDE:                                                         /* WIDTH, TIME (1..30 ms), LOW.C: below it the sound stays in the middle */
         x->width = x->a * 1.5f; x->len = (0.001f + x->b * x->b * 0.029f) * rate;
         x->tc = onepole_c(40.f * efs_exp2(x->c * 4.3f), rate); x->mix = 1.f; break;
-    case FX_TANK:                                                         /* TANK (efs_tank.h): DRIVE FREQ HARM MIX; Shift: RESO GRIT ENV FDBK */
+    case FX_TANK:                                                         /* TANK (efs_tank.h): DRIVE FREQ HARM MIX; Shift: RESO GRIT ENV FDBK (Lef 22 nov) */
         tk_set(&x->aw->tank, x->a, x->pos, efs_clamp(x->pos + 0.02f, 0.f, 1.f), x->c, 0.5f, 0.3f, 0.5f, x->tex, x->frz, 0.5f, 0.f, 0.25f, 0.f, 0.f, 0.f);
         x->center = 30.f * efs_exp2(x->b * 8.6f); x->aw->tank.fbhz = x->center;   /* the feedback band sits on FREQ */
         x->depth = (x->rev - 0.5f) * 2.f;                                 /* ENV: -1 .. 1, the middle = off */
@@ -308,7 +308,7 @@ static inline float fx_tick(Fx *x, float in_) {
             x->hold = (float)(int)(in * x->levels * 0.5f) / (x->levels * 0.5f);
         }
         y = x->hold;
-        if (x->bits_on) { float hp, lp = svf_tick(&x->f, y - in, 0, &hp); y = in + (x->bits_on == 1 ? lp : hp); }   /* FILTER only on what the crush adds; the clean sound stays */
+        if (x->bits_on) { float hp, lp = svf_tick(&x->f, y - in, 0, &hp); y = in + (x->bits_on == 1 ? lp : hp); }   /* FILTER only on what the crush adds; the clean sound stays (Lef 15 nov) */
         break;
     case FX_RING: {
         float car = efs_sin2pi(x->ph);
@@ -328,7 +328,7 @@ static inline float fx_tick(Fx *x, float in_) {
         x->cnt += (x->len - x->cnt) * 0.0002f;                    /* a new TIME glides, as tape speeding up or down */
         x->ph += x->phinc; if (x->ph >= 1.f) x->ph -= 1.f;
         x->wph2 += x->winc2; if (x->wph2 >= 1.f) x->wph2 -= 1.f;
-        float m = (0.06f + x->ewow) * x->rate;                    /* always a little wow and flutter: the analog vibe */
+        float m = (0.06f + x->ewow) * x->rate;                    /* always a little wow and flutter: the analog vibe (Lef 24 nov) */
         float d = buf_read(x->buf, x->w, x->cnt + 4.f + m * (0.003f * (1.f + efs_sin2pi(x->ph)) + 0.0004f * (1.f + efs_sin2pi(x->wph2))), FX_MASK);
         d = onepole(&x->z1, d, x->tc);
         {   float h; d = svf_tick(&x->f, d, 0, 0); svf_tick(&x->f2, d, 0, &h); d = h; }

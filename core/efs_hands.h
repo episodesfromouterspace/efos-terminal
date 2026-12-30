@@ -17,7 +17,7 @@
 #define HD_MAX 40
 #define HD_C1 1123                         /* room combs: 23 and 31 ms at 48 kHz */
 #define HD_C2 1493
-#define HD_A1 556                          /* room diffusion: two allpasses after the combs (Freeverb's lengths, public domain), a small reverb, not a tin can */
+#define HD_A1 556                          /* room diffusion: two allpasses after the combs (Freeverb's lengths, public domain), a small reverb, not a tin can (Lef 26 nov) */
 #define HD_A2 225
 
 typedef struct {

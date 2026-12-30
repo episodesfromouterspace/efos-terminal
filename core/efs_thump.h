@@ -1,6 +1,6 @@
 /* EFOS THUMP: engine 13, a kick drum with nine algorithms: the eight kick models of Omega
  * (github.com/james-fish/schwung-omega, MIT, James Fish), ported unchanged in core/thump/, and "808" (named "909"
- * before 0.118.164) = the SyntheticBassDrum of Mutable Instruments Plaits (MIT, Emilie Gillet), core/thump/sbd.c.
+ * before 0.118.164, Lef 25 nov) = the SyntheticBassDrum of Mutable Instruments Plaits (MIT, Emilie Gillet), core/thump/sbd.c.
  * The models keep their own envelopes (pitch sweep, body, click), so THUMP bypasses the track's envelope,
  * FILTER and noise layer; a model takes its parameters as text through its set_param, as in Omega,
  * and only when a knob moved. COLOR stays at Omega's default and the post-kick FX at its first type.
@@ -47,7 +47,7 @@ typedef struct {
     int   ok, algo;
     float rate, hz, env, val[TH_N];
     int   n;                                  /* samples since the hit */
-    float cenv, ccoef, clp, cg; uint32_t crng; /* EFOS CLICK: a short noise burst on PURE, SLAM, BITS, 909 (ANA), whose own click is a soft thump */
+    float cenv, ccoef, clp, cg; uint32_t crng; /* EFOS CLICK: a short noise burst on PURE, SLAM, BITS, 909 (ANA), whose own click is a soft thump (Lef 19 nov) */
 } Thump;
 
 static Thump thump[EFS_TRACKS];

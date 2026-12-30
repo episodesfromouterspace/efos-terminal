@@ -1,4 +1,4 @@
-/* GRID FX VOCODER and AUTOTUNE, category MODULATION. Own code. Included by efs_fx.h.
+/* GRID FX VOCODER and AUTOTUNE (Lef 3 dec), category MODULATION. Own code. Included by efs_fx.h.
  *
  * Pitch: YIN (de Cheveigne & Kawahara 2002, the cumulative mean normalised difference) on the input taken down to a
  * quarter of the sample rate, a 128-sample window every 128 new samples (about 94 times a second at 48 kHz), 80 .. 1200 Hz.

@@ -38,6 +38,7 @@ function moveSend(m) {
   if (m.reseed) _outQ.push(`rs ${m.reseed[0] | 0} ${m.reseed[1] | 0}`);
   if (m.stut) _outQ.push(`st ${m.stut[0] | 0} ${m.stut[1] | 0}`);
   if (m.cap != null) _outQ.push('cap ' + (m.cap | 0));
+  if (m.cev != null) _outQ.push('cev ' + (m.cev[0] | 0) + ' ' + (m.cev[1] | 0) + ' ' + (m.cev[2] | 0));
   if (m.clear) _outQ.push('clr');
   if ('rep' in m) _outQ.push('rep ' + (m.rep | 0));
   if (m.rept) _outQ.push(`rept ${m.rept[0] | 0} ${m.rept[1] | 0}`);
@@ -52,6 +53,8 @@ function moveSend(m) {
   if (m.rt) _outQ.push('rt ' + String(m.rt[0]).replace(/[\s;]/g, c => c === ';' ? '%3B' : '%20') + ' ' + String(m.rt[1] || '').replace(/[;\n]/g, ' '));   /* RADIO: a saved station (stream url, name) */
   if (m.rq != null) _outQ.push('rq ' + String(m.rq).replace(/[^A-Za-z0-9 .-]/g, ''));   /* RADIO: FIND a station by the words typed */
   if (m.smr) _outQ.push(`smr ${m.smr[0] | 0} ${m.smr[1] | 0}`);   /* SAMPLE: REC on / off */
+  if ('prof' in m) _outQ.push('prof ' + (m.prof | 0));   /* MONITOR on / off */
+  if ('sms' in m) _outQ.push('sms ' + (m.sms | 0));   /* SAMPLE: record source 0 = input, 1 = master (DATA REC) */
   if (m.sgr) _outQ.push(`sgr ${m.sgr[0] | 0}`);   /* the Sample button: GENERAL buffer on / off */
   if (m.sgt) _outQ.push(`sgt ${m.sgt[0] | 0}`);   /* its take into a SAMPLE track */
   if (m.smp) _outQ.push(`smp ${m.smp[0] | 0} ${m.smp[1] | 0}`);   /* SAMPLE: PLAY on / off */

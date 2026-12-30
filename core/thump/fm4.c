@@ -6,7 +6,7 @@
  * woody, hollow, complex enharmonic overtones — richer than FM2's simple 2-op
  * punch.
  *
- * STATIC ROUTING TABLES (NO per-sample branching on algorithm):
+ * STATIC ROUTING TABLES (CLAUDE.md — NO per-sample branching on algorithm):
  * the 4 algorithms are encoded as `static const uint8_t g_fm4_algo[4][NUM_OPS]`
  * routing tables that the render loop WALKS. Two tables:
  *   g_fm4_algo[algo][op]    = index of the op that phase-modulates `op`

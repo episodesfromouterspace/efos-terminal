@@ -1,5 +1,5 @@
 
-/* ---------- SAMPLE: WAV files ----------
+/* ---------- SAMPLE: WAV files (Lef 18 nov) ----------
  * All file work happens here, in the UI process; the DSP (audio thread) only swaps a finished buffer in.
  *  - LOAD (ALGO FILE): a WAV from the Move's own sample folder, picked with the jog (efosFiles.list / load).
  *  - Every new sound in a track's buffer (a recording ends, an OVERDUB stops, a file loads) is written as a WAV to
@@ -174,7 +174,7 @@ function _smPoll() {
   }
 }
 
-/* ---------- ROM player: an .sfz instrument (as Kontakt exports it) in the sample list ----------
+/* ---------- ROM player (Lef 9 dec): an .sfz instrument (as Kontakt exports it) in the sample list ----------
    The region nearest to middle C (key 60) is loaded into the track's buffer like a FILE; the loop becomes START / LENGTH with DIR L.FWD, the
    transpose and tune become PITCH and TUNE.S. One sample per instrument (no key switching between regions yet). */
 function _sfzKey(v) {
@@ -229,15 +229,15 @@ globalThis.efosFiles = {
     const dirs = [], wavs = [], sfzOn = !(ui && ui.fwt != null), sfzs = new Set(names.filter(n => /\.sfz$/i.test(n)).map(n => n.replace(/\.sfz$/i, '').toLowerCase()));
     for (const n of names) { if (!n || n[0] === '.') continue;
       if (/\.wav$/i.test(n)) wavs.push({ n });
-      else if (sfzOn && /\.sfz$/i.test(n)) wavs.push({ n, sfz: true });                     /* ROM player: an .sfz is an instrument */
+      else if (sfzOn && /\.sfz$/i.test(n)) wavs.push({ n, sfz: true });                     /* ROM player (Lef 9 dec): an .sfz is an instrument */
       else if (_isDir(dir + '/' + n)) { const sm = sfzOn && n.match(/^(.*) samples$/i); if (sm && sfzs.has(sm[1].toLowerCase())) continue; dirs.push({ n, dir: true }); } }   /* the '<name> Samples' folder of an .sfz stays out of the list */
     const by = (x, y) => x.n.toLowerCase() < y.n.toLowerCase() ? -1 : x.n.toLowerCase() > y.n.toLowerCase() ? 1 : 0;
-    const sf = wavs.filter(f => f.sfz);   /* a folder with .sfz instruments shows only those, first, then the folders: the .sfz carries the loop / tune data */
+    const sf = wavs.filter(f => f.sfz);   /* a folder with .sfz instruments shows only those, first, then the folders: the .sfz carries the loop / tune data (Lef 9 dec) */
     const out = (sf.length ? sf.sort(by).concat(dirs.sort(by)) : dirs.sort(by).concat(wavs.sort(by))).slice(0, 2000);
     globalThis.efosFiles.raw = out.length ? null : ['IN ' + dir.slice(-18), rerr ? 'READDIR ERROR ' + rerr : names.length + ' ENTRIES'].concat(names.filter(n => n && n[0] !== '.').slice(0, 2));   /* an empty list shows what the folder really holds */
     return out;
   },
-  tree(rel) {   /* SHIFT + jog in LOAD: what the Move really sees below this folder, three levels */
+  tree(rel) {   /* SHIFT + jog in LOAD: what the Move really sees below this folder, three levels (Lef 9 dec) */
     const R = [], walk = (r, depth) => { let n = [], e = 0; try { const [l, err] = _os.readdir(SM_LIB + (r ? '/' + r : '')); if (err) e = err; else n = l; } catch (x) { e = -1; }
       if (e) { R.push(['ERR ' + e + ' ' + (r || '/').slice(-16), '']); return; }
       for (const f of n.slice().sort()) { if (f === '.' || f === '..') continue; const p = SM_LIB + (r ? '/' + r : '') + '/' + f, d = _isDir(p);
@@ -253,7 +253,7 @@ globalThis.efosFiles = {
     toast('LOADED: ' + _smName(rel) + ((w.pcm.length >= SM_MAXLEN) ? ' (FIRST 16 S)' : ''), 2500);
   },
 };
-/* MENU > BUFFER: keep a recording as a WAV in Samples/Recordings, where LOAD.A / LOAD.B and FILE find it */
+/* MENU > BUFFER (Lef 22 nov): keep a recording as a WAV in Samples/Recordings, where LOAD.A / LOAD.B and FILE find it */
 const SM_KEEP = SM_LIB + '/Recordings';
 const _keepPath = n => SM_KEEP + '/' + n + '.wav';
 const _keepFree = n => { let m = n, k = 2; while (_readable(_keepPath(m))) m = n + ' ' + k++; return m; };

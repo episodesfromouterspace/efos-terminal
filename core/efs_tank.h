@@ -1,4 +1,4 @@
-/* TANK: a dual filter after the Sherman Filterbank 2 and Malefond's court-cirKuit, own code.
+/* TANK (Lef 20 nov): a dual filter after the Sherman Filterbank 2 and Malefond's court-cirKuit, own code.
  * Two state-variable filters (12 dB, low / band / high) that are CLOCKED like switched-capacitor chips: the filter only moves
  * on the ticks of a clock that runs R times its cutoff, and holds its output in between. GRIT sets R: 100 (the LTC1060's
  * ratio: warm grain at low cutoffs) down to 4 (stair steps and clock whine). Above the clock the filter runs smooth.
@@ -19,7 +19,7 @@ typedef struct {
     float env;                         /* the envelope follower (effect) */
     float exc, nz, nph, pw;            /* engine: the noise burst, the held clock noise, its clock phase, ping samples left */
     uint32_t rng; int clk;             /* noise, the clock whine (flips on every tick of filter 1) */
-    float dl[TK_DL]; int dw;           /* the feedback loop's delay line: one period of filter 2, so the howl locks to the filters */
+    float dl[TK_DL]; int dw;           /* the feedback loop's delay line: one period of filter 2, so the howl locks to the filters (Lef 22 nov) */
     float wv, wt; int wn;              /* drift of that delay above 85 % FDBK: a slow random walk (unstable feedback) */
     /* the knobs, set by tk_set */
     float drive, reso1, reso2, harm, par, mode, corr, grit, fb, fbhz, fm, am, det, excite; int voices;

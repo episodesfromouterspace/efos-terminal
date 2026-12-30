@@ -72,7 +72,7 @@ globalThis.__os = { S_IFMT: 0o170000, S_IFDIR: 0o040000,
   remove(p) { try { fs.unlinkSync(mp(p)); return 0; } catch (e) { return -1; } } };
 const src = fs.readFileSync(path.resolve('move/dist/efos/ui.js'), 'utf8')
   .replace("import * as _std from 'std';", 'const _std = globalThis.__std;').replace("import * as _os from 'os';", 'const _os = globalThis.__os;')
-  + '\nglobalThis.__efos = { stopStep, stU, liveHit, TQ, trackState, rowPad, capDown: () => capDown(), capUp: () => capUp(), held0, engPad: r => engPad(r), allRandom: () => allRandom(), ROLES, texE, isTex, preSnap, evoTick, glob, smE, gen, setLen, ALGOS, preStore, preRemove, presetInit, SCALES, engRnd, destNow, destAlso, trackState, ALGO_N, sync, hitMark, hitLit, HIT_MS, HIT_GAP, wtFiles: () => wtFiles, wtSlotFor: n => wtSlotFor(n), _wt, WAVE, tracks, ui, _sm, toV, presets, preSnap, nosel: () => _nosel, pageBy, goPage, initAll, SNARE, snareAlgo, knobInfos, cpage, pgVis, jogPress, condName, turn, menuBack, MENU_ITEMS, bufSrcRows: () => bufSrcRows(), SAMPLE, preDirty: () => preDirty(), preTick, lpList, ENGINES, render, trackP, OWN, kSpec, knobTouch: _knobTouch, glob, snA, FXPG, FX_LIB, fxLib, padFx: c => padFx(c), gen: t => gen(t), lisSrc: t => lisSrc(t), statusNow: () => status(), ACID, copyDown: () => copyDown(), copyUp: () => copyUp(), destListAll: t => destListAll(t), fxHead: (t, p) => fxHead(t, p), wwv: t => wwv(t), l3v: t => l3v(t), wtOst: v => wtOst(v), setLen: (t, n) => setLen(t, n), lenV: n => lenV(n), pLen: t => pLen(t), dn: (l, t) => dn(l, t), CATS, DN, ENG_GRP, FX, trackKey: c => trackKey(c), delDown: () => delDown(), delUp: () => delUp(), DEL_ROWS, padDown: (r, c) => padDown(r, c), rowPad: c => rowPad(c), preTick: g => preTick(g), altNow: t => altNow(t), fillNow: t => fillNow(t), muteDown: () => muteDown(), muteUp: () => muteUp(), setShift: v => setShift(v), condOk: () => condOk(), condOpen: () => condOpen(), padUp: (r, c) => padUp(r, c), trackState: t => trackState(t), lastBar: () => lastBar(), PADS, stepClick: i => stepClick(i), toastNow: () => ui.toast, condHint: () => condHint(), tw: s => tw(s), moveBat: () => _moveBat(), migTracks: a => migTracks(a), stepPageBy: d => stepPageBy(d), RPTS, rndLength: () => rndLength(), preRef: () => preRef(), saveState: () => saveState(), loadState: () => loadState(), preDirtyNow: () => { _cmpT = 0; return preDirty(); }, presetNewInit: () => presetNewInit(), nebSound: (t, r) => nebSound(t, r), nebSrc: t => nebSrc(t), toV, saverStart, drawSaver: () => drawSaver(), SAVERS, set, ctlSet, ctlNew, ctlLoad, ctlPrePress, ctlPreRows, ctlMidi, renameDo: n => renameDo(n), CTL_DEV, turn, setSave: () => setSave(), radioSt: () => radioSt, radPadDown, radPadUp, radMenuOpen, radMenuGo, radFindOpen, radFindDo, smRadio, smv, typeStr, smNoIn, fromCore };\n';
+  + '\nglobalThis.__efos = { dataRec, dataRecTick, engApply, getBpm: () => bpm, dataRecApply, tapTempo, DT_POOL: dtPoolE(), evoEngines, pads, padsOff, dataOnOff, radFindDo, radResIn, radResGo, typeBack, typeStr, radPend, stopStep, stU, liveHit, TQ, trackState, rowPad, capDown: () => capDown(), capUp: () => capUp(), held0, engPad: r => engPad(r), allRandom: () => allRandom(), ROLES, texE, isTex, preSnap, evoTick, wtRndTick, wrnv, glob, smE, gen, setLen, ALGOS, preStore, preRemove, presetInit, SCALES, engRnd, destNow, destAlso, trackState, ALGO_N, sync, hitMark, hitLit, HIT_MS, HIT_GAP, wtFiles: () => wtFiles, wtSlotFor: n => wtSlotFor(n), _wt, WAVE, tracks, ui, _sm, toV, presets, preSnap, nosel: () => _nosel, pageBy, goPage, initAll, SNARE, snareAlgo, knobInfos, cpage, pgVis, jogPress, condName, turn, menuBack, MENU_ITEMS, bufSrcRows: () => bufSrcRows(), SAMPLE, preDirty: () => preDirty(), preTick, lpList, ENGINES, render, trackP, OWN, kSpec, knobTouch: _knobTouch, glob, snA, FXPG, FX_LIB, fxLib, padFx: c => padFx(c), gen: t => gen(t), lisSrc: t => lisSrc(t), statusNow: () => status(), ACID, copyDown: () => copyDown(), copyUp: () => copyUp(), destListAll: t => destListAll(t), fxHead: (t, p) => fxHead(t, p), wwv: t => wwv(t), l3v: t => l3v(t), wtOst: v => wtOst(v), setLen: (t, n) => setLen(t, n), lenV: n => lenV(n), pLen: t => pLen(t), dn: (l, t) => dn(l, t), CATS, DN, ENG_GRP, FX, trackKey: c => trackKey(c), delDown: () => delDown(), delUp: () => delUp(), DEL_ROWS, padDown: (r, c) => padDown(r, c), rowPad: c => rowPad(c), preTick: g => preTick(g), altNow: t => altNow(t), fillNow: t => fillNow(t), muteDown: () => muteDown(), muteUp: () => muteUp(), setShift: v => setShift(v), condOk: () => condOk(), condOpen: () => condOpen(), padUp: (r, c) => padUp(r, c), trackState: t => trackState(t), lastBar: () => lastBar(), PADS, stepClick: i => stepClick(i), toastNow: () => ui.toast, condHint: () => condHint(), tw: s => tw(s), moveBat: () => _moveBat(), migTracks: a => migTracks(a), stepPageBy: d => stepPageBy(d), RPTS, rndLength: () => rndLength(), preRef: () => preRef(), saveState: () => saveState(), loadState: () => loadState(), preDirtyNow: () => { _cmpT = 0; return preDirty(); }, presetNewInit: () => presetNewInit(), nebSound: (t, r) => nebSound(t, r), nebSrc: t => nebSrc(t), toV, saverStart, drawSaver: () => drawSaver(), SAVERS, set, ctlSet, ctlNew, ctlLoad, ctlPrePress, ctlPreRows, ctlMidi, renameDo: n => renameDo(n), CTL_DEV, turn, setSave: () => setSave(), radioSt: () => radioSt, radPadDown, radPadUp, radMenuOpen, radMenuGo, radFindOpen, radFindDo, smRadio, smv, typeStr, smNoIn, fromCore };\n';
 fs.writeFileSync(path.join(out, 'ui-node.mjs'), src);
 await import(pathToFileURL(path.join(out, 'ui-node.mjs')).href);
 const E = globalThis.__efos, ticks = n => { for (let i = 0; i < n; i++) globalThis.tick(); }, midi = (a, b, c) => globalThis.onMidiMessageInternal([a, b, c]);
@@ -117,7 +117,7 @@ ok(t6.smf !== old6 && !fs.existsSync(mp(RECS + '/' + old6 + '.wav')) && fs.exist
 /* the screen of the file list */
 E.ui.menu = false; midi(0x90, 76, 100); midi(0x80, 76, 0); ticks(6);
 let s = ''; for (let r = 0; r < 64; r++) { for (let c = 0; c < 128; c++) s += fb[r * 128 + c] ? '#' : '.'; s += '\n'; } fs.writeFileSync(path.join(out, 'files-screen.txt'), s);
-/* no track selected: an unlit pad without a function takes the selection away */
+/* no track selected (Lef 18 nov): an unlit pad without a function takes the selection away */
 E.ui.menu = false; ticks(3);
 const v0 = JSON.stringify(E.tracks.map(t => t.v.macros));
 midi(0x90, 68 + 7, 100); midi(0x80, 68 + 7, 0); ticks(3);        /* row 4 pad 8 on ENGINE: a send pad (has a function) */
@@ -135,7 +135,7 @@ E.ui.sel = 2; E.ui.cat = 2; E.ui.cp[2] = 1; midi(0xb0, 41, 127); midi(0xb0, 41, 
 midi(0x90, 3, 127); midi(0xb0, 74, 1); ticks(8);
 { let s = ''; for (let r = 0; r < 64; r++) { for (let c = 0; c < 128; c++) s += fb[r * 128 + c] ? '#' : '.'; s += '\n'; } fs.writeFileSync(path.join(out, 'slcl-screen.txt'), s); }
 midi(0x90, 3, 0); ticks(3);
-/* SNARE: ALGO 808 909 XXX 000, the WIRES page only on a SNARE track, knob 8 never empty */
+/* SNARE (Lef 19 nov): ALGO 808 909 XXX 000, the WIRES page only on a SNARE track, knob 8 never empty */
 { E.ui.menu = false; E.ui.sel = 0; const T = E.tracks[0]; T.eng = E.SNARE; E.snareAlgo(T, 0); E.goPage(2, 0);
   const labs = () => E.knobInfos().map(k => k.lab).join(' ');
   const pages = [0, 1, 2, 3].map(a => { E.snareAlgo(T, a); return labs(); });
@@ -147,10 +147,10 @@ midi(0x90, 3, 0); ticks(3);
   T.eng = 0; ticks(2); ok(E.cpage().name === 'ENGINE 3', 'another engine: WIRES falls back to ENGINE 3 (FM-PERC)');
   E.pageBy(1); ok(E.cpage().name === 'MOD 1', 'FM-PERC: ENGINE 3 > MOD 1');
   T.eng = E.SNARE; }
-/* the star: the active preset */
+/* the star: the active preset (Lef 19 nov) */
 { E.ui.act = 3; E.initAll(); const e = E.presets.names.findIndex(n => !n);
   ok(E.ui.act === e && E.ui.pi === e, 'INIT: the star and the cursor go to the first empty slot (' + e + ')'); }
-/* MIRROR SCREEN: the Move's IP from /proc/net/fib_trie, a QR code on the screen */
+/* MIRROR SCREEN (Lef 19 nov): the Move's IP from /proc/net/fib_trie, a QR code on the screen */
 { fs.mkdirSync(mp('/proc/net'), { recursive: true });
   fs.writeFileSync(mp('/proc/net/fib_trie'), 'Main:\n  +-- 0.0.0.0/0 3 0 5\n     |-- 127.0.0.1\n        /32 host LOCAL\n     |-- 169.254.3.4\n        /32 host LOCAL\n     +-- 192.168.1.0/24 2 0 2\n        |-- 192.168.1.123\n           /32 host LOCAL\n');
   let mset = null; globalThis.display_mirror_get = () => 0; globalThis.display_mirror_set = v => { mset = v; };
@@ -160,13 +160,13 @@ midi(0x90, 3, 0); ticks(3);
   ok(E.ui.mir.qr && E.ui.mir.qr.size === 33, 'a version 4 QR (33 x 33): ' + (E.ui.mir.qr && E.ui.mir.qr.size));
   { let s = ''; for (let r = 0; r < 64; r++) { for (let c = 0; c < 128; c++) s += fb[r * 128 + c] ? '#' : '.'; s += '\n'; } fs.writeFileSync(path.join(out, 'mirror-screen.txt'), s); }
   E.jogPress(); ok(!E.ui.menu, 'jog press closes it'); }
-/* iPhone hotspot + USB cable: the USB link (172.16.254.x) comes first in fib_trie, the default route is on the wifi */
+/* iPhone hotspot + USB cable: the USB link (172.16.254.x) comes first in fib_trie, the default route is on the wifi (Lef 19 nov) */
 { fs.writeFileSync(mp('/proc/net/fib_trie'), 'Main:\n  +-- 0.0.0.0/0 3 0 5\n     |-- 127.0.0.1\n        /32 host LOCAL\n     +-- 172.16.254.0/24 2 0 2\n        |-- 172.16.254.1\n           /32 host LOCAL\n     +-- 172.20.10.0/28 2 0 2\n        |-- 172.20.10.3\n           /32 host LOCAL\n');
   fs.writeFileSync(mp('/proc/net/route'), 'Iface\tDestination\tGateway\tFlags\tRefCnt\tUse\tMetric\tMask\tMTU\tWindow\tIRTT\nwlan0\t00000000\t010A14AC\t0003\t0\t0\t0\t00000000\t0\t0\t0\nusb0\t00FEA8AC\t00000000\t0001\t0\t0\t0\t00FFFFFF\t0\t0\t0\nusb0\t00FE10AC\t00000000\t0001\t0\t0\t0\t00FFFFFF\t0\t0\t0\nwlan0\t000A14AC\t00000000\t0001\t0\t0\t0\tF0FFFFFF\t0\t0\t0\n');
   ok(globalThis.efosMirror.ip() === '172.20.10.3', 'hotspot: the wifi address, not the USB one: ' + globalThis.efosMirror.ip());
   fs.unlinkSync(mp('/proc/net/route'));
   ok(globalThis.efosMirror.ip() === '172.20.10.3', 'without a route table: still not the USB address'); }
-/* PRESETS: active number inverted, * only when changed, SHIFT = action list, PRESET LOOPER */
+/* PRESETS (Lef 19 nov): active number inverted, * only when changed, SHIFT = action list, PRESET LOOPER */
 { const sleep = () => new Promise(r => setTimeout(r, 5)), cc = (a, v) => midi(0xb0, a, v);
   E.ui.loop = null; E.ui.menu = 'presets'; E.ui.pa = 0;
   const empt = () => E.presets.names.findIndex(n => !n);
@@ -212,10 +212,10 @@ midi(0x90, 3, 0); ticks(3);
 { const t0 = E.tracks[0]; E.ui.sel = 0; E.goPage(0, 0); const o = E.OWN['LFO1.D'] || Object.values(E.OWN).find(x => x.lab && x.lab() === 'LFO1.D');
   if (o) { o.setIdx(t0, 2); ok(E.ui.dp, 'LFO1.D turned: pending'); E.knobTouch(4, false); ok(!E.ui.dp && t0.mdst[0] >= 0, 'let go of the knob: the destination is picked at once (' + t0.mdst[0] + ')'); }
   else ok(false, 'no LFO1.D knob'); }
-{ E.ui.menu = 'main'; E.ui.mi = E.MENU_ITEMS.indexOf('VERSION'); E.render(); wait(150); ok(E.ui.mi === E.MENU_ITEMS.length - 1, 'MENU > VERSION is the last row'); E.jogPress(); ok(E.ui.menu === 'power' || (E.ui.menu === 'main'), 'VERSION press: POWER TEST (on the Move) or nothing (' + E.ui.menu + ')');
+{ E.ui.menu = 'main'; E.ui.mi = E.MENU_ITEMS.indexOf('VERSION'); E.render(); wait(150); ok(E.ui.mi === E.MENU_ITEMS.length - 2 && E.MENU_ITEMS[E.MENU_ITEMS.length - 1] === 'MONITOR', 'MENU > MONITOR is the last row, VERSION before it'); E.jogPress(); ok(E.ui.menu === 'power' || (E.ui.menu === 'main'), 'VERSION press: POWER TEST (on the Move) or nothing (' + E.ui.menu + ')');
   { let s = ''; for (let r = 0; r < 64; r++) { for (let c = 0; c < 128; c++) s += fb[r * 128 + c] ? '#' : '.'; s += '\n'; } fs.writeFileSync(path.join(out, 'version-screen.txt'), s); } E.ui.menu = false; }
 { E.initAll(); const want = ['THUMP', 'SNARE', 'FM-PERC', 'HANDS', 'SHARK', 'ACID', 'J60', 'HIVE'], got = E.tracks.map(t => E.ENGINES[t.eng]);
-  ok(got.join() === want.join(), 'INIT kit: ' + got.join(' ')); console.log('LEVELS ' + E.tracks.map(t => t.v.macros[7]).join(' ')); }
+  ok(got.join() === want.join(), 'INIT kit (Lef 19 nov): ' + got.join(' ')); console.log('LEVELS ' + E.tracks.map(t => t.v.macros[7]).join(' ')); }
 { E.ui.menu = false; E.ui.sel = 1; const T = E.tracks[1], v = E.pgVis(2).map(i => E.ENGINES && i);
   E.goPage(2, 0); let names = []; for (let i = 0; i < 14; i++) { names.push(E.cpage().name); E.pageBy(1); }
   const si = names.indexOf('SIDECHAIN'), ci = names.indexOf('CHANNEL'); ok(si >= 0 && ci === si + 1, 'ENGINE: SIDECHAIN page just before CHANNEL (' + names.slice(0, 9).join(',') + ')');
@@ -225,7 +225,7 @@ midi(0x90, 3, 0); ticks(3);
   ok(E.OWN['SC.TIME'].show(T, 64) === 'FOLLOW' && E.OWN['SC.TIME'].show(T, 0) === '-16MS' && E.OWN['SC.TIME'].show(T, 127) === '+1.5S' && E.OWN['TIME.S'].lab(T) !== 'TIME' && E.OWN['FILT.S'].show(T, 64) === 'OFF', 'TIME -16MS / FOLLOW / +1.5S, ACID TIME.S its own, FILT.S middle OFF: ' + [0, 64, 127].map(v => E.OWN['SC.TIME'].show(T, v)));
   while (E.cpage().name !== 'CHANNEL') E.pageBy(1); ok(E.knobInfos()[4].lab === '----' || !E.knobInfos()[4].lab, 'CHANNEL knob 5 empty: ' + E.knobInfos()[4].lab);
   ok(E.trackP(T).length === 358, 'core params 206 (+ LFO OFFSET 1/2, DEC.P, WAVETABLE 16, TANK 15, WARP/UNISON/OSC 14, LFO3 6, PLOCK 2, LIST.M, SID 10, J60 8, IN.GN, KEYM, FIT, HOLD, LFO4 6, ENV2 3, HANDS NOISE 4, NOISE 21, 101 20, HANDS FILT 1): ' + E.trackP(T).length);
-  /* motion REC of an own knob */
+  /* motion REC of an own knob (Lef: STRETCH was not recorded) */
   while (E.cpage().name !== 'SIDECHAIN') E.pageBy(1); E.ui.rec = true; E.ui.playing = true; T.lanes = null;
   E.ui.tpos[1] = 0; midi(0xb0, 71, 5); ok(T.lanes && T.lanes.some(Boolean), 'REC: an own knob (AMT.S) is recorded'); E.ui.rec = false; E.ui.playing = false; }
 { /* the Sample button: GENERAL buffer */
@@ -247,7 +247,7 @@ midi(0x90, 3, 0); ticks(3);
   midi(0xb0, 71, 20); ticks(1); const kn = T.v.sp[0]; midi(0xb0, 14, 20); ticks(1); ok(kn === 44 && T.v.sp[0] === 64 && T.v.sA[0] === 64, 'jog: own value (a knob does nothing) ' + T.v.sp[0]);
   midi(0x80, 68 + 3, 0); ticks(1); ok(!E.ui.sendEdit, 'let go: editor closed');
   E.goPage(2, E.FXPG); E.render(); wait(100); ok(true, 'FX page drawn'); }
-{ /* WAVETABLE files */
+{ /* WAVETABLE files (Lef 20 nov) */
   const L = E.wtFiles(); ok(L.slice(0, 3).join() === 'AKWF_0001,SAW3,SERUM2X1024' && L.includes('LOOP') && L.includes('KICK 01'), 'wavetable list: Wavetables first, then Samples: ' + L.join());
   const T = E.tracks[4]; T.eng = E.WAVE; T.v.wtn = ['SAW3', 'AKWF_0001']; E.ui.sel = 4; E.render();
   ok(E.wtSlotFor('BUFFER') === 19 && E.wtSlotFor('PWM') === 1, 'BUFFER = slot 19, built-ins 0-3');
@@ -261,7 +261,7 @@ midi(0x90, 3, 0); ticks(3);
   const sl = WT.done.map(x => x.sl), offs = WT.done.map(x => [x.off, x.off + x.fr]);
   ok(new Set(sl).size === sl.length && sl.every(x => x >= 4 && x <= 18), 'own slots 4-18: ' + sl.join());
   ok(offs.every((a, i) => offs.every((b, j) => i === j || a[1] <= b[0] || b[1] <= a[0])), 'pool parts do not overlap: ' + JSON.stringify(offs)); }
-{ /* LOAD.A / LOAD.B: the file list per folder */
+{ /* LOAD.A / LOAD.B: the file list per folder (Lef 20 nov) */
   const T = E.tracks[4]; E.ui.sel = 4; E.ui.menu = false; E.goPage(2, 1); const n0 = WT.done.length;
   midi(0x90, 76, 127); midi(0x80, 76, 0); ticks(1);
   ok(E.ui.menu === 'files' && E.ui.fwt === 0 && E.ui.fdir === 'Wavetables' && E.ui.flist[E.ui.fi].n === 'Saw3.wav', 'LOAD.A opens in the folder of table A, on it: ' + E.ui.fdir + ' ' + (E.ui.flist[E.ui.fi] || {}).n);
@@ -279,7 +279,7 @@ midi(0x90, 3, 0); ticks(3);
   E.goPage(2, 0); E.render(); E.ui.menu = false; ok(!E.nosel() && E.knobInfos()[0].lab !== '----', 'ENGINE page after it: knobs alive');
   E.goPage(2, 1); E.ui.menu = false; midi(0x90, 77, 127); midi(0x80, 77, 0); ticks(1);
   midi(0x90, 77, 127); midi(0x80, 77, 0); ticks(1); ok(!E.ui.menu, 'the pad again closes it'); }
-{ /* TRACK SWAP: hold a track pad, < > picks the target, let go = swap */
+{ /* TRACK SWAP: hold a track pad, < > picks the target, let go = swap (Lef 21 nov) */
   E.ui.menu = false; E.ui.toast = null; const e1 = E.tracks[1].eng, e4 = E.tracks[4].eng; E.tracks[1].mute = true; E.tracks[4].mute = false;
   midi(0x90, 93, 127); ticks(1); midi(0xb0, 63, 127); midi(0xb0, 63, 0); midi(0xb0, 63, 127); midi(0xb0, 63, 0); midi(0xb0, 63, 127); midi(0xb0, 63, 0); ticks(1);
   ok(E.ui.toast === 'SWAP T2 > T5' && E.tracks[1].eng === e1, 'held + > > >: target T5 on screen, nothing swapped yet: ' + E.ui.toast);
@@ -288,7 +288,7 @@ midi(0x90, 3, 0); ticks(3);
   ok(E.tracks[1].mute === true && E.tracks[4].mute === false, 'mutes stay where they were');
   midi(0x90, 92, 127); ticks(1); midi(0xb0, 62, 127); midi(0xb0, 62, 0); midi(0x80, 92, 0); ticks(1);
   ok(E.ui.toast !== 'TRACK SWAPPED' || E.tracks[0].eng !== undefined, 'T1 + <: stops at T1, nothing swapped'); E.tracks[1].mute = false; }
-{ /* GRID FX LIBRARY: about 8 per effect, stops at the ends */
+{ /* GRID FX LIBRARY: about 8 per effect, stops at the ends (Lef 21 nov) */
   E.ui.sel = 0; E.ui.menu = false; E.goPage(2, E.FXPG); E.ui.fxPick = { r: 1, c: 0 }; E.ui.fxAcc = 0; const i0 = E.FX_LIB.indexOf(E.padFx(0));
   for (let k = 0; k < 7; k++) midi(0xb0, 71, 1); ok(E.FX_LIB.indexOf(E.padFx(0)) === i0, '7 knob ticks: nothing, the jog does it');
   midi(0xb0, 14, 1); ok(E.FX_LIB.indexOf(E.padFx(0)) > i0 && [1, 2, 3, 4, 5, 6, 7].every(c => E.padFx(c) !== E.padFx(0)), '1 jog click: next effect, one not on another pad: ' + E.padFx(0));
@@ -300,7 +300,7 @@ midi(0x90, 3, 0); ticks(3);
     midi(0xb0, 14, 1); ok(E.padFx(8) !== j0 && [9,10,11,12,13,14,15].every(c => E.padFx(c) !== E.padFx(8)), 'row 3 pad 1: own effect, once in row 3: ' + E.padFx(8));
     ok([0,1,2,3,4,5,6,7].map(c => E.padFx(c)).join() === r2, 'row 2 untouched by row 3 pick'); E.ui.fxPick = null; }
   E.ui.fxPick = null; }
-{ /* STUTTER: SHIFT = all tracks on every knob; STUT.LFO page */
+{ /* STUTTER: SHIFT = all tracks on every knob; STUT.LFO page (Lef 22 nov) */
   E.ui.menu = false; E.ui.sel = 0; E.goPage(0, 2); E.render(); ok(E.cpage().name === 'STUTTER', 'TRIGGERS 3 = STUTTER');
   E.ui.shift = true; E.render(); ok(E.knobInfos()[6].lab === 'LFO', 'SHIFT: knob 7 stays LFO: ' + E.knobInfos()[6].lab);
   for (let i = 0; i < 40; i++) midi(0xb0, 77, 5); ticks(1); E.ui.shift = false;
@@ -308,7 +308,7 @@ midi(0x90, 3, 0); ticks(3);
   E.goPage(0, 3); E.render(); ok(E.cpage().name === 'STUT.LFO' && E.knobInfos().slice(0, 2).map(k => k.lab).join() === 'LFO.S,LFO.D', 'STUT.LFO: ' + E.knobInfos().slice(0, 2).map(k => k.lab + '=' + k.val).join());
   E.ui.shift = true; for (let i = 0; i < 16; i++) midi(0xb0, 72, 2); ticks(1); E.ui.shift = false; E.render();
   ok(E.tracks.every(t => t.v.stu[9] === E.tracks[0].v.stu[9]) && E.knobInfos()[1].val !== 'LP OPN', 'SHIFT + LFO.D: every track: ' + E.knobInfos()[1].val); }
-{ /* TRIGGERS 1 / 2, ROTATE, L.TRIG, ROLL */
+{ /* TRIGGERS 1 / 2, ROTATE, L.TRIG, ROLL (Lef 22 nov) */
   E.ui.menu = false; E.ui.sel = 0; E.ui.shift = false; E.goPage(0, 0); const g0 = E.tracks[0].gen; E.tracks[0].gen = 0; E.render();
   ok(E.knobInfos().map(k => k.lab).join() === 'ALGO,----,DENS,ROTATE,PROB,VAR.T,VAR.V,LENGTH', 'TRIGGERS 1 (EUCL): ' + E.knobInfos().map(k => k.lab).join());
   E.ui.shift = true; E.render(); ok(E.knobInfos()[2].lab === 'DENS', 'SHIFT: DENS stays DENS'); E.ui.shift = false; E.tracks[0].gen = g0;
@@ -343,14 +343,14 @@ midi(0x90, 3, 0); ticks(3);
     ok(new Set(ps).size === ps.length && dl.every(x => x.cat), 'MOD dest: no doubles, every one has a category'); }
   ok(E.SM0 ? E.SM0()[13] === 64 : true, 'SAMPLE STRETCH default 100 %');
   E.ui.touched = null; const sT = E.statusNow(); ok(/LEN/.test(sT) && !/WHITE|PINK|BROWN|BLACK/.test(sT), 'TRIGGERS bottom line without noise colour: ' + sT); E.ui.sel = 0; }
-{ /* CHAOS: all tracks, a held track pad = only that track */
+{ /* CHAOS: all tracks, a held track pad = only that track (Lef 22 nov) */
   E.ui.menu = false; E.ui.shift = false; E.ui.sel = 0; E.goPage(3, 0); E.render(); E.tracks.forEach(t => t.v.chs = [0]);
   for (let i = 0; i < 10; i++) midi(0xb0, 73, 5); ticks(1);
   ok(E.tracks.every(t => t.v.chs[0] === 50), 'CHAOS turn: all tracks: ' + E.tracks.map(t => t.v.chs[0]).join());
   midi(0x90, 94, 127); ticks(1); for (let i = 0; i < 10; i++) midi(0xb0, 73, 5); ticks(1); midi(0x80, 94, 0); ticks(1);
   ok(E.tracks[2].v.chs[0] === 100 && E.tracks.filter((t, i) => i !== 2).every(t => t.v.chs[0] === 50), 'CHAOS + held T3 pad: only T3: ' + E.tracks.map(t => t.v.chs[0]).join());
   E.tracks.forEach(t => t.v.chs = [0]); E.ui.sel = 0; }
-{ /* 0.118.132: MUTATE shows the new value, PLAY pad on ENGINE, option knob lines, scrollbar */
+{ /* 0.118.132 (Lef 22 nov): MUTATE shows the new value, PLAY pad on ENGINE, option knob lines, scrollbar */
   E.ui.menu = false; E.ui.shift = false; E.ui.sel = 0; E.goPage(3, 0); E.render();
   midi(0x90, 79, 127); midi(0x80, 79, 0); ticks(1); ok(E.ui.toast === 'T1 LENGTH ' + E.tracks[0].len, 'MUTATE LENGTH: ' + E.ui.toast);
   midi(0x90, 81, 127); midi(0x80, 81, 0); ticks(1); ok(/^T1 PROB \d+%$/.test(E.ui.toast), 'MUTATE PROB: ' + E.ui.toast);
@@ -366,15 +366,15 @@ midi(0x90, 3, 0); ticks(3);
   E.tracks[0].v.pitch[3] = 127; E.render(); ok(/B: NEXT NOTE EACH PATTERN HIT$/.test(E.statusNow()), 'MODE B line: ' + E.statusNow()); E.knobTouch(2, false); E.ui.shift = false; E.tracks[0].v.pitch[3] = 0;
   E.goPage(0, 0); E.tracks[0].gen = 0; E.render(); E.knobTouch(0, true); ok(/EUCL: HITS SPREAD EVENLY$/.test(E.statusNow()), 'ALGO line: ' + E.statusNow()); E.knobTouch(0, false);
   E.ui.toast = null; }
-{ /* SAMPLE MONITOR pad: row 3 pad 8 */
+{ /* SAMPLE MONITOR pad: row 3 pad 8 (Lef 22 nov) */
   const T = E.tracks[2]; T.eng = E.SAMPLE; E.ui.sel = 2; E.ui.menu = false; E.goPage(2, 0); T.v.sm[7] = 90;
   midi(0x90, 83, 127); midi(0x80, 83, 0); ticks(1); ok(T.v.sm[7] === 0, 'MONITOR pad: off');
   midi(0x90, 83, 127); midi(0x80, 83, 0); ticks(1); ok(T.v.sm[7] === 90, 'again: back at 90: ' + T.v.sm[7]); }
-{ /* 0.118.133: OSC, WARP, MOD 2 / 3, LFO 3, GRID FX header */
+{ /* 0.118.133: OSC, WARP, MOD 2 / 3, LFO 3, GRID FX header (Lef 22 nov) */
   const T = E.tracks[4]; T.eng = E.WAVE; E.ui.sel = 4; E.ui.menu = false; E.ui.shift = false; E.goPage(2, 0);
   const labs = () => E.knobInfos().map(k => k.lab).join(' ');
   for (let g = 0; g < 20 && E.cpage().name !== 'OSC'; g++) E.pageBy(1); E.render();
-  ok(labs() === 'TUNE.O FINE.O TUNE.B MIX.B VOICES DETUNE ---- ----', 'OSC: ' + labs());
+  ok(labs() === 'TUNE.O FINE.O TUNE.B MIX.B VOICES DETUNE RND.M RND.T', 'OSC: ' + labs());
   E.pageBy(1); E.render(); ok(E.cpage().name === 'WARP' && labs() === 'SYNC.A BEND.A FORM.A FOLD.A SYNC.B BEND.B FORM.B FOLD.B', 'WARP: ' + labs());
   E.ui.shift = true; E.render(); ok(E.knobInfos()[3].lab === 'ASYM.A' && E.knobInfos()[7].lab === 'ASYM.B', 'WARP SHIFT: ' + labs()); E.ui.shift = false;
   E.pageBy(-1); E.render(); const w = E.wwv(T); w[12] = 70;
@@ -396,20 +396,20 @@ midi(0x90, 3, 0); ticks(3);
     ok(E.destAlso(T2, 6, i).join() === 'LFO1' && E.OWN['LFO4.D'].show(T2).endsWith('*') && E.OWN['LFO1.D'].show(T2).endsWith('*'), 'MOD destination star: ' + E.OWN['LFO4.D'].show(T2));
     T2.mdst.fill(-1); ok(!E.OWN['LFO4.D'].show(T2).endsWith('*'), 'no star when alone'); } }
 { const T = E.tracks[0]; E.ui.sel = 0; T.slot = [E.FX_LIB[0], E.FX_LIB[1]]; const h = E.fxHead(T, '6/8'); ok(/6\/8/.test('6/8') && h.length > 0, 'GRID FX header: ' + h); }
-{ /* a held step + PLAY = that step */
+{ /* a held step + PLAY = that step (Lef 22 nov) */
   const T = E.tracks[2]; T.eng = E.SAMPLE; E.ui.sel = 2; E.ui.menu = false; E.ui.shift = false; E.goPage(2, 0); E.ui.stepPage = 0; E.ui.heldStep = 5; vlog.length = 0;
   midi(0x90, 78, 127); midi(0x80, 78, 0); ticks(1); ok(vlog.some(x => /prevs 2 5/.test(x)) && E.ui.stepLk === 5, 'SAMPLE: step 6 held + PLAY = prevs, the step stays (' + vlog.filter(x => /prev|smp/.test(x)).join('|') + ')');
   T.eng = E.WAVE; vlog.length = 0; midi(0x90, 78, 127); midi(0x80, 78, 0); ticks(1); ok(vlog.some(x => /prevs 2 5/.test(x)), 'WAVETABLE: the same');
   { E.ui.heldStep = null; T.eng = E.SAMPLE; const st = E.gen ? JSON.stringify(T.steps || T.pat || null) : ''; midi(0x90, 16 + 3, 127); midi(0x90, 78, 127); midi(0x80, 78, 0); midi(0x80, 16 + 3, 0); ticks(1);
     ok(JSON.stringify(T.steps || T.pat || null) === st, 'real step button 4 held + PLAY: the step does not toggle'); }
   E.ui.heldStep = null; vlog.length = 0; midi(0x90, 78, 127); midi(0x80, 78, 0); ticks(1); ok(vlog.some(x => /prev 2 1/.test(x)), 'no step held: PLAY as before'); }
-{ /* P-LOCK page */
+{ /* P-LOCK page (Lef 22 nov) */
   const T = E.tracks[1]; E.ui.sel = 1; E.ui.menu = false; E.ui.shift = false; E.goPage(2, 0);
   for (let g = 0; g < 20 && E.cpage().name !== 'P-LOCK'; g++) E.pageBy(1); E.render();
   ok(E.cpage().name === 'P-LOCK' && E.knobInfos()[0].lab === 'PLOCK.G' && E.knobInfos()[1].lab === 'PLOCK.H', 'P-LOCK page: ' + E.knobInfos().slice(0, 2).map(k => k.lab + '=' + k.val).join(' '));
   midi(0xb0, 71, 20); const p = E.trackP(T); ok(p[194] > 0.1, 'PLOCK.G reaches the core: ' + p[194].toFixed(3));
   for (let i = 0; i < 9; i++) midi(0xb0, 72, 1); ok(E.trackP(T)[195] === 1, 'PLOCK.H ON reaches the core'); }
-{ /* step hold vs tap, lock view, step off clears its locks */
+{ /* step hold vs tap, lock view, step off clears its locks (Lef 22 nov) */
   const T = E.tracks[0]; E.ui.sel = 0; E.ui.menu = false; E.ui.shift = false; E.ui.stepPage = 0; T.eng = E.WAVE; E.goPage(2, 0); E.render();
   T.steps[6] = true; midi(0x90, 22, 127); wait(400); midi(0x80, 22, 0); ticks(1); ok(T.steps[6] === true, 'held 0.4 s: the step stays on');
   midi(0x90, 22, 127); midi(0x80, 22, 0); ticks(1); ok(T.steps[6] === false, 'a tap: off'); midi(0x90, 22, 127); midi(0x80, 22, 0); ticks(1); ok(T.steps[6] === true, 'a tap: on again');
@@ -417,15 +417,15 @@ midi(0x90, 3, 0); ticks(3);
   const lockTxt = E.knobInfos()[0].val; midi(0x90, 22, 127); ticks(1); E.render(); ok(E.ui.slkShow && E.ui.slkShow[0], 'holding step 7 shows its lock at once: ' + JSON.stringify(E.ui.slkShow && E.ui.slkShow[0] && E.ui.slkShow[0].txt));
   wait(400); midi(0x80, 22, 0); ticks(1); midi(0x90, 22, 127); midi(0x80, 22, 0); ticks(1);
   ok(T.steps[6] === false && !(T.lanes || []).some(l => l && l.u[6] >= 0), 'step off: its P-LOCKs are gone'); }
-{ /* P-LOCK on STRETCH turns smoothly (slow + stop at 100 %) */
-  const T = E.tracks[3]; T.eng = E.SAMPLE; E.ui.sel = 3; E.ui.menu = false; E.ui.shift = false; E.ui.stepPage = 0; E.goPage(2, E.CATS[2].pages.findIndex(p => p.name === 'PITCH/TIME')); E.render(); T.lanes = null;   /* PITCH/TIME */
+{ /* P-LOCK on STRETCH turns smoothly (slow + stop at 100 %) (Lef 22 nov) */
+  const T = E.tracks[3]; T.eng = E.SAMPLE; E.ui.sel = 3; E.ui.menu = false; E.ui.shift = false; E.ui.stepPage = 0; E.goPage(2, E.CATS[2].pages.findIndex(p => p.name === 'PITCH/TIME')); E.render(); T.lanes = null;   /* PITCH/TIME (Lef 4 dec) */
   const sm = T.v.sm; const i0 = E.knobInfos().findIndex(k => k.lab === "STRETCH"); sm[13] = 40;
   midi(0x90, 16 + 2, 127); const seq = [];
   for (let i = 0; i < 70; i++) { midi(0xb0, 71 + i0, 1); const l = (T.lanes || []).find(l => l && /SM.STRETCH/.test(l.kid)); seq.push(l ? l.u[2] : sm[13]); }
   midi(0x80, 16 + 2, 0); ticks(1);
   const mono = seq.every((v, i) => !i || v >= seq[i - 1]), held = seq.filter(v => v === 64).length;
   ok(mono && seq[seq.length - 1] > 64 && held >= 6 && held <= 8 && sm[13] === 40, 'STRETCH P-LOCK: rises evenly, half speed, holds at 100 % (' + seq.join(',') + ')'); }
-{ /* SAMPLE pages in groups + HOLD + PITCH stops */
+{ /* SAMPLE pages in groups + HOLD + PITCH stops (Lef 4 dec) */
   const T = E.tracks[3]; T.eng = E.SAMPLE; E.ui.sel = 3; E.ui.menu = false; E.ui.shift = false; T.lanes = null; E.ui.rec = false;
   const pg = i => { E.goPage(2, i); E.render(); return E.cpage().name + ':' + E.knobInfos().map(k => k.lab).join(' '); };
   const PI = n => E.CATS[2].pages.findIndex(p => p.name === n), p0 = pg(PI('ENGINE 2')), p1 = pg(PI('PITCH/TIME')), p2 = pg(0), p3 = pg(PI('REC/LO-FI'));
@@ -434,21 +434,21 @@ midi(0x90, 3, 0); ticks(3);
   E.goPage(2, E.CATS[2].pages.findIndex(p => p.name === 'PITCH/TIME')); E.render(); T.v.macros[0] = 64; const sq = [];
   for (let i = 0; i < 9; i++) { E.turn(0, 1); sq.push(Math.round((T.v.macros[0] - 64) / 63 * 24)); }
   ok(sq.join() === '0,0,1,2,3,3,3,4,5', 'PITCH: 1 click per semitone, 3 on 0 and +3: ' + sq.join()); }
-{ /* GRID FX pads also on MOD 1-3, P-LOCK, SIDECHAIN */
+{ /* GRID FX pads also on MOD 1-3, P-LOCK, SIDECHAIN (Lef 4 dec) */
   const T = E.tracks[3]; E.ui.sel = 3; const mi = E.CATS[2].pages.findIndex(p => p.name === 'MOD 1'), ei = E.CATS[2].pages.findIndex(p => p.name === 'ENGINE');
   E.goPage(2, mi); E.render(); T.slot[0] = 0; E.padDown(1, 2); E.padUp(1, 2); const on = T.slot[0] === E.padFx(2);
   T.slot[0] = 0; E.goPage(2, ei); E.render(); E.padDown(1, 2); E.padUp(1, 2);
   ok(on && T.slot[0] === 0, 'MOD 1 row 2 = GRID FX pads, ENGINE row 2 not (' + on + ', ' + T.slot[0] + ')'); }
-{ /* OUT meter on PERFORM: draws without error, also with the ceiling block */
+{ /* OUT meter on PERFORM (Lef 4 dec): draws without error, also with the ceiling block */
   let err = null; try { E.ui.opkDb = -6; E.ui.oclipT = Date.now() * 0 + 1e12; E.goPage(3, 0); E.render(); E.goPage(3, 1); E.render(); } catch (e) { err = e; } E.ui.oclipT = 0;
   ok(!err, 'OUT meter on PERFORM ' + (err || '')); }
-{ /* FIT on PITCH/TIME, INIT from PRESETS saves nothing */
+{ /* FIT on PITCH/TIME, INIT from PRESETS saves nothing (Lef 5 dec) */
   const T = E.tracks[3]; T.eng = E.SAMPLE; E.ui.sel = 3; E.goPage(2, E.CATS[2].pages.findIndex(p => p.name === 'PITCH/TIME')); E.render(); const labs = E.knobInfos().map(k => k.lab).join(' ');
   E.OWN['SM.FIT'].setIdx(T, 1); const p = E.trackP(T), on = p[p.length - 141] === 1; E.OWN['SM.FIT'].setIdx(T, 0);
   ok(/STRETCH FIT/.test(labs) && on, 'FIT next to STRETCH, sent to the core: ' + labs);
   const n0 = E.presets.names.filter(Boolean).length; E.presetNewInit(); const e = E.presets.names.findIndex(n => !n);
   ok(E.presets.names.filter(Boolean).length === n0 && E.ui.pi === e && E.ui.act === e, 'PRESETS INIT: nothing saved, cursor on the first empty slot ' + e); }
-{ /* every SAMPLE knob turns evenly as a P-LOCK */
+{ /* every SAMPLE knob turns evenly as a P-LOCK (Lef 22 nov: START too) */
   const T = E.tracks[3]; T.eng = E.SAMPLE; E.ui.sel = 3; E.ui.menu = false; E.ui.shift = false; E.ui.stepPage = 0; const bad = [];
   for (const pg of [0, 1, 2, 3]) { E.goPage(2, pg); E.render(); const name = E.cpage().name;
     for (let k = 0; k < 8; k++) { const lab = E.knobInfos()[k].lab; if (lab === '----' || lab === 'ALGO') continue; T.lanes = null; E.ui.heldStep = null;
@@ -457,7 +457,7 @@ midi(0x90, 3, 0); ticks(3);
       midi(0x80, 16 + 4, 0); ticks(1);
       for (let i = 1; i < seq.length; i++) if (seq[i] < seq[i - 1] - 1e-6) { bad.push(name + ' ' + lab + ': ' + seq.map(v => v.toFixed(2)).join(',')); break; } } }
   ok(!bad.length, 'SAMPLE P-LOCK knobs never jump back: ' + (bad.join(' | ') || 'all even')); }
-{ /* COPY + steps */
+{ /* COPY + steps (Lef 22 nov) */
   const T = E.tracks[5]; E.ui.sel = 5; E.ui.menu = false; E.ui.shift = false; E.ui.stepPage = 0; T.eng = E.WAVE; E.goPage(2, 0); E.render(); T.lanes = null;
   T.steps[2] = true; T.steps[9] = false; T.steps[11] = true;
   midi(0x90, 16 + 2, 127); midi(0xb0, 71, 25); midi(0x80, 16 + 2, 0); ticks(1);
@@ -466,16 +466,16 @@ midi(0x90, 3, 0); ticks(3);
   const l = T.lanes.find(l => l && l.v[2] >= 0); ok(T.steps[9] === true && l && l.v[9] === l.v[2] && T.steps[2] === true, 'pasted to step 10: trigger and P-LOCK');
   midi(0x90, 16 + 11, 127); E.copyDown(); midi(0x80, 16 + 11, 0); midi(0x90, 16 + 12, 127); midi(0x80, 16 + 12, 0); ticks(1); E.copyUp();
   ok(T.steps[11] === true && T.steps[12] === true && !(l.v[12] >= 0), 'step held + COPY = source; it stays on; target gets it (no lock): ' + T.steps[11] + T.steps[12]); }
-{ /* ACID ENGINE 2: SLIDE, ACCENT on 6-7 */
+{ /* ACID ENGINE 2: SLIDE, ACCENT on 6-7 (Lef 22 nov) */
   const T = E.tracks[6]; T.eng = E.ACID; E.ui.sel = 6; E.ui.menu = false; E.ui.shift = false; E.goPage(2, 0); E.render();
   const a = E.knobInfos().map(k => k.lab); E.ui.shift = true; E.render(); const b = E.knobInfos().map(k => k.lab); E.ui.shift = false;
   ok(a[5] === 'SLIDE' && a[6] === 'ACCENT' && a[7] === 'LEVEL' && b[5] === 'TIME.S' && b[6] === 'AMT.A', 'ACID ENGINE (ALGO page): ' + a.join(' ') + ' / SHIFT ' + b.join(' ')); }
-{ /* PITCH 2: MODE, OCTAVE own knobs 7-8, SHIFT = all */
+{ /* PITCH 2: MODE, OCTAVE own knobs 7-8, SHIFT = all (Lef 22 nov) */
   E.ui.sel = 2; E.ui.menu = false; E.ui.shift = false; E.goPage(1, 1); E.render();
   const a = E.knobInfos().map(k => k.lab); E.ui.shift = true; E.render(); const b = E.knobInfos().map(k => k.lab);
   for (let i = 0; i < 20; i++) midi(0xb0, 78, 1); ticks(1); E.ui.shift = false; E.render(); const v2 = E.knobInfos()[7].txt; E.ui.sel = 5; E.render(); const v5 = E.knobInfos()[7].txt;
   ok(a[6] === 'MODE' && a[7] === 'OCTAVE' && b[6] === 'MODE' && b[7] === 'OCTAVE' && v2 === v5, 'PITCH 2: ' + a.join(' ') + ' / SHIFT ' + b.join(' ') + ' / oct ' + v2 + ' ' + v5); }
-{ /* LENGTH: TRIGGERS and PITCH the same; stops 4 hold 5 clicks, 8 16 32 64 hold 8 clicks (1.0.3), 3 6 12 24 48 hold 2 (slow only); fast turns never jump a strong stop */
+{ /* LENGTH (Lef 24 nov, 25 nov: slow = 2 clicks per step): TRIGGERS and PITCH the same; stops 4 hold 5 clicks, 8 16 32 64 hold 8 clicks (1.0.3), 3 6 12 24 48 hold 2 (slow only); fast turns never jump a strong stop */
   const T = E.tracks[3]; E.ui.sel = 3; E.ui.menu = false; E.ui.shift = false; E.goPage(0, 0); E.setLen(T, 16); E.ui.lenAt = null; E.render();
   const r = []; for (let i = 0; i < 8; i++) { midi(0xb0, 78, 1); ticks(1); r.push(T.len); }
   E.setLen(T, 22); E.ui.lenAt = null; midi(0xb0, 78, 5); ticks(1); const f1 = T.len;   /* fast: past the light 24 */
@@ -486,13 +486,13 @@ midi(0x90, 3, 0); ticks(3);
   for (let i = 0; i < 9; i++) { midi(0xb0, 78, 1); ticks(1); q.push(E.pLen(T)); }
   ok(r.join() === '16,16,16,16,16,16,16,16' && f1 === 27 && f2 === 32 && l.join() === '23,24,24,24' && q.join() === '30,31,31,32,32,32,32,32,32',
     'LENGTH: TRIGGERS from 16 ' + r.join() + ', fast 22+5 ' + f1 + ', 17+30 ' + f2 + ', slow 23 ' + l.join() + ' / PITCH from 30 ' + q.join()); }
-{ /* own knob: P-lock shows the dot, DEL + knob clears it */
+{ /* own knob: P-lock shows the dot, DEL + knob clears it (Lef 22 nov) */
   const T = E.tracks[4]; E.ui.sel = 4; E.ui.menu = false; E.ui.shift = false; T.lanes = null; T.steps[0] = true; E.goPage(0, 1); E.render();
   midi(0x90, 16, 127); ticks(1); for (let i = 0; i < 10; i++) midi(0xb0, 73, 1); ticks(1); midi(0x80, 16, 0); ticks(1); E.render();
   const lab = E.knobInfos()[2].lab, r1 = !!E.knobInfos()[2].rec;
   E.ui.delHeld = true; midi(0xb0, 73, 1); ticks(1); E.ui.delHeld = false; E.render(); const r2 = !!E.knobInfos()[2].rec;
   ok(r1 && !r2 && !(T.lanes || []).some(l => l && /^own\/L\.TRIG/.test(l.kid)), lab + ': dot after P-lock ' + r1 + ', after DEL ' + r2 + ' / ' + E.ui.toast); }
-{ /* MENU > BUFFER: SAVE asks which, RENAME, DELETE */
+{ /* MENU > BUFFER: SAVE asks which, RENAME, DELETE (Lef 22 nov) */
   const calls = [], keep = globalThis.efosRecs; let files = ['MY TAKE'];
   globalThis.efosRecs = { list: () => files.slice(), save: (src, n) => { calls.push('save ' + src); return true; }, rename: (a, b) => { calls.push('rename ' + a + '>' + b); return b; }, del: n => { calls.push('del ' + n); files = []; return true; } };
   const T = E.tracks[2]; T.eng = E.SAMPLE; T.smf = 'T3-x'; E.ui.sg = 2; E.ui.sel = 0;
@@ -504,7 +504,7 @@ midi(0x90, 3, 0); ticks(3);
   ok(m1 === 'buffer' && m2 === 'bufsave' && rows === 'SAMPLE BUTTON,T3 SAMPLE' && c1 === 'save gen' && m3 === 'buffiles' && m4 === 'rename' && calls[1] === 'rename MY TAKE>INTRO' && c2 === 2 && calls[2] === 'del MY TAKE',
     'BUFFER menu: ' + [m1, m2, rows, m3, m4].join(' / ') + ' | ' + calls.join(', '));
   globalThis.efosRecs = keep; T.smf = null; E.ui.menu = false; }
-{ /* efosRecs on files: keep the Sample-button take and a track's buffer in Samples/Recordings, rename, delete */
+{ /* efosRecs on files: keep the Sample-button take and a track's buffer in Samples/Recordings, rename, delete (Lef 22 nov) */
   const R = globalThis.efosRecs, K = LIB + '/Recordings/';
   GEN = new Int16Array(30000).map((_, i) => (i % 100) * 300);
   R.save('gen', 'TAKE ONE'); for (let i = 0; i < 40 && fs.existsSync(mp(K + 'TAKE ONE.wav')) === false; i++) ticks(1);
@@ -517,7 +517,7 @@ midi(0x90, 3, 0); ticks(3);
   const dl = R.del('NEW') && !fs.existsSync(mp(K + 'NEW.wav')) && !E.wtFiles().includes('NEW');
   ok(gOk && t2 && inWt && rn && dl && R.list().join() === 'TAKE ONE 2', 'Recordings: gen ' + !!gOk + ', track ' + t2 + ', in WT list ' + inWt + ', rename ' + rn + ', delete ' + dl + ', list ' + R.list().join());
   E.tracks[4].smf = null; }
-{ /* the names on the screen: OWNER.PARAM, no old FUNCTION.LETTER name left on any page of any engine */
+{ /* the names on the screen (Lef 24 nov): OWNER.PARAM, no old FUNCTION.LETTER name left on any page of any engine */
   const T = E.tracks[0], keepE = T.eng, keepS = E.ui.sel, keepC = E.ui.cat, keepP = E.ui.cp.slice(), seen = new Set(), bad = new Set();
   E.ui.sel = 0;
   for (let e = 0; e < E.ENGINES.length; e++) { T.eng = e;
@@ -526,7 +526,7 @@ midi(0x90, 3, 0); ticks(3);
   E.ui.shift = false; T.eng = keepE; E.ui.sel = keepS; E.goPage(keepC, keepP[keepC]);
   if (process.env.EFOS_LABELS) console.log([...seen].sort().join(' '));
   ok(!bad.size && seen.has('P.ENV') && seen.has('W.TYPE') && seen.has('A.TBL') && seen.has('F.DEC'), 'screen names OWNER.PARAM: ' + (bad.size ? [...bad].join(' ') : 'none old')); }
-{ /* DELETE menu: DEL held + track pad, SHIFT = all tracks; the engine stays; UNDO back */
+{ /* DELETE menu (Lef 24 nov): DEL held + track pad, SHIFT = all tracks; the engine stays; UNDO back */
   const T = E.tracks[2], eng = T.eng;
   T.steps = Array(64).fill(true); T.routes[0] = 1; T.pdeg = Array(64).fill(3); T.v.macros[1] = 11;
   T.lanes = [{ p: 3, kid: 'x', v: Array(64).fill(-1).map((_, i) => i < 2 ? .5 : -1), u: Array(64).fill(-1).map((_, i) => i < 2 ? 60 : -1), pk: Array(64).fill(0).map((_, i) => i === 0 ? 1 : 0) }];
@@ -543,10 +543,10 @@ midi(0x90, 3, 0); ticks(3);
   ok(m === 'del' && head === 2 && rows === 'TRIGGERS NOTES MOD P-LOCKS REC-LOCKS SOUND TRACK' && tr && pl && rl && nt && md && sd && tk && all === -1,
     'DELETE menu: ' + [m, head, rows, tr, pl, rl, nt, md, sd, tk, all].join(' / ')); }
 { /* NEBULA in the FX group of the ENGINE menu and in GRID FX */
-  const s1 = true, s2 = true;   /* SOLO: left as it was */
+  const s1 = true, s2 = true;   /* SOLO: left as it was (Lef 24 nov) */
   const fx = E.ENG_GRP.find(g => g[0] === 'FX')[1], tex = E.ENG_GRP.find(g => g[0] === 'TEXTURE')[1];
   ok(s1 && s2 && fx.join() === '19,12' && !tex.includes(12) && E.FX[23][0] === 'NEBULA' && E.FX_LIB.includes(23), 'FX group ' + fx + ', GRID FX ' + E.FX[23][0]); }
-{ /* ECHO GRID FX, LIST.M, the track flash */
+{ /* ECHO GRID FX, LIST.M, the track flash (Lef 24 nov) */
   const T = E.tracks[0]; E.ui.sel = 0;
   const echo = E.FX[24] && E.FX[24][0] === 'TP.DLY' && E.FX[24][1].join() === 'TIME,FDBK,FILTER,MIX' && E.FX_LIB.includes(24);
   E.goPage(0, 1); E.render(); const k = E.knobInfos()[1]; T.v.lm = [0]; const p0 = E.trackP(T)[196];
@@ -554,13 +554,13 @@ midi(0x90, 3, 0); ticks(3);
   const now = Date.now(); E.ui.hit[3] = 0; E.hitMark(3, now); const a = E.hitLit(3);
   E.hitMark(3, now + 5); const gap = E.ui.hit[3] === now + 5 + E.HIT_GAP;
   ok(echo && k.lab === 'LIST.M' && p0 === 0 && p1 === 1 && E.HIT_MS === 25 && a && gap, 'ECHO / LIST.M / flash: ' + [echo, k.lab, p0, p1, E.HIT_MS, a, gap].join(' ')); }
-{ /* an empty step held + a knob turned: the step goes on with its P-lock; SHARK / J60 / HIVE filter on page 1 */
+{ /* an empty step held + a knob turned: the step goes on with its P-lock; SHARK / J60 / HIVE filter on page 1 (Lef 24 nov) */
   const T = E.tracks[0]; E.ui.sel = 0; E.ui.layer = 'track'; E.goPage(E.CATS.findIndex(c => c.name === 'ENGINE'), 0); E.ui.stepPage = 0;
   T.steps[6] = false; midi(0x90, 16 + 6, 127); ticks(1); wait(400); midi(0xb0, 78, 5); ticks(2); midi(0x80, 16 + 6, 0); ticks(2);
   const on = T.steps[6] === true && (T.lanes || []).some(l => l && l.v[6] >= 0);
   const labs = ['SHARK', 'J60', 'HIVE'].map(n => { T.eng = E.ENGINES.indexOf(n); E.goPage(E.CATS.findIndex(c => c.name === 'ENGINE'), 1); E.render(); return E.knobInfos().slice(0, 3).map(k => E.dn(k.lab, T)).join(); });
   ok(on && labs.every(l => l === 'CUTOFF,RESO,F.AMT'), 'P-lock step on: ' + on + ', synth page 1: ' + labs.join(' / ')); }
-{ /* SID engine: BASS group, three pages, its params at the end of the track params */
+{ /* SID engine (Lef 24 nov): BASS group, three pages, its params at the end of the track params */
   const T = E.tracks[1]; E.ui.sel = 1; const ci = E.CATS.findIndex(c => c.name === 'ENGINE');
   const grp = E.ENG_GRP.find(g => g[0] === 'BASS')[1].map(i => E.ENGINES[i]).join();
   T.eng = E.ENGINES.indexOf('SID'); T.v.sid = null; E.render();
@@ -568,7 +568,7 @@ midi(0x90, 3, 0); ticks(3);
   const P = E.trackP(T), sid = P.slice(197, 207).map(v => Math.round(v * 100) / 100).join();
   ok(grp === 'ACID,SHARK,SID,101,MS-20' && pages[1].includes('CUTOFF RESO VAR.S F.AMT F.ATK F.DEC FILT.M CHORD') && pages[0].includes('ARP RATE OCT') && pages[2].startsWith('ENV:ATTACK DECAY SUSTN REL')
     && pages[3].startsWith('CHIP:WAVE PW SUB SUB.L CHIP') && sid === '0.6,0,0.17,0.13,0.25,0.25,0.1,0.13,0.5,0.5', 'SID: ' + grp + ' / ' + pages.join(' / ') + ' / ' + sid); }
-{ /* V1.INT / V2.INT: TRIGGERS row 2 pads 3 / 4 = VAR.1 / VAR.2 every OFF / 1 / 2 / 3 / 4 bars; both may run */
+{ /* V1.INT / V2.INT (Lef 24 nov): TRIGGERS row 2 pads 3 / 4 = VAR.1 / VAR.2 every OFF / 1 / 2 / 3 / 4 bars; both may run */
   const T = E.tracks[0]; E.ui.sel = 0; E.goPage(0, 0); T.altT = 0; T.fillT = 0; T.altEv = 1; T.fillEv = 1;
   const seq = []; for (let i = 0; i < 6; i++) { E.rowPad(2); seq.push(T.altT ? T.altEv : 0); }
   E.rowPad(3); E.rowPad(3); E.rowPad(3); const fe = T.fillEv, both = !!T.altT && !!T.fillT;   /* FILL every 3 */
@@ -576,14 +576,14 @@ midi(0x90, 3, 0); ticks(3);
   const bars = []; for (let b = 1; b <= 6; b++) { E.preTick(b * 16 - 1);   /* the 16th before bar b */ bars.push((E.altNow(T) ? 'A' : '-') + (E.fillNow(T) ? 'F' : '-')); }
   T.altT = 0; T.fillT = 0; E.ui.altOn.fill(false); E.ui.fillOn.fill(false);
   ok(seq.join() === '1,2,3,4,0,1' && fe === 3 && both && ae === 2 && bars.join(' ') === 'A- -F A- -- AF --', 'V1.INT / V2.INT: pad 3 ' + seq.join() + ', FILL every ' + fe + ', both ' + both + ', bars ' + bars.join(' ')); }
-{ /* ALL RANDOM: SHIFT + PERFORM 1 row 4 pad 8; every track, everything, lengths 4 8 16 32 64, engines stay */
+{ /* ALL RANDOM (Lef 24 nov): SHIFT + PERFORM 1 row 4 pad 8; every track, everything, lengths 4 8 16 32 64, engines stay */
   const engs = E.tracks.map(t => t.eng), before = JSON.stringify(E.tracks.map(t => [t.v.macros, t.v.pan, t.len]));
   E.goPage(3, 0); E.setShift(true); E.padDown(3, 7); E.setShift(false); const toast = E.ui.toast;
   const lens = E.tracks.map(t => t.len), okLen = lens.every(n => [4, 8, 16, 32, 64, 128].includes(n)), same = E.tracks.every((t, i) => t.eng === engs[i]);
   const changed = JSON.stringify(E.tracks.map(t => [t.v.macros, t.v.pan, t.len])) !== before;
   E.padDown(3, 7); const tap = E.ui.toast;   /* without SHIFT: still ALL DEFAULT, selected track */
   ok(okLen && same && changed && /ALL RANDOM/.test(toast) && !/RANDOM/.test(tap), 'ALL RANDOM: ' + toast + ' / lengths ' + lens.join() + ' / tap ' + tap); }
-{ /* ROW 4 on PERFORM: with a preset loaded a pad goes back to the last saved version, per track; SHIFT = all tracks; ALL = the whole preset */
+{ /* ROW 4 on PERFORM (Lef 6 dec): with a preset loaded a pad goes back to the last saved version, per track; SHIFT = all tracks; ALL = the whole preset */
   E.ui.shift = false; E.ui.sel = 1; E.goPage(3, 0); const T = E.tracks[1], T0 = E.tracks[0];
   T.len = 24; T.v.pat[6] = 23; T.v.pat[3] = 90; T.v.chs = [30]; T.v.macros[3] = 77; T0.v.pat[3] = 80;
   E.presets.names[5] = 'RESTORE'; E.presets.cache[5] = E.preSnap(); E.ui.act = 5;
@@ -597,7 +597,7 @@ midi(0x90, 3, 0); ticks(3);
   T.len = 8; T.v.macros[3] = 5; E.padDown(3, 7); await wait(); ok(T.len === 24 && T.v.macros[3] === 77, 'ALL: the whole preset back');
   E.ui.act = null; T.v.pat[3] = 10; E.padDown(3, 5); await wait(); ok(T.v.pat[3] === 127, 'no preset loaded: PROB goes to default (' + T.v.pat[3] + ')');
   E.presets.names[5] = null; delete E.presets.cache[5]; }
-{ /* NOISE engine: pages, knobs, core params, random */
+{ /* NOISE engine (Lef 6 dec): pages, knobs, core params, random */
   const T = E.tracks[4]; E.ui.sel = 4; E.ui.shift = false; E.ui.menu = false; T.eng = E.ENGINES.indexOf("NOISE"); const pgs = [];
   E.goPage(2, 0); for (let i = 0; i < 5; i++) { E.render(); const pg = E.cpage(); pgs.push(pg.name + ':' + E.knobInfos().map(k => k.lab).join(',')); E.pageBy(1); }
   E.OWN['NZ.TYPE'].setIdx(T, 9); E.OWN['NZ.VAR'].setIdx(T, 2); E.OWN['NZ.FTYP'].setIdx(T, 2); E.OWN['NZ.QMIX'].set(T, 127);
@@ -606,7 +606,7 @@ midi(0x90, 3, 0); ticks(3);
   ok(pgs.length === 5 && /TYPE\.N,VAR\.N,DENS,SIZE,RATE,COLOR,TUNE\.N,LEVEL/.test(pgs[0]) && /MODEL,CUTOFF,RESO,MORPH,DRV\.F,ENV\.M,MIX\.M/.test(pgs[3]) && /FREQ\.Q,Q,RADIAT,SHAPE,IN\.GN,ENV\.Q,MIX\.Q/.test(pgs[4]), 'NOISE pages: ' + pgs.join(' | '));
   const a = JSON.stringify(E.trackP(T)); for (let i = 0; i < 5; i++) E.engRnd(T); ok(JSON.stringify(E.trackP(T)) !== a && E.OWN['NZ.TUNE'].get(T) === 64, 'NOISE random changes the sound, keeps TUNE.N');
   E.OWN['NZ.TYPE'].setIdx(T, 0); E.OWN['NZ.VAR'].setIdx(T, 0); E.OWN['NZ.FTYP'].setIdx(T, 0); E.OWN['NZ.QMIX'].set(T, 0); }
-{ /* 101 engine: pages, knobs, core params, random */
+{ /* 101 engine (Lef 6 dec): pages, knobs, core params, random */
   const T = E.tracks[5]; E.ui.sel = 5; E.ui.shift = false; E.ui.menu = false; T.eng = E.ENGINES.indexOf("101"); const pgs = [];
   E.goPage(2, 0); for (let i = 0; i < 5; i++) { E.render(); const pg = E.cpage(); pgs.push(pg.name + ':' + E.knobInfos().map(k => k.lab).join(',')); E.pageBy(1); }
   E.OWN['S1.SUBM'].setIdx(T, 2); E.OWN['S1.ARP'].setIdx(T, 3); E.OWN['S1.PUL'].set(T, 127);
@@ -615,15 +615,15 @@ midi(0x90, 3, 0); ticks(3);
   ok(pgs.length === 5 && /^ENGINE:SAW,PULSE,SUB,NOISE,PW,PWM,SUB\.M,LEVEL/.test(pgs[0]) && /^ENGINE 2:CUTOFF,RESO,VAR\.S,F\.ENV,----/.test(pgs[1]) && /^ENV:ATTACK,DECAY,SUSTN,REL,----/.test(pgs[2]) && /^LFO:L\.RATE,L\.WAVE,L\.PIT,L\.FLT,PW\.SRC,KEY\.F,VAR\.D/.test(pgs[3]) && /^ARP:ARP,ARP.R,OCT,HOLD,VOICNG/.test(pgs[4]), '101 pages: ' + pgs.join(' | '));
   const a = JSON.stringify(E.trackP(T)); for (let i = 0; i < 5; i++) E.engRnd(T); ok(JSON.stringify(E.trackP(T)) !== a && E.OWN['S1.ARP'].idx(T) === 3, '101 random changes the sound, keeps the ARP');
   E.OWN['S1.SUBM'].setIdx(T, 0); E.OWN['S1.ARP'].setIdx(T, 0); E.OWN['S1.PUL'].set(T, 0); T.eng = 0; }
-{ /* scales in four groups, 3 clicks per scale */
+{ /* scales in four groups, 3 clicks per scale (Lef 9 dec) */
   const T = E.tracks[2]; E.ui.sel = 2; E.ui.shift = false; E.ui.menu = false;
   ok(E.SCALES.length === 40 && E.SCALES[2][0] === 'MAJOR' && E.SCALES[2][4] === 'CONVENTIONAL' && E.SCALES[20][4] === 'DISSONANT' && E.SCALES[39][0] === 'GAMMA' && E.SCALES[39][4] === 'MICROTONAL', 'scales grouped: ' + E.SCALES.map(x => x[0]).join(' '));
   E.goPage(E.CATS.findIndex(c => c.name === 'PITCH'), 1); E.render(); E.ui.ownAcc = 0; const was = E.OWN.SCALE.idx(T);
   for (let i = 0; i < 2; i++) E.turn(0, 1); const i2 = E.OWN.SCALE.idx(T); E.turn(0, 1); const i3 = E.OWN.SCALE.idx(T); for (let i = 0; i < 12; i++) E.turn(0, 1); const i4 = E.OWN.SCALE.idx(T);
   ok(i2 === was && i3 === was + 1 && i4 === was + 5, 'SCALE: 3 clicks per scale, no speed-up: ' + [was, i2, i3, i4]);
-  { E.goPage(E.CATS.findIndex(c => c.name === 'PERF'), 1); E.render(); E.ui.ownAcc = 0; E.ui.gAcc = 0; const g0 = Math.floor(E.glob[0] / 128 * 41); for (let i = 0; i < 2; i++) E.turn(4, 1); const g2 = Math.floor(E.glob[0] / 128 * 41); E.turn(4, 1); const g3 = Math.floor(E.glob[0] / 128 * 41); for (let i = 0; i < 12; i++) E.turn(4, 1); const g4 = Math.floor(E.glob[0] / 128 * 41);
+  { E.goPage(E.CATS.findIndex(c => c.name === 'PERF'), 1); E.render(); E.ui.ownAcc = 0; E.ui.gAcc = 0; const g0 = Math.floor(E.glob[0] / 128 * 41); for (let i = 0; i < 2; i++) E.turn(1, 1); const g2 = Math.floor(E.glob[0] / 128 * 41); E.turn(1, 1); const g3 = Math.floor(E.glob[0] / 128 * 41); for (let i = 0; i < 12; i++) E.turn(1, 1); const g4 = Math.floor(E.glob[0] / 128 * 41);
     ok(g2 === g0 && g3 === g0 + 1 && g4 === g0 + 5, 'MAIN SCALE: 3 clicks per scale: ' + [g0, g2, g3, g4]); } }
-{ /* ROM player: an .sfz in the sample list loads its region, loop and transpose */
+{ /* ROM player (Lef 9 dec): an .sfz in the sample list loads its region, loop and transpose */
   const D = LIB + '/ROMtest/jv'; wav(D + '/AHH1 Samples/AHH2.wav', 44100, 1, 16, 2, t => Math.sin(2 * Math.PI * 220 * t) * 0.5);
   fs.writeFileSync(mp(D + '/AHH1.sfz'), '/////\n//// Creator : Kontakt\n<global>\nglobal_label=AHH1\nvolume=-9.21 amp_veltrack=64.00\nloop_mode=loop_continuous loop_start=26403 loop_end=77076 loop_crossfade=0.5\n\n<group>\ngroup_label=1 samples\n\n<region>\nsample=AHH1 Samples/AHH2.wav\npitch_keycenter=48\nlokey=12 hikey=96\noffset=0 end=86216\ntranspose=-24\n');
   const L = globalThis.efosFiles.list('ROMtest/jv'); ok(L.map(f => f.n + (f.sfz ? '*' : '')).join() === 'AHH1.sfz*', 'sfz listed, its Samples folder hidden: ' + L.map(f => f.n).join());
@@ -633,7 +633,7 @@ midi(0x90, 3, 0); ticks(3);
   const v = E.tracks[6].v.sm, Lms = B[6].pcm.length / 44.1;
   ok(B[6].pcm.length === 88200 && v[14] === E.toV(3, 6) && v[5] === E.toV(0, 49) && Math.abs(v[1] - 26403 / 88200 * 127) < 1e-6 && v[2] > 100 && v[2] < 127 && T.smn === 'AHH1', 'sfz: loop L.FWD, PITCH -24, START at the loop: ' + [B[6].pcm.length, v[14], v[5], v[1], v[2], T.smn]);
   fs.rmSync(mp(LIB + '/ROMtest'), { recursive: true, force: true }); T.eng = 0; }
-{ /* MS-20 and POLYSIX: pages, knobs, core params at the end, random */
+{ /* MS-20 and POLYSIX (Lef 9 dec): pages, knobs, core params at the end, random */
   const T = E.tracks[5]; E.ui.sel = 5; E.ui.shift = false; E.ui.menu = false;
   const pagesOf = name => { T.eng = E.ENGINES.indexOf(name); const pgs = []; E.goPage(2, 0); for (let i = 0; i < 8; i++) { E.render(); const pg = E.cpage(); pgs.push(pg.name + ':' + E.knobInfos().map(k => k.lab).join(',')); E.pageBy(1); } return pgs; };
   const ms = pagesOf('MS-20'); const kp = pagesOf('POLYSIX');
@@ -648,18 +648,18 @@ midi(0x90, 3, 0); ticks(3);
   ok(Math.abs(P[n - 23 + 6] - 5.5 / 6) < 1e-6 && Math.abs(P[n - 23 + 17] - 2.5 / 4) < 1e-6 && E.OWN['K6.VOICE'].show(T) === '6', 'POLYSIX core params: ' + [P[n - 17], P[n - 6]] + ' voices ' + E.OWN['K6.VOICE'].show(T));
   const b = JSON.stringify(E.trackP(T)); for (let i = 0; i < 5; i++) E.engRnd(T); ok(JSON.stringify(E.trackP(T)) !== b && E.OWN['K6.VOICE'].idx(T) === 5, 'POLYSIX random changes the sound, keeps the voices');
   T.eng = 0; }
-{ /* HANDS noise layer: MIX.N TYPE.N ATK.N DEC.N on ENGINE knobs 4-7, sent to the core */
+{ /* HANDS noise layer (Lef 6 dec): MIX.N TYPE.N ATK.N DEC.N on ENGINE knobs 4-7, sent to the core */
   const T = E.tracks[3]; E.ui.sel = 3; E.ui.shift = false; E.ui.menu = false; T.eng = E.ENGINES.indexOf("HANDS"); E.goPage(2, 0); E.render(); const labs = E.knobInfos().map(k => k.lab).join(' ');
   E.OWN['HN.MIX'].set(T, 127); E.OWN['HN.TYPE'].setIdx(T, 2); E.OWN['HN.ATK'].set(T, 127); E.OWN['HN.DEC'].set(T, 127); E.OWN['HN.FLT'].set(T, 127);
   const p = E.trackP(T), n = p.length - 31, ok4 = p[n - 99] === 1 && Math.abs(p[n - 98] - 2.5 / 4) < 1e-6 && p[n - 97] === 1 && p[n - 96] === 1;
   E.OWN['HN.MIX'].set(T, 0); E.OWN['HN.TYPE'].setIdx(T, 0); E.OWN['HN.ATK'].set(T, 0); E.OWN['HN.DEC'].set(T, 50);
   ok(/^CLAPS GAP ROOM TYPE\.N FILT\.N ATK\.N DEC\.N LEVEL$/.test(labs) && ok4, 'HANDS noise knobs 4-7 and core: ' + labs + ' ' + [p[n - 99], p[n - 98], p[n - 97], p[n - 96]]); }
-{ /* ENGINE page 1: FILTER / CUTOFF, the old knob 6, VAR.S, then ATTACK DECAY CURVE, VAR.D, LEVEL, on every engine */
+{ /* ENGINE page 1 (Lef 24 nov): FILTER / CUTOFF, the old knob 6, VAR.S, then ATTACK DECAY CURVE, VAR.D, LEVEL, on every engine */
   const T = E.tracks[0], e0 = T.eng, out = []; E.ui.sel = 0; E.ui.shift = false;
   for (const e of [E.ACID, 0]) { T.eng = e; E.goPage(2, 1); E.render(); out.push(E.knobInfos().map(k => E.dn(k.lab, T)).join(' ')); }
   T.eng = e0; E.render();
   ok(out[0] === 'CUTOFF F.ENV VAR.S CURVE ---- ---- GATE VAR.D' && out[1] === 'FILTER P.ENV VAR.S CURVE F.CRV F.AMT HOLD VAR.D', 'ENGINE page 1: ACID ' + out[0] + ' / FM-PERC ' + out[1]); }
-{ /* TRIG CONDITIONS: hold a step + jog press = the menu; a condition on an empty step puts the step there; FILL = row 2 pad 5, held */
+{ /* TRIG CONDITIONS (Lef 25 nov): hold a step + jog press = the menu; a condition on an empty step puts the step there; FILL = row 2 pad 5, held */
   const T = E.tracks[0]; E.ui.sel = 0; E.goPage(0, 0); E.ui.menu = false; E.ui.stepPage = 0; T.steps[3] = false; T.cond = [];
   E.ui.heldStep = 3; E.condHint(); const hint = E.toastNow(); const can = E.condOk(); midi(0xb0, 3, 127); midi(0xb0, 3, 0);   /* the real jog press */ const open = E.ui.menu === 'cond'; E.render();
   E.ui.si = 2; E.jogPress(); E.ui.heldStep = null; const ab0 = E.trackState(T).cond[3], km = E.ui.menu;   /* A:B opens at 1:2 */
@@ -673,7 +673,7 @@ midi(0x90, 3, 0); ticks(3);
   T.steps[3] = true; E.ui.stepT0 = 0; E.ui.stepLk = null; E.stepClick(3); const gone = !(T.cond[3]);
   ok(hint === 'PRESS JOG FOR TRIG CONDITIONS' && can && open && km === 'condk' && ab0 === 22 && ab1 === '1:3' && ab2 === '2:3' && ab3 === '2:2' && closed && pc === '55%' && st === 22 && on && fh === 1 && fr === 0 && lb && gone && E.PADS[0].slice(0, 5).join() === 'VAR.1,VAR.2,V1.INT,V2.INT,FILL',
     'TRIG CONDITIONS: hint ' + hint + ', menu ' + open + ' ' + km + ', A:B ' + [ab0, ab1, ab2, ab3] + ', closed ' + closed + ', PROB ' + pc + ', 1:2 = ' + st + ', step on ' + on + ', FILL ' + fh + '/' + fr + ', LAST ' + lb + ', off clears ' + gone + ', row 2 ' + E.PADS[0].slice(0, 5).join()); }
-{ /* 128 steps: LENGTH and PITCH LENGTH to 128, 8 step pages, LOOP.N up to 128, old presets keep their lengths */
+{ /* 128 steps (Lef 25 nov): LENGTH and PITCH LENGTH to 128, 8 step pages, LOOP.N up to 128, old presets keep their lengths */
   const T = E.tracks[0]; E.ui.sel = 0; E.goPage(0, 0); E.setLen(T, 128); const st = E.trackState(T);
   E.ui.stepPage = 0; for (let i = 0; i < 9; i++) E.stepPageBy(1); const pg = E.ui.stepPage;
   const old = [{ len: 64, v: { pat: [0, 0, 0, 127, 64, 0, 127, 64], pitch: [0, 0, 0, 0, 127, 0, 0, 64] }, pdeg: Array(64).fill(0), steps: Array(64).fill(true) }];
@@ -682,16 +682,16 @@ midi(0x90, 3, 0); ticks(3);
   E.setLen(T, 16); E.ui.stepPage = 0;
   ok(T.v.pat[6] === 15 && st.sw.length === 4 && pg === 7 && o.v.pat[6] === 63 && o.v.pitch[4] === 63 && o.pdeg.length === 128 && mx > 64 && mx <= 128 && E.RPTS.slice(-2).join() === '96,128',
     '128 STEPS: pages to ' + pg + ', old 64 kept (' + o.v.pat[6] + ',' + o.v.pitch[4] + '), random max ' + mx + ', LOOP.N ' + E.RPTS.slice(-2).join()); }
-{ /* the active preset survives a restart: number and * marker */
+{ /* the active preset survives a restart (Lef 25 nov): number and * marker */
   E.ui.act = 5; E.preRef(); E.saveState(); E.ui.act = null; E.ui.actH = null; E.ui.actRef = null; E.loadState();
   const kept = E.ui.act === 5, clean = !E.preDirtyNow(); E.tracks[0].v.macros[0] = (E.tracks[0].v.macros[0] + 7) % 128; const dirty = E.preDirtyNow();
   ok(kept && clean && dirty, 'ACTIVE PRESET after restart: number ' + kept + ', no * ' + clean + ', * after a change ' + dirty); }
-{ /* MENU > VERSION opens without a crash (NEBULA in the FX bench) and lists MOVE INFO; a battery field in it feeds the MENU indicator */
+{ /* MENU > VERSION opens without a crash (NEBULA in the FX bench) and lists MOVE INFO; a battery field in it feeds the MENU indicator (Lef 25 nov) */
   const R = globalThis.efosPower(), mi = R.some(r => r[0] === 'MOVE INFO'), none = E.moveBat();
   const keep = globalThis.host_get_move_info; globalThis.host_get_move_info = () => ({ valid: true, playing: 0, batteryLevel: 0.73, isCharging: true });
   const b = E.moveBat(); globalThis.host_get_move_info = keep;
   ok(mi && none === null && b && b.p === 73 && b.chg, 'VERSION: MOVE INFO listed ' + mi + ', battery from move info ' + JSON.stringify(b)); }
-{ /* OTOMAT: ALGO = OTOMAT, its page, the field goes to the core with the track mask */
+{ /* OTOMAT (Lef 26 nov): ALGO = OTOMAT, its page, the field goes to the core with the track mask */
   const T = E.tracks[3]; E.ui.sel = 3; E.tracks[0].oto = null; E.OWN.ALGO.setIdx(T, 4);
   E.goPage(0, 0); E.render(); const labs = E.knobInfos().slice(0, 4).map(k => k.lab).join(), page = !E.CATS[0].pages.some(p => p.name === 'OTOMAT');
   const own = E.tracks[0].oto.some(c => (c[2] & 1) ? c[1] === 3 : c[0] === 3);
@@ -700,7 +700,7 @@ midi(0x90, 3, 0); ticks(3);
   ok(E.ALGO_N[4] === 'OTOMAT' && page && labs === 'ALGO,CELL,COL,ROW' && own && c && c[2] === 2 && line.startsWith('OT 8 ') && line.split(' ').length === 2 + E.tracks[0].oto.length,
     'OTOMAT: page ' + page + ', own cell ' + own + ', ' + labs + ', cell ' + c + ', ' + line);
   E.OWN.ALGO.setIdx(T, 0); E.goPage(0, 0); }
-{ /* MIDI MAPPINGS: devices UC4 + FADERPUNK (absolute), NEW from the device, auto name, live save, LOAD, rename, delete */
+{ /* MIDI MAPPINGS (Lef 5 dec): devices UC4 + FADERPUNK (absolute), NEW from the device, auto name, live save, LOAD, rename, delete */
   const C = E.ctlSet(); C.dev = 4; C.map = {}; C.pre = []; C.pa = -1; E.ui.menu = 'ctl';
   E.ctlNew(); const n1 = C.pre[0].n; E.ctlNew(); const n2 = C.pre[1].n;
   C.map['1:7'] = { c: 0, p: 0, k: 2, s: 0, n: 'X' }; C.dev = 3; E.ctlMidi(0xb0, 7, 10); E.ctlMidi(0xb0, 7, 20);
@@ -714,7 +714,7 @@ midi(0x90, 3, 0); ticks(3);
 { /* every screensaver draws over minutes without an exception (the animation loop dies on one) */
   let bad = []; for (const ty of E.SAVERS) for (const T of [0.1, 3, 7, 14, 30, 61, 120, 300, 900, 3600, 36000]) { E.saverStart(ty); E.ui.saver.t0 = performance.now() - T * 1000; try { E.drawSaver(); } catch (e) { bad.push(ty + '@' + T + ': ' + e.message); } E.ui.saver = null; }
   ok(!bad.length, 'SAVERS draw: ' + (bad.join(' | ') || E.SAVERS.join())); }
-{ /* ALGO page first on every engine, LEVEL on knob 8, every knob once per engine */
+{ /* ALGO page first on every engine, LEVEL on knob 8, every knob once per engine (Lef 5 dec) */
   const T = E.tracks[7], e0 = T.eng; E.ui.sel = 7; E.ui.menu = false; E.ui.shift = false; const bad = [], dump = [];
   for (let e = 0; e < E.ENGINES.length; e++) { T.eng = e; if (e === E.SNARE) E.snareAlgo(T, 0); const pg = [];
     for (const i of E.pgVis(2).slice(0, 7)) { E.goPage(2, i); E.render(); pg.push(E.cpage().name + ':' + E.knobInfos().map(k => k.lab).join(' ')); if (process.env.DUMPS && i < 4) { E.ui.shift = true; E.render(); pg.push('  SHIFT:' + E.knobInfos().map(k => k.lab).join(' ')); E.ui.shift = false; } }
@@ -724,12 +724,12 @@ midi(0x90, 3, 0); ticks(3);
     dump.push(E.ENGINES[e] + ' | ' + pg.join(' | ')); }
   T.eng = e0; if (process.env.DUMP) console.log(dump.join('\n'));
   ok(!bad.length, 'ENGINE pages: ' + (bad.join(' ## ') || 'LEVEL on knob 8 of page 1, no knob twice')); }
-{ /* SAMPLE START / LENGTH: SHIFT + turn = fine (1/8 click), this track only; a plain turn is whole clicks again */
+{ /* SAMPLE START / LENGTH: SHIFT + turn = fine (1/8 click), this track only; a plain turn is whole clicks again (Lef 5 dec) */
   const T = E.tracks[3], U = E.tracks[4]; T.eng = E.SAMPLE; U.eng = E.SAMPLE; E.ui.sel = 3; E.ui.menu = false; E.ui.shift = false; E.goPage(2, 0); E.render();
   const sm = t => t.v.sm; sm(T)[1] = 50; sm(U)[1] = 50; E.ui.shift = true; E.turn(1, 1); E.turn(1, 1); const a = sm(T)[1], other = sm(U)[1]; E.ui.shift = false;
   E.turn(1, 1); const b = sm(T)[1]; E.ui.shift = true; E.turn(2, -1); const c = sm(T)[2]; E.ui.shift = false;
   ok(a === 50.25 && other === 50 && b === 51 && c < 127 && !Number.isInteger(c), 'SAMPLE START fine: ' + [a, other, b, c]); }
-{ /* NEBULA makes its own sound: SOURCE = tracks, PING, OSC, NOISE; a new NEBULA starts on OSC; knob 7 = WAVE on OSC, RESO on PING, empty on a track */
+{ /* NEBULA makes its own sound (Lef 5 dec): SOURCE = tracks, PING, OSC, NOISE; a new NEBULA starts on OSC; knob 7 = WAVE on OSC, RESO on PING, empty on a track */
   const T = E.tracks[7]; const e0 = T.eng; E.ui.sel = 7; E.ui.menu = false; E.ui.shift = false; T.eng = E.ENGINES.indexOf('NEBULA'); E.nebSound(T, false); E.goPage(2, 0); E.render();
   const lab7 = () => { E.render(); return E.knobInfos()[6].lab; }, src0 = E.nebSrc(T), l0 = lab7(), v0 = E.knobInfos()[5].lab;
   T.v.macros[6] = E.toV(7, 10); const lp = lab7(); T.v.macros[6] = E.toV(9, 10); const ln = E.nebSrc(T); T.v.macros[6] = E.toV(2, 10); const lt = lab7(); T.v.macros[6] = E.toV(8, 10);
@@ -739,7 +739,7 @@ midi(0x90, 3, 0); ticks(3);
   const T = E.tracks[1]; T.len = 16; T.steps = Array(128).fill(false); [1, 4, 8, 12, 15].forEach(i => T.steps[i] = true);
   const d = E.destListAll(T).filter(e => /^TRIG\./.test(e.lab)).map(e => e.lab + ':' + e.p).join(), st = E.trackState(T);
   ok(d === 'TRIG.P:11,TRIG.D:327,TRIG.R:328' && st.p[327] === 1 && st.p[328] === 0.5 && st.prio[8] === 0 && st.prio[4] === 1 && st.prio[12] === 2 && st.prio[1] === 3 && st.prio[15] === 4, 'TRIG.D / TRIG.R: ' + d + ' ' + [st.p[327], st.p[328], st.prio.slice(0, 16)]); }
-{ /* PRESETS: a readable file per slot in UserLibrary/EFOS/Presets, Backup of what is replaced or deleted, the old single file read once */
+{ /* PRESETS (Lef 10 dec): a readable file per slot in UserLibrary/EFOS/Presets, Backup of what is replaced or deleted, the old single file read once */
   const PD = '/data/UserData/UserLibrary/EFOS/Presets', ls = d => { try { return fs.readdirSync(mp(d)).sort(); } catch (e) { return []; } };
   fs.rmSync(mp(PD), { recursive: true, force: true });
   E.presets.names = Array(E.presets.names.length).fill(null); E.presets.cache = {};
@@ -758,7 +758,7 @@ midi(0x90, 3, 0); ticks(3);
   const n1 = E.presets.names.slice(0, 3).join('|'), f = fs.readdirSync(mp(PD)).sort().join('|');
   E.presets.names = Array(E.presets.names.length).fill(null); E.presets.cache = {}; E.presetInit();
   ok(n1 === 'OLD ONE||OLD TWO' && f === '01 OLD ONE.json|03 OLD TWO.json|_index.json' && E.presets.names[2] === 'OLD TWO' && E.presets.cache[2] === '{"c":2}', 'PRESETS migration: ' + [n1, f, E.presets.names[2]]); }
-{ /* the new rhythm ALGOs: INTERVAL DOUBLE HEMIOLA PHRASE MARKOV, any length up to 128, KNOB 2 = their own choice */
+{ /* the new rhythm ALGOs (Lef 10 dec): INTERVAL DOUBLE HEMIOLA PHRASE MARKOV, any length up to 128, KNOB 2 = their own choice */
   const T = E.tracks[5]; E.ui.sel = 5; T.dens = 5; T.rot = 0; T.xi = 0; const out = [];
   for (const [g, nm] of [[10, 'INTERV'], [12, 'DOUBLE'], [14, 'HEMIOL'], [16, 'PHRASE'], [18, 'MARKOV']]) {
     E.OWN.ALGO.setIdx(T, E.ALGOS.indexOf(g)); const res = [];
@@ -768,20 +768,20 @@ midi(0x90, 3, 0); ticks(3);
   E.OWN.ALGO.setIdx(T, E.ALGOS.indexOf(14)); E.setLen(T, 16); T.dens = 7; T.xi = 0; T.steps = E.gen(T); const hem = T.steps.slice(0, 16).map((v, i) => v ? i : -1).filter(i => i >= 0).join();
   E.OWN.ALGO.setIdx(T, 0); E.setLen(T, 16);
   ok(!out.length && hem === '0,4,5,8,11,12', 'new ALGOs: ' + (out.join(' ; ') || 'all five make hits at 16, 64, 128; HEMIOLA 3:4 = ' + hem)); }
-{ /* ARP on PITCH 3: its own page for every engine, the four with an ARP of their own show ----, the values go to the core */
+{ /* ARP on PITCH 3 (Lef 10 dec): its own page for every engine, the four with an ARP of their own show ----, the values go to the core */
   const T = E.tracks[6]; E.ui.sel = 6; E.ui.menu = false; E.ui.shift = false; T.eng = 0; E.goPage(1, E.CATS[1].pages.findIndex(p => p.name === 'PITCH 3')); E.render();
   const labs = E.knobInfos().map(k => k.lab).join(' '); T.eng = E.ENGINES.indexOf('101'); E.render(); const l101 = E.knobInfos().map(k => k.lab).join(' '); T.eng = 0;
   E.OWN['AR.ON'].setIdx(T, 3); E.OWN['AR.RATE'].setIdx(T, 4); E.OWN['AR.OCT'].setIdx(T, 2); E.OWN['AR.SRC'].setIdx(T, 1); E.OWN['AR.HLD'].setIdx(T, 1);
   const P = E.trackP(T), n = P.length, a = P.slice(n - 29, n - 21), sh = E.OWN['AR.ON'].show(T) + ' ' + E.OWN['AR.RATE'].show(T);
   ok(labs === 'ARP RATE OCT GATE VAR.A SWING HOLD SRC' && l101 === '---- ---- ---- ---- ---- ---- ---- ----' && Math.abs(a[0] - 3.5 / 6) < 1e-6 && Math.abs(a[1] - 4.5 / 8) < 1e-6 && Math.abs(a[2] - 2.5 / 4) < 1e-6 && a[3] === 1 && a[6] === 1 && a[7] === 1 && sh === 'UP/DN 1/64',
     'ARP page: ' + labs + ' | 101: ' + l101 + ' | ' + a.map(v => Math.round(v * 100) / 100) + ' ' + sh); E.goPage(0, 0); }
-{ /* SEND pad 4 / 8 and grid FX: pad held + JOG */
+{ /* SEND pad 4 / 8 and grid FX: pad held + JOG (Lef 15 dec) */
   const T = E.tracks[5]; E.ui.sel = 5; E.ui.menu = false; E.ui.shift = false; T.v.sp = [44, 44]; E.ui.sendEdit = { ki: 0, c: 3, k: 'sA' };
   E.turn(0, 5); const k0 = T.v.sp[0]; E.turn('jog', 5); const j1 = T.v.sp[0]; E.ui.sendEdit = null;
   ok(k0 === 44 && j1 === 49, 'SEND pad held: a knob does nothing, the jog sets the value: ' + k0 + ',' + j1);
   E.goPage(2, E.FXPG); const f0 = E.padFx(0), c0 = E.FX_CATS ? 0 : 0; E.ui.fxPick = { r: 1, c: 0 }; E.ui.fxAcc = 0; E.turn(0, 8); const f1 = E.padFx(0); E.turn('jog', 1); const f2 = E.padFx(0); E.ui.fxPick = null;
   ok(f1 === f0 && f2 !== f0, 'grid FX pad held: knob nothing, jog one effect: ' + f0 + ',' + f1 + ',' + f2); void c0; E.goPage(0, 0); }
-{ /* ENGINE 3 of the drum engines: RESO, FB.AUX, FB.TON */
+{ /* ENGINE 3 of the drum engines (Lef 15 dec): RESO, FB.AUX, FB.TON */
   const T = E.tracks[6]; E.ui.sel = 6; E.ui.menu = false; E.ui.shift = false; const out = [];
   for (const [nm, e] of [['THUMP', E.ENGINES.indexOf('THUMP')], ['SNARE', E.SNARE], ['FM', 0], ['SOPHIE', E.ENGINES.indexOf('SOPHIE')], ['SAMPLE', E.SAMPLE]]) { T.eng = e; const vis = E.pgVis(2).map(i => E.CATS[2].pages[i].name); const pi = E.pgVis(2).filter(i => E.CATS[2].pages[i].name === 'ENGINE 3').pop();
     if (pi != null && nm !== 'SAMPLE') { E.goPage(2, pi); E.render(); out.push(nm + ':' + E.knobInfos().map(k => k.lab).join(' ')); } else out.push(nm + ': none'); void vis; }
@@ -789,12 +789,21 @@ midi(0x90, 3, 0); ticks(3);
   ok(/^THUMP:.*FILTER RESO FB\.AUX FB\.TON/.test(out[0]) && /^SNARE:RESO FB\.AUX FB\.TON/.test(out[1]) && /^FM:RESO FB\.AUX FB\.TON/.test(out[2]) && /^SOPHIE:TYPE\.F FB\.AUX FB\.TON/.test(out[3]) && out[4] === 'SAMPLE: none', 'ENGINE 3 drums: ' + out.join(' | '));
   T.eng = E.ENGINES.indexOf('THUMP'); E.OWN['SH.FILT'].set(T, 10); E.OWN['SH.RES'].set(T, 127); E.OWN['FB.AUX'].set(T, 127); E.OWN['FB.TON'].set(T, 0); const p = E.trackP(T), n = p.length;
   ok(Math.abs(p[n - 10] - 10 / 127) < 1e-6 && p[n - 9] === 1 && p[n - 8] === 1 && p[n - 7] === 0, 'ENGINE 3 values reach the core: ' + [p[n - 10], p[n - 9], p[n - 8], p[n - 7]]); E.goPage(0, 0); }
-{ /* EVOLVE on PERFORM 2 */
+{ /* RANDOMIZE MODULATION (Lef 18 dec): wavetable engines, RND.M chance, RND.T bars; no PITCH / LEVEL / PAN destinations */
+  const T = E.tracks[4]; T.eng = E.ENGINES.indexOf('WAVETABLE'); T.tlock = false; E.wrnv(T)[0] = 127; E.wrnv(T)[1] = 1;
+  const before = JSON.stringify([T.routes, T.mdst, T.v.mod]); E.wtRndTick(16);
+  const after = JSON.stringify([T.routes, T.mdst, T.v.mod]);
+  ok(before !== after, 'RND.M 100 %: modulation drawn anew on the bar line');
+  E.wrnv(T)[1] = 0; const b2 = JSON.stringify(T.v.mod); E.wtRndTick(32); ok(b2 === JSON.stringify(T.v.mod), 'RND.T OFF: nothing moves'); E.wrnv(T)[0] = 0; }
+{ /* DEC.ALL / DEC.VAR (Lef 18 dec): every track at once */
+  E.tracks.forEach(u => u.tlock = false); E.OWN['DR.DEC'].set(E.tracks[0], 77); E.OWN['DR.VD'].set(E.tracks[0], 100);
+  ok(E.tracks.every(u => u.v.macros[1] === 77 && u.v.vd[0] === 100), 'DEC.ALL and DEC.VAR reach all 8 tracks'); }
+{ /* EVOLVE on PERFORM 2 (Lef 15 dec) */
   E.ui.sel = 0; E.ui.menu = false; E.ui.shift = false; E.goPage(3, 1); E.render();
   const labs = E.knobInfos().map(k => k.lab).join(' ');
-  ok(/^\S+ EVO\.AM EVO\.IN EVO\.BR /.test(labs), 'PERFORM 2 knobs: ' + labs);
+  ok(/^\S+ SCL\.M ROOT\.M /.test(labs), 'PERFORM 2 knobs (1.0.20): ' + labs);
   const snap = () => JSON.stringify(E.tracks.map(t => [t.v.macros, t.v.fx, t.v.pat, t.len, t.gen]));
-  E.ui.evoOn = 1; E.glob[10] = 127; E.glob[11] = 60; E.glob[12] = E.toV(1, 5);   /* AMOUNT 100 %, INTENS about 50 %, EVERY 8 */
+  E.ui.evoOn = 1; E.glob[10] = 127; E.glob[11] = 60; E.glob[12] = E.toV(9, 16);   /* AMOUNT 100 %, INTENS about 50 %, EVERY 8 bars */
   const a = snap(); E.evoTick(0); const b = snap(); E.evoTick(64); const c = snap(); E.evoTick(127); const d = snap(); E.evoTick(128);
   ok(a !== c && c !== d, 'EVOLVE: the sound glides over the bars (' + [a === b, b === c, c === d] + ')');
   E.glob[12] = 0; E.evoTick(200); ok(true, 'EVOLVE off: no-op'); E.glob[12] = E.toV(1, 5); E.ui.evoOn = 0; E.evoTick(300); ok(true, 'EVOLVE switch off: no-op'); E.ui.evoOn = 1; E.glob[12] = 0;
@@ -804,36 +813,43 @@ midi(0x90, 3, 0); ticks(3);
   const t0 = performance.now(); E.evoTick(1000); const t1 = performance.now(); for (let g = 1001; g < 1101; g++) E.evoTick(g); const t2 = performance.now();
   const sn = E.preSnap(); const t3 = performance.now();
   console.log('EVO start ' + (t1 - t0).toFixed(1) + ' ms, per step ' + ((t2 - t1) / 100).toFixed(2) + ' ms, snapshot ' + sn.length + ' bytes in ' + (t3 - t2).toFixed(1) + ' ms'); E.glob[12] = 0; E.ui.evoOn = 0; }
-{ /* SAMPLE SLC.M: SLICE / ENV */
+{ /* SAMPLE SLC.M: SLICE / ENV (Lef 15 dec) */
   const T = E.tracks[4]; E.ui.sel = 4; E.ui.menu = false; E.ui.shift = false; T.eng = E.SAMPLE; E.smv(T)[0] = E.toV(0, 4); E.goPage(2, 1);
   let pg = []; for (let i = 0; i < 4; i++) { E.render(); pg.push(E.cpage().name + ':' + E.knobInfos().map(k => k.lab).join(',')); E.pageBy(1); }
   const pt = pg.find(x => /^PITCH\/TIME/.test(x)); ok(pt && /DIR,SLC\.M,/.test(pt), 'SLC.M next to DIR: ' + pt);
   E.OWN['SM.RUN'].setIdx(T, 1); const a = E.trackP(T); E.OWN['SM.RUN'].setIdx(T, 0); const b = E.trackP(T);
   ok(a[a.length - 11] === 1 && b[b.length - 11] === 0 && E.OWN['SM.RUN'].show(T) === 'SLICE', 'SLC.M reaches the core: ' + a[a.length - 11] + ',' + b[b.length - 11]); E.goPage(0, 0); }
-{ /* BBD and FREAK delays */
+{ /* BBD and FREAK delays (Lef 15 dec) */
   const T = E.tracks[3], bb = E.FX.findIndex(f => f[0] === 'BBD'), fk = E.FX.findIndex(f => f[0] === 'FREAK'); E.ui.sel = 3; E.ui.menu = false; E.ui.shift = false; E.goPage(2, E.FXPG);
   ok(bb === 27 && fk === 28 && E.FX_LIB.includes(bb) && E.FX_LIB.includes(fk) && E.FX.length === 29, 'BBD, FREAK in the library: ' + bb + ',' + fk);
   T.slot[0] = bb; T.slot[1] = fk; E.render(); const l0 = E.knobInfos().map(k => k.lab).join(','); E.ui.shift = true; E.render(); const l1 = E.knobInfos().map(k => k.lab).join(','); E.ui.shift = false;
   ok(l0 === 'TIME,FDBK,GRIT,MIX,TIME,FDBK,CHAOS,MIX' && l1 === 'TIME,LFO.D,GRIT,MIX,SYNC,MOD,RESO,MIX', 'BBD / FREAK labels: ' + l0 + ' | shift ' + l1);
   const P = E.trackP(T); const ty = P.filter(v => Math.abs(v * 29 - Math.floor(v * 29) - .5) < 1e-4 && (Math.floor(v * 29) === 27 || Math.floor(v * 29) === 28));
   ok(ty.length >= 2, 'slot types reach the core as 27 and 28'); E.goPage(0, 0); }
-{ /* RADIO stations + FILE input gain */
+{ /* RADIO stations + FILE input gain (Lef 15 dec) */
   const T = E.tracks[2]; E.ui.sel = 2; E.ui.shift = false; E.ui.menu = false; T.eng = E.SAMPLE; E.smv(T)[0] = E.toV(1, 4); E.goPage(2, 0); E.ui.cat = 2; E.ui.cp[2] = 0;
   const labs = () => { E.render(); return E.knobInfos().map(k => k.lab).join(','); };
   ok(E.smRadio(T) && /,IN\.GN,/.test(labs()), 'RADIO: IN.GN on knob 7: ' + labs());
   E.smv(T)[0] = E.toV(2, 4); const lf = labs(); E.smv(T)[0] = E.toV(0, 4); const lm = labs(); E.smv(T)[0] = E.toV(1, 4);
   ok(!/IN\.GN/.test(lf) && /,IN\.GN,/.test(lm) && lf.split(',')[0] === 'ALGO', 'FILE: knob 7 dim (no input), MIC: IN.GN: ' + lf + ' | ' + lm);
   const st = E.radioSt(); ok(st.every(x => !x), 'stations start empty');
-  E.radMenuOpen(1); E.ui.si = 0; E.radMenuGo(); ok(!st[1], 'nothing plays: nothing saved');
-  E.fromCore({ radio: 'PLAYING TEST FM' }); E.fromCore({ radiou: 'http://a.example:8000/live.mp3' }); E.radMenuOpen(1); E.radMenuGo();
+  E.radMenuOpen(1); E.ui.si = 1; E.radMenuGo(); ok(!st[1], 'nothing plays: nothing saved');
+  E.fromCore({ radio: 'PLAYING TEST FM' }); E.fromCore({ radiou: 'http://a.example:8000/live.mp3' }); E.radMenuOpen(1); E.ui.si = 1; E.radMenuGo();
   ok(st[1] && st[1].u === 'http://a.example:8000/live.mp3' && st[1].n === 'TEST FM', 'SAVE on pad 6: ' + JSON.stringify(st[1]));
-  E.fromCore({ radio: 'PLAYING OTHER' }); E.radMenuOpen(1); E.ui.si = 1; E.radMenuGo(); ok(st[1].n === 'OTHER', 'OVERWRITE');
+  E.fromCore({ radio: 'PLAYING OTHER' }); E.radMenuOpen(1); E.ui.si = 2; E.radMenuGo(); ok(st[1].n === 'OTHER', 'OVERWRITE');
+  /* SEARCH STATION (Lef 18 dec) */
+  E.radMenuOpen(2); E.ui.si = 0; E.radMenuGo(); ok(E.ui.menu === 'type' && E.ui.rnRad === 'pad', 'SEARCH opens the typing screen');
+  E.ui.tb = [8, 5, 12]; E.typeBack(false); ok(E.typeStr().length === 2, 'DEL = backspace'); E.typeBack(true); ok(E.typeStr().length === 1, 'SHIFT + DEL = clear');
+  E.ui.tb = [12, 15, 15]; E.radFindDo(E.typeStr()); ok(E.ui.menu === 'radres' && E.ui.rres && !E.ui.rres.done, 'SEARCH starts the list');
+  E.fromCore({ radres: '1\nJAZZ ONE\nJAZZ TWO\nSMOOTH JAZZ' }); ok(E.ui.rres.done && E.ui.rres.list.length === 3, 'the list arrives: ' + E.ui.rres.list.length);
+  E.ui.si = 1; E.radResGo(); ok(E.ui.menu === false && E.ui.rsPend && E.ui.rsPend.n === 'JAZZ TWO', 'a jog press plays the pick');
+  E.fromCore({ radio: 'PLAYING JAZZ TWO' }); E.fromCore({ radiou: 'http://b.example/jazz.mp3' }); ok(st[2] && st[2].n === 'JAZZ TWO' && st[2].u === 'http://b.example/jazz.mp3', 'the pick is kept on the pad: ' + JSON.stringify(st[2]));
   E.radPadDown(5); E.radPadUp(5); ticks(3);
   ok(vlog.some(x => /^cmd .*rt http:\/\/a\.example:8000\/live\.mp3 OTHER/.test(x)), 'tap = tune in: ' + vlog.filter(x => /rt http/.test(x)).join('|'));
   E.radFindOpen(); ok(E.ui.menu === 'type' && E.ui.rnRad, 'hold RND.R: type menu'); E.ui.tb = [20, 19, 19]; E.radFindDo(E.typeStr()); ticks(3);
   ok(vlog.some(x => /rq TSS/.test(x)) && E.ui.menu === false, 'FIND sends the words: ' + vlog.filter(x => /rq /.test(x)).join('|'));
   const f = fs.readFileSync(path.join(out, 'fs', 'data/UserData/UserLibrary/EFOS/Radio/stations.json'), 'utf8').length; ok(f > 20, 'stations.json written'); E.goPage(0, 0); }
-{ /* GRAINBRAIN: pages, own knobs, core params, pads, random */
+{ /* GRAINBRAIN (Lef 10 dec): pages, own knobs, core params, pads, random */
   const T = E.tracks[5]; E.ui.sel = 5; E.ui.shift = false; E.ui.menu = false; T.eng = E.ENGINES.indexOf('GRAINBRAIN'); const pgs = [];
   ok(E.ENG_GRP.find(g => g[0] === 'TEXTURE')[1].includes(25), 'GRAINBRAIN is in TEXTURE');
   E.goPage(2, 0); for (let i = 0; i < 4; i++) { E.render(); const pg = E.cpage(); pgs.push(pg.name + ':' + E.knobInfos().map(k => k.lab).join(',')); E.pageBy(1); }
@@ -844,7 +860,7 @@ midi(0x90, 3, 0); ticks(3);
   E.OWN['GB.FRZ'].setIdx(T, 0); E.OWN['GB.POS'].set(T, 0);
   const a = JSON.stringify(E.trackP(T)); for (let i = 0; i < 5; i++) E.engRnd(T); ok(JSON.stringify(E.trackP(T)) !== a, 'GRAINBRAIN random changes the cloud');
   const sel = E.ui.sel; E.ui.cat = 2; ok(E.smE(T) && !E.smE(E.tracks[0]), 'LOAD and REC pads belong to GRAINBRAIN'); void sel; E.goPage(0, 0); }
-{ /* 1.0.3: ENGINES pad, the bar line, the JOG in the condition menu, ALL RANDOM keeps LEVEL and PAN */
+{ /* 1.0.3 (Lef 17 dec): ENGINES pad, the bar line, the JOG in the condition menu, ALL RANDOM keeps LEVEL and PAN */
   E.ui.playing = false; E.ui.pendEng = null; E.ui.pending = null; E.ui.loop = null;
   const drums = new Set(E.ENG_GRP[0][1]), rest = new Set(E.ENG_GRP.slice(1, 5).flatMap(g => g[1]));
   E.engPad(false); E.tracks[1].eng = E.SAMPLE;   /* a track on SAMPLE stays on a random draw */
@@ -863,7 +879,7 @@ midi(0x90, 3, 0); ticks(3);
   ok(E.tracks.every((t, i) => t.v.macros[7] === L[i][0] && t.v.pan[0] === L[i][1] && t.v.sc.join() === L[i][2]), 'ALL RANDOM: LEVEL, PAN and the sidechain stay');
   const T = E.tracks[0]; T.steps[0] = true; T.cond = []; E.ui.condS = { t: 0, s: 0 }; T.cond[0] = 66 + 50; E.ui.menu = 'condk'; E.turn('jog', 1); E.turn('jog', 1);
   ok(E.condName(T.cond[0]) === '52%', 'condition menu: the JOG turns the percentage: ' + E.condName(T.cond[0])); E.ui.menu = false; E.ui.condS = null; }
-{ /* TRACK LOCK: MENU > Tn LOCK; a locked track stays out of every random and mutate on all tracks */
+{ /* TRACK LOCK (Lef 17 dec): MENU > Tn LOCK; a locked track stays out of every random and mutate on all tracks */
   E.ui.playing = false; E.engPad(false); E.tracks.forEach(t => t.tlock = false); E.tracks[0].tlock = true; E.tracks[5].tlock = true;
   const snap = i => JSON.stringify([E.tracks[i].v, E.tracks[i].eng, E.tracks[i].len, E.tracks[i].steps.slice(0, 16), E.tracks[i].gen]);
   const L0 = snap(0), L5 = snap(5), U1 = snap(1); E.ui.shift = true; E.allRandom(); E.engPad(true); E.setShift(true); E.goPage(3, 0); for (let c = 0; c < 7; c++) E.padDown(2, c); E.setShift(false);
@@ -875,29 +891,81 @@ midi(0x90, 3, 0); ticks(3);
   E2.held0.add(2); E2.capDown(); E2.capUp(); E2.held0.clear();
   ok(E2.tracks[2].tlock === false, 'CAP + held track pad again unlocks it');
   E2.render(); }
-{ /* CAP loop menu: CAP held + jog opens OFF 1 2 4 8; letting go does it; a tap still steps on */
+{ /* EVOLVE switch: PERFORM 2 knob 8 turns ON with the knob (Lef 18 dec: it stayed OFF) */
+  E.ui.menu = false; E.ui.shift = false; E.ui.evoOn = 0; E.goPage(3, 2); const lab = E.knobInfos().map(k => k.lab).join();
+  for (let c = 0; c < 2; c++) E.turn(0, 1); const on1 = E.ui.evoOn;
+  for (let c = 0; c < 2; c++) E.turn(0, -1);
+  ok(/EVOLVE/.test(lab) && on1 === 1 && !E.ui.evoOn, 'EVOLVE knob 1: turn right = ON, left = OFF (' + lab + ' ' + on1 + ',' + E.ui.evoOn + ')'); }
+{ /* CAP loop menu (Lef 17 dec): CAP held + jog opens OFF 1 2 4 8; letting go does it; a tap still steps on */
   E.ui.menu = false; E.ui.playing = true; E.ui.pos = 200; E.ui.cap = 0; E.held0.clear();
   E.capDown(); E.turn('jog', 1); const open = E.ui.menu === 'cap', s0 = E.ui.si; E.turn('jog', 1); E.turn('jog', 1); const s2 = E.ui.si; E.capUp();
   ok(open && s0 === 1 && s2 === 3 && E.ui.cap === 4 && !E.ui.menu, 'CAP held + jog: menu, jog picks 4 BARS, letting go of CAP does it (' + open + ',' + s0 + ',' + s2 + ',' + E.ui.cap + ')');
   E.capDown(); E.capUp(); ok(E.ui.cap === 8, 'a CAP tap steps on: 8 BARS');
   E.capDown(); E.turn('jog', -1); E.turn('jog', -1); E.turn('jog', -1); E.turn('jog', -1); E.jogPress(); E.capUp(); ok(E.ui.cap === 0 && !E.ui.menu, 'jog press picks OFF, letting go afterwards does nothing more');
   E.ui.playing = false; E.ui.cap = 0; }
-{ /* STRETCH stops: 25 50 100 200 400 % on 1 32 64 96 127, 5 clicks each, never skipped */
+{ /* STRETCH stops (Lef 17 dec): 25 50 100 200 400 % on 1 32 64 96 127, 5 clicks each, never skipped */
   let v = 31; v = E.stopStep(v, 20, [1, 32, 64, 96, 127], 5); const a = v; let c = 0; while (v === 32 && c < 20) { v = E.stopStep(v, 1, [1, 32, 64, 96, 127], 5); c++; }
   ok(a === 32 && c === 6 && v === 33, 'STRETCH stops: a fast turn lands on 50 %, 5 clicks hold, the 6th leaves (' + a + ',' + c + ',' + v + ')');
   ok(E.stU(1) === 0 && E.stU(32) === 1 && E.stU(64) === 2 && E.stU(96) === 3 && E.stU(127) === 4, 'STRETCH 25 50 100 200 400 % exactly'); }
-{ /* ENV page: right after ENGINE 2 on every engine, ATTACK DECAY SUSTN REL on 1-4, the same knob in the same place; HOLD and CURVE stay on ENGINE 2 */
+{ /* ENV page (Lef 17 dec): right after ENGINE 2 on every engine, ATTACK DECAY SUSTN REL on 1-4, the same knob in the same place; HOLD and CURVE stay on ENGINE 2 */
   const T = E.tracks[7], e0 = T.eng; E.ui.sel = 7; E.ui.menu = false; E.ui.shift = false; const bad = [], own = ['ACID', '101', 'POLYSIX'].map(n => E.ENGINES.indexOf(n));
   for (let e = 0; e < E.ENGINES.length; e++) { T.eng = e; if (e === E.SNARE) E.snareAlgo(T, 0); E.goPage(2, 1); E.render(); E.pageBy(1); E.render();
     const pg = E.cpage().name, l = E.knobInfos().map(k => k.lab);
     if (pg !== 'ENV' || (l[1] !== 'DECAY') || (l[0] !== 'ATTACK' && e !== E.ENGINES.indexOf('ACID')) || l.slice(4).join() !== (own.includes(e) ? '----,----,----,----' : 'F.ATK,F.DEC,F.SUS,F.REL') && !(e === E.ENGINES.indexOf('MS-20') || e === E.ENGINES.indexOf('SID')) ) bad.push(E.ENGINES[e] + ': ' + pg + ' ' + l.join(' ')); }
   T.eng = e0; ok(!bad.length, 'ENV page on every engine: ' + (bad.join(' | ') || 'ATTACK DECAY (SUSTN REL on synths), nothing on 5-8 yet'));
   const sm = E.OWN['SM.ALGO']; T.eng = E.SAMPLE; const order = []; for (let k = 0; k < 4; k++) { sm.setIdx(T, k); order.push(sm.show(T)); } sm.setIdx(T, 0); T.eng = e0;
-  ok(order.join() === 'MIC,BUFFER,RADIO,FILE', 'SAMPLE ALGO order: ' + order.join()); }
-{ /* TURING+: a live hit comes back from the core into the pattern with its delay and velocity; SHIFT + pad cycles QUANTIZE */
+  ok(order.join() === 'MIC,BUFFER,RADIO,FILE', 'SAMPLE ALGO order (Lef 17 dec): ' + order.join()); }
+{ /* TURING+ (Lef 17 dec): a live hit comes back from the core into the pattern with its delay and velocity; SHIFT + pad cycles QUANTIZE */
   const T = E.tracks[2]; T.steps = Array(128).fill(false); T.lv = null; E.liveHit(2, 5, 60, 64); E.liveHit(2, 9, 0, 127);
   const lm = E.trackState(T).lm.join(); T.steps[9] = false; const lm2 = E.trackState(T).lm.join();
   E.ui.sel = 2; E.ui.menu = false; E.ui.shift = true; E.ui.cat = 0; const q0 = E.ui.tq || 0; E.rowPad(6); E.rowPad(6); const q2 = E.ui.tq; E.ui.shift = false; E.ui.tq = 0;
   ok(T.steps[5] && lm === '5,60,64,9,0,127' && lm2 === '5,60,64' && q0 === 0 && q2 === 2 && E.TQ.join() === 'OFF,25%,50%,75%,100%', 'TURING+ live hits: ' + [lm, lm2, q0, q2]); T.steps = Array(128).fill(false); T.lv = null; }
+{ /* EVOLVE on: heavy FX slots (GRAIN 6, SPRING 8, TAPE 14, NEBULA 23, VOCODER 25) sit out as DRIVE and come back when it is off; DATA leaves effects alone (1.0.27) */
+  E.ui.playing = false; E.ui.dataOn = 0; E.ui.dataPend = 0; E.ui.evoOn = 0; E.tracks.forEach(u => u.tlock = false);
+  E.tracks[1].slot[0] = 6; E.tracks[1].slot[1] = 23; E.tracks[2].slot[0] = 8; E.tracks[2].tlock = true; const fx0 = E.tracks[1].v.fx.slice(0, 8).join();
+  E.dataOnOff(true); ok(E.tracks[1].slot[0] === 6 && E.tracks[1].slot[1] === 23, 'DATA ON leaves the effects alone: ' + [E.tracks[1].slot[0], E.tracks[1].slot[1]]); E.dataOnOff(false); E.ui.dataPend = 0;
+  E.OWN['EVO.ON'].setIdx(E.tracks[0], 1); let T2 = E.tracks[1], L2 = E.tracks[2]; ok(T2.slot[0] === 1 && T2.slot[1] === 1 && L2.slot[0] === 8, 'EVOLVE ON: heavy FX sit out, locked tracks stay: ' + [T2.slot[0], T2.slot[1], L2.slot[0]]);
+  E.OWN['EVO.ON'].setIdx(E.tracks[0], 0); T2 = E.tracks[1]; ok(T2.slot[0] === 6 && T2.slot[1] === 23 && T2.v.fx.slice(0, 8).join() === fx0, 'EVOLVE OFF: the effects are back as they were: ' + [T2.slot[0], T2.slot[1]]);
+  E.tracks[2].tlock = false; }
+{ /* EVOLVE, DATA, DATA REC: the pads below the track row are empty (1.0.18) */
+  E.ui.menu = false; E.ui.shift = false; const res = [];
+  for (const [n, pg] of [['EVOLVE', 2], ['DATA', 3], ['DATA REC', 4], ['COMP', 5], ['PERFORM', 0]]) { E.goPage(3, pg); E.render();
+    let lit = 0, keep = 0; for (let r = 1; r < 4; r++) for (let c = 0; c < 8; c++) if (E.pads[r][c].style.background && E.pads[r][c].style.background !== 'var(--raised)') { if (c === 7 && r >= 2) keep++; else lit++; } res.push(n + ':' + lit + ':' + keep + ':' + E.padsOff(1, 3)); }
+  ok(res.slice(0, 3).every(x => /:0:2:true$/.test(x)) && /COMP:0:0:true/.test(res[3]) && /PERFORM:[1-9]/.test(res[4]), 'EVOLVE / DATA / DATA REC: only ENGINES and ALL pads lit, COMP none, PERFORM all: ' + res.join(' ')); }
+{ /* TAP TEMPO: taps 500 ms apart give 120 BPM (1.0.28) */
+  E.ui.ext = 0; E.ui.shift = false; const t0 = Date.now; let now = 1e6; Date.now = () => now; for (let i = 0; i < 5; i++) { E.tapTempo(); now += 500; }
+  const b = E.getBpm(); Date.now = t0; ok(b === 120, 'TAP TEMPO: taps 500 ms apart = 120 BPM: ' + b); }
+{ /* DATA (1.0.32): one set from the pool (HANDS yes, SNARE no, no synths), effects stay; EVOLVE keeps to the pool while DATA is on */
+  E.ui.playing = false; E.ui.dataOn = 0; E.ui.dataPend = 0; E.ui.evoOn = 0; E.tracks.forEach(u => { u.tlock = false; }); const fx0 = E.tracks.map(u => u.slot.join('/')).join();
+  E.dataOnOff(true); const engs = E.tracks.map(u => u.eng);
+  ok(E.ui.dataOn === 1 && engs.every(e => E.DT_POOL.includes(e)) && !engs.includes(15), 'DATA ON: engines from the pool, no SNARE, no synths: ' + engs);
+  ok(E.tracks.map(u => u.slot.join('/')).join() === fx0, 'DATA ON: effects stay as they are');
+  E.glob[13] = 127; E.glob[14] = 0; let bad = 0; for (let g = 16; g < 16 * 40; g += 16) { E.evoEngines(g, 1); if (!E.tracks.every(u => E.DT_POOL.includes(u.eng))) bad++; }
+  ok(bad === 0, 'EVOLVE engines stay inside the pool while DATA is on'); E.glob[13] = 0; E.dataOnOff(false); }
+{ /* 1.0.30: SAMPLE source stays under EVOLVE; with DATA on EVOLVE keeps to the pool (no synths, no SNARE) */
+  E.ui.playing = false; E.tracks.forEach(u => u.tlock = false); E.ui.tpl = null; E.ui.dataOn = 1; E.ui.evoOn = 1; E.glob[10] = 127; E.glob[11] = 127; E.glob[12] = E.toV(1, 16); E.glob[13] = 127; E.glob[14] = 0;
+  const S = E.tracks[7]; E.engApply(S, 16); S.v.sm = S.v.sm || []; S.v.sm[0] = E.toV(1, 4); let moved = 0, bad = 0;
+  for (let g = 0; g < 16 * 60; g++) { E.evoTick(g); if (S.v.sm[0] !== E.toV(1, 4)) moved++; if (g % 16 === 0) E.tracks.forEach((u, i) => { if (i < 7 && !E.DT_POOL.includes(u.eng)) bad++; }); }
+  ok(moved === 0, 'EVOLVE: the SAMPLE source (ALGO) never moves: ' + moved); ok(bad === 0, 'DATA on: EVOLVE engines only from the pool (no synths, no SNARE): ' + bad);
+  E.ui.evoOn = 0; E.ui.dataOn = 0; E.glob[13] = 0; }
+{ /* 1.0.31: DATA REC owns the source of its target (ALGO says DATA REC) and leaves a locked track alone */
+  E.ui.playing = true; E.tracks.forEach(u => u.tlock = false); const S = E.tracks[7]; E.glob[22] = E.toV(7, 8); E.glob[21] = 0; E.dataRec(true);
+  ok(E.ui.dataRec === 1 && E.OWN['SM.ALGO'].show(S) === 'DATA REC', 'DATA REC: the ALGO knob of the target says DATA REC: ' + E.OWN['SM.ALGO'].show(S));
+  S.tlock = true; S.v.sm[0] = E.toV(1, 4); E.dataRecApply && E.dataRecApply(); E.dataRecTick(32); ok(E.ui.dataRec && S.v.sm[0] === E.toV(1, 4), 'DATA REC keeps running on a locked target and leaves its source (RADIO) alone'); S.tlock = false; E.ui.playing = false;
+  S.v.sm[0] = E.toV(1, 4); E.dataRec(false); ok(E.OWN['SM.ALGO'].show(S) === 'RADIO', 'after DATA REC the ALGO shows its own value: ' + E.OWN['SM.ALGO'].show(S)); }
+{ /* 1.0.33: REC.I is never the same as REC.L (the knob jumps over it); labels REC.L / REC.I */
+  E.glob[23] = E.toV(4, 12); E.glob[24] = E.toV(6, 12); const L = E.OWN['DR.N'], R = E.OWN['DR.REST'];
+  R.setIdx(null, 4); const a = R.idx(null); L.setIdx(null, 3); const b = L.idx(null);
+  ok(a === 3 && b === 2 && R.lab() === 'REC.INT' && L.lab() === 'REC.LEN', 'REC.INT and REC.LEN are never equal, labels REC.INT / REC.LEN: ' + [a, b, R.lab(), L.lab()]); }
+{ /* 1.0.37 */ const T=E.tracks[2]; T.tlock=true; E.ui.evoOn=1; E.initAll(); ok(T.tlock===true&&!E.ui.evoOn&&!E.ui.dataOn,'INIT keeps the LOCK and switches EVOLVE and DATA off'); T.tlock=false; }
+{ /* 1.0.39 */ E.ui.menu = false; E.ui.delHeld = true; E.jogPress(); E.ui.delHeld = false; const b0 = E.getBpm(); E.tapTempo(); ok(E.ui.tempoLock === true && E.getBpm() === b0, 'DEL + jog press locks the tempo, tap does nothing'); E.ui.delHeld = true; E.jogPress(); E.ui.delHeld = false; ok(!E.ui.tempoLock, 'DEL + jog press again unlocks'); }
+{ E.ui.menu = false; E.ui.shift = false; E.goPage(3, 3); const l = E.knobInfos().map(k => k.lab); ok(l[0] === 'DATA' && l[1] === 'MODE' && l[7] === 'REC', 'DATA page: DATA on knob 1, REC on knob 8: ' + l.join()); }
+{ E.ui.menu = false; E.ui.shift = false; E.goPage(3, 2); const l = E.knobInfos().map(k => k.lab); ok(l[3] === 'PROB' && l[4] === 'EVO.EN' && l[0] === 'EVOLVE', 'EVOLVE knob 1 is ON, knob 4 is PROB: ' + l.join()); }
+{ const seen = new Set(); for (let k = 0; k < 80; k++) { E.allRandom(); E.tracks.forEach(t => seen.add(t.v.pat[7])); } const idx = [...seen].map(v => Math.round(v / 127 * 7)); ok(Math.max(...idx) <= 4 && idx.length > 1, 'ALL RANDOM clock never faster than 1: ' + [...seen]); }
+{ /* 1.0.50: EVOLVE never moves DECAY / DEC.VAR */ E.ui.menu = false; E.glob[10] = 127; E.glob[11] = 127; E.glob[12] = 0; E.glob[13] = 0; E.ui.evoOn = 1; E.tracks.forEach(u => { u.tlock = false; }); const d0 = E.tracks.map(u => u.v.macros[1] + '/' + u.v.vd[0]).join(); let moved = 0; for (let g = 0; g < 16 * 40; g++) { E.evoTick(g); if (g % 16 === 0 && E.tracks.map(u => u.v.macros[1] + '/' + u.v.vd[0]).join() !== d0) moved++; } E.ui.evoOn = 0; ok(moved === 0, 'EVOLVE leaves DECAY and DEC.VAR alone: ' + moved); }
+{ E.tracks.forEach(u => { u.tlock = false; }); const d0 = E.tracks.map(u => u.v.macros[1] + '/' + u.v.vd[0]).join(); let ch = 0; for (let k = 0; k < 30; k++) { E.allRandom(); if (E.tracks.map(u => u.v.macros[1] + '/' + u.v.vd[0]).join() !== d0) ch++; } ok(ch === 0, 'ALL RANDOM leaves DECAY and DEC.VAR alone: ' + ch); }
+{ E.ui.menu = false; E.glob[10] = 127; E.glob[11] = 127; E.glob[12] = 0; E.glob[13] = 127; E.glob[14] = 0; E.ui.evoOn = 1; E.tracks.forEach(u => { u.tlock = false; }); const d0 = E.tracks.map(u => u.v.macros[1] + '/' + u.v.vd[0]).join(); let ch = 0, sw = 0; const e0 = E.tracks.map(u => u.eng).join(); for (let g = 0; g < 16 * 60; g++) { E.evoTick(g); if (g % 16 === 0) { if (E.tracks.map(u => u.v.macros[1] + '/' + u.v.vd[0]).join() !== d0) ch++; if (E.tracks.map(u => u.eng).join() !== e0) sw++; } } E.ui.evoOn = 0; E.glob[13] = 0; ok(ch === 0 && sw > 0, 'EVOLVE engine switches keep DECAY and DEC.VAR (switches seen ' + sw + ', decay changes ' + ch + ')'); }
+{ E.ui.playing = false; E.tracks.forEach(u => { u.tlock = false; }); const d0 = E.tracks.map(u => u.v.macros[1] + '/' + u.v.vd[0]).join(), e0 = E.tracks.map(u => u.eng).join(); E.engPad(true); ok(E.tracks.map(u => u.eng).join() !== e0 && E.tracks.map(u => u.v.macros[1] + '/' + u.v.vd[0]).join() === d0, 'ENGINES pad (SHIFT, new engines) keeps DECAY and DEC.VAR'); }
+{ E.glob[16] = 127; E.dataOnOff(true); const cl = E.tracks.map(u => Math.round(u.v.pat[7] / 127 * 7)); ok(Math.max(...cl) <= 4, 'DATA clock never faster than 1: ' + cl); E.dataOnOff(false); }
 console.log(fails ? fails + ' FAILED' : 'all ok');
 process.exit(fails ? 1 : 0);

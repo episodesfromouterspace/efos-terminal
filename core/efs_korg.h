@@ -1,4 +1,4 @@
-/* EFOS KORG engines: engine 23 = MS-20 (mono), engine 24 = POLYSIX (poly, 1-6 voices). Own MIT-clean code written from the
+/* EFOS KORG engines (Lef 9 dec): engine 23 = MS-20 (mono), engine 24 = POLYSIX (poly, 1-6 voices). Own MIT-clean code written from the
  * published structure of the two instruments; no code of any other project is used.
  *
  * MS-20: two VCOs (VCO1 saw / triangle / pulse / noise, VCO2 saw / square / pulse / ring modulation with VCO1), a white noise source,

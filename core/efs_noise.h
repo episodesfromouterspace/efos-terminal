@@ -1,4 +1,4 @@
-/* EFOS NOISE: engine 21, a noise instrument. Own code, no outside source (ideas only: Intellijel Cascadia ALT noise,
+/* EFOS NOISE: engine 21, a noise instrument (Lef 6 dec). Own code, no outside source (ideas only: Intellijel Cascadia ALT noise,
  * Befaco Noise Plethora (GPL, nothing copied), Make Noise QPAS (a description of the principle)).
  *
  * TYPE.N (12): WHITE PINK BROWN BLACK METAL CRUNCH CRACKLE VINTAGE CLATTER SNAP STATIC ZAP, each with 3 variations (VAR.N).
