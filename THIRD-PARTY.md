@@ -1,6 +1,6 @@
 # Third-party code, fonts and ideas
 
-EFOS Terminal's own code is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+EFOS Terminal's own code is licensed under the [MIT License](LICENSE).
 Everything listed here is **not** covered by that license: it keeps the license of its author, which is given below.
 Each license text is reproduced in full in the section "License texts".
 
@@ -22,9 +22,8 @@ Each license text is reproduced in full in the section "License texts".
 | Freeverb (tunings, gains and scalings) | `core/efs_room.h` (ROOM send reverb) | Jezar at Dreampoint | Public domain |
 | minimp3 | `move/dsp/minimp3.h` (MP3 decoding for RADIO, unchanged) | lieff and contributors | CC0 1.0 (public domain) |
 | QR Code generator library (byte mode, ECC, masks) | `move/src/mirror.js` (MIRROR SCREEN; versions 1-6, ECC L only) | Project Nayuki | MIT |
-| NoSleep.js (the idea only: a hidden looping video keeps a phone awake; no code copied) | `move/web/efos-mirror.html` | Rich Tibbett | MIT |
 | font4x5 (from Schwung, via Movy) | `fonts/font4x5.json` (every letter on the screen), see `fonts/LICENSE-font4x5.txt` | Charles Vestal (Schwung); megadake (Movy) | MIT |
-| Elektron Pixel Font, modified as EFS Pixel | `fonts/EFSPixel-Regular.*` (manual headings), see `fonts/LICENSE-EFS-Pixel.txt` | savingaurora | CC BY-SA 3.0 |
+| Elektron Pixel Font, modified as EFS Pixel | `fonts/EFSPixel-Regular.*` (headings of the PDF manual and quickstart), see `fonts/LICENSE-EFS-Pixel.txt` | savingaurora | CC BY-SA 3.0 |
 
 The Schwung module API (host and shared code) is not part of this repository; EFOS Terminal runs inside it.
 

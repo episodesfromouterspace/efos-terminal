@@ -47,9 +47,7 @@ This writes `move/dist/efos/` and `move/dist/efos-module.tar.gz`. `core/build.sh
 
 ## License
 
-EFOS Terminal's own code is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE): you may read it, build it, change it and share patches, but commercial use needs permission. Code, fonts and ideas from others keep their own licenses, listed file by file with the full texts in [`THIRD-PARTY.md`](THIRD-PARTY.md).
-
-Releases v1.0.0 to v1.0.2 were published under the MIT License and stay under it.
+EFOS Terminal is licensed under the [MIT License](LICENSE). Code, fonts and ideas from others keep their own licenses, listed file by file with the full texts in [`THIRD-PARTY.md`](THIRD-PARTY.md).
 
 ## AI tools
 
