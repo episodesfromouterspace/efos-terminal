@@ -1,0 +1,16 @@
+EFS Pixel
+=========
+
+EFS Pixel is a modified version of "Elektron Pixel Font" by savingaurora (2008),
+https://fontstruct.com/fontstructions/show/70152/elektron-pixel-font
+
+Licensed under Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0):
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Changes made for EFS (2026):
+- All outline coordinates and advance widths snapped to the 8 px pixel grid (128 units per pixel).
+- Digit "1" given the same advance width as the other digits (tabular figures).
+- Font renamed to "EFS Pixel"; embedding flag set to installable.
+
+This modified font is shared under the same license (CC BY-SA 3.0).
+"Elektron" is a trademark of Elektron Music Machines; EFS Pixel is not affiliated with Elektron.

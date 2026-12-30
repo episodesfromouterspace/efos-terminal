@@ -1,0 +1,210 @@
+{
+  "title": "EFOS Terminal",
+  "children": [
+    {
+      "title": "Overview",
+      "lines": [
+        "8-track generative",
+        "percussion synth",
+        "with its own",
+        "sequencer, sends",
+        "and perform pages.",
+        "",
+        "Manual (PDF) is in",
+        "the download."
+      ]
+    },
+    {
+      "title": "Controls",
+      "children": [
+        {
+          "title": "Keys and pages",
+          "lines": [
+            "Left keys, top down:",
+            "TRIGGERS PITCH",
+            "ENGINE PERF.",
+            "Again: next page.",
+            "+ / -: pages.",
+            "Left/Right: step",
+            "pages (long tracks).",
+            "Shift+L/R: nudge.",
+            "Shift+ + / -: length.",
+            "",
+            "Long text scrolls",
+            "(marquee): hint,",
+            "toast, knob value,",
+            "picked list row."
+          ]
+        },
+        {
+          "title": "Pads and steps",
+          "lines": [
+            "Top row: the 8 tracks",
+            "(selected = white).",
+            "Rows 2-4: per page.",
+            "Steps: the selected",
+            "track. Hold a step +",
+            "turn a knob: P-LOCK.",
+            "Hold a step + jog",
+            "click: TRIG COND.",
+            "Mute: mute / solo."
+          ]
+        },
+        {
+          "title": "Knobs",
+          "lines": [
+            "Touch: show name.",
+            "Shift + knob: its",
+            "2nd value, or all",
+            "8 tracks at once.",
+            "Jog: TEMPO, lists.",
+            "(1 BPM, Shift 0.1)",
+            "Jog click: MENU >",
+            "ENGINE (no menu).",
+            "Volume: master."
+          ]
+        },
+        {
+          "title": "Buttons",
+          "lines": [
+            "Play: play / stop.",
+            "Rec: motion record.",
+            "Sample: record mic.",
+            "Capture: loop the",
+            "last 1-8 bars.",
+            "Loop: preset looper.",
+            "Copy: steps, tracks;",
+            "hold a track + < >:",
+            "swap tracks.",
+            "Del: clear menus,",
+            "Shift+Del: INIT.",
+            "Undo (Shift=redo).",
+            "Menu, Shift+Menu:",
+            "PRESETS."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Pages",
+      "children": [
+        {
+          "title": "TRIGGERS",
+          "lines": [
+            "Page 1: ALGO, DENS,",
+            "ROTATE, PROB, VAR,",
+            "LENGTH. Page 2:",
+            "CLOCK, LIST, RPT.T.",
+            "Then STUTTER, LFO.",
+            "Row 4: REPEAT while",
+            "held (Shift = all)."
+          ]
+        },
+        {
+          "title": "PITCH",
+          "lines": [
+            "Page 1: pitch, range,",
+            "follow, glide, VAR.P.",
+            "Page 2: SCALE, ROOT,",
+            "TUNE, TURING.",
+            "Page 3: ARP."
+          ]
+        },
+        {
+          "title": "ENGINE",
+          "lines": [
+            "Page 1: ALGO + sound.",
+            "Page 2: FILTER, CURVE,",
+            "F.CRV, F.AMT, HOLD,",
+            "VAR.S/D.",
+            "Page 3 ENV: ATTACK,",
+            "DECAY, SUSTN, REL and",
+            "F.ATK F.DEC F.SUS",
+            "F.REL (the filter",
+            "envelope), the same on",
+            "every engine.",
+            "Then extra knobs, MOD",
+            "1-4, FX SLOTS,",
+            "SIDECHAIN, CHANNEL.",
+            "Pads row 4: sends."
+          ]
+        },
+        {
+          "title": "PERF",
+          "lines": [
+            "PERFORM: breaks,",
+            "chaos, filter, MUTATE",
+            "and DEFAULT pads.",
+            "Shift + white pad:",
+            "ALL RANDOM; white",
+            "pad: back to preset.",
+            "PERFORM 2: SWING,",
+            "EVO.AM EVO.IN EVO.BR",
+            "(EVOLVE), MAIN key.",
+            "Then SEND A/B, COMP.",
+            "ENGINES pad: row 3,",
+            "pad 8. Shift: random",
+            "engines (T1-4 drums,",
+            "T5-8 synth/bass/tex).",
+            "Plain: INIT engines."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "EVOLVE",
+      "lines": [
+        "PERFORM 2, knobs 2-4.",
+        "ALL RANDOM in slow",
+        "motion: EVO.BR = bars",
+        "per round (8-64),",
+        "EVO.AM = how much,",
+        "EVO.IN = how far:",
+        "sound, then FX,",
+        "triggers, pitch.",
+        "Turn a knob yourself:",
+        "it stays all round.",
+        "Hold a track pad +",
+        "CAP: lock the track",
+        "(padlock in header).",
+        "Locked = no random,",
+        "mutate or EVOLVE.",
+        "TRIGGERS 2, knob 5:",
+        "LOCK = the last loop",
+        "repeats exactly, all",
+        "variations included.",
+        "Preset: LOCK OFF."
+      ]
+    },
+    {
+      "title": "Menu",
+      "lines": [
+        "ENGINE, PRESETS,",
+        "BUFFER, SCREENSAVER,",
+        "MIDI, MIRROR SCREEN,",
+        "VERSION.",
+        "Jog picks, click",
+        "opens, Back leaves."
+      ]
+    },
+    {
+      "title": "Leave",
+      "lines": [
+        "Back: park EFOS,",
+        "it keeps playing.",
+        "Shift+Back: quit."
+      ]
+    },
+    {
+      "title": "MIDI clock",
+      "lines": [
+        "When Move follows",
+        "external MIDI",
+        "clock, EFOS does",
+        "too: Start = step 1.",
+        "Otherwise EFOS's",
+        "own TEMPO leads."
+      ]
+    }
+  ]
+}

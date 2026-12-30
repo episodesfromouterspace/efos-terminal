@@ -33,9 +33,21 @@ Installing a newer tarball later updates EFOS; your presets and settings stay.
 
 **No audio files are included.** Every sound is calculated by the engine. To use your own samples, copy WAV or `.sfz` files to `/data/UserData/UserLibrary/Samples/` on the Move (any folders); wavetables go in `/data/UserData/UserLibrary/Samples/Wavetables/`. The module also contains `nosleep.mp4`, a 4-second silent 64x64 video used by the MIRROR SCREEN page to keep a phone awake; it is not a sample.
 
+## Source and building
+
+The source is in this repository: `core/` (the C sound engine), `move/` (the Move module: DSP wrapper, UI glue and `build.py`), `webapp/src/` (the interface code that `build.py` packs into the module) and `fonts/`. No audio files are included.
+
+To build the module you need Python 3 and an aarch64 cross compiler (`gcc-aarch64-linux-gnu`, `libc6-dev-arm64-cross`):
+
+```
+python3 move/build.py
+```
+
+This writes `move/dist/efos/` and `move/dist/efos-module.tar.gz`. `core/build.sh` builds the WebAssembly copy of the engine used by the tests (needs clang with the wasm32 target).
+
 ## License
 
-MIT, see [`LICENSE`](LICENSE). Third-party code, fonts and ideas: [`THIRD-PARTY.md`](THIRD-PARTY.md).
+EFOS Terminal is licensed under the [MIT License](LICENSE). Code, fonts and ideas from others keep their own licenses, listed file by file with the full texts in [`THIRD-PARTY.md`](THIRD-PARTY.md).
 
 ## AI tools
 

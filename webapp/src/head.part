@@ -1,0 +1,120 @@
+<title>EFOS Terminal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{ /* house style tokens */
+  --black:#000000;--body:#0b0b0b;--raised:#161616;--hairline:#262626;--control:#6b6b6b;
+  --ink:#ededed;--ink-muted:#8c8c8c;--lit:#ffffff;
+  --track-1:#ff5a3c;--track-2:#ff9d2e;--track-3:#ffd84a;--track-4:#5fd96b;
+  --track-5:#2fd0c0;--track-6:#5b8cff;--track-7:#a879ff;--track-8:#ff63c3;--rec:#ff3b30;--snd4:#c8e04a;--snd4c:#ffb020;--v1a:#ff9d2e;--v1b:#ffc070;--v2a:#5fd96b;--v2b:#a0eea8;--fillp:#ff63c3;
+  --float-gap:4px; /* house rule: a floating element (scrollbar, overlay) keeps 4 px free on every side that meets an edge */
+  --space-1:4px;--space-2:8px;--space-3:16px;--space-4:32px;
+  --radius-pad:0;--radius-body:0; /* square corners everywhere; only the round controls stay round */
+  --font-pixel:ui-monospace,monospace; /* all visible text is drawn in font4x5, see pix() */
+  color-scheme:dark;
+}
+html,body{background:var(--black);color:var(--ink)}
+body{font-family:var(--font-pixel);font-size:16px;line-height:24px;-webkit-font-smoothing:none;font-smooth:never;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:var(--space-4);
+  user-select:none;-webkit-user-select:none}
+.app{display:flex;flex-direction:column;align-items:center;gap:var(--space-4)}
+.top{display:flex;gap:var(--space-3);width:100%;max-width:1079px;align-items:flex-start}
+.oled-wrap{flex:0 0 59.3%;aspect-ratio:2/1;border:1px solid var(--hairline);background:var(--black)}
+/* dynamic manual: follows the layer, page and held keys */
+.help-col{flex:1;min-width:0;align-self:stretch;position:relative} /* the screen sets the row height; the manual scrolls inside it */
+.help{position:absolute;inset:0;border:1px solid var(--hairline);background:var(--black);padding:12px;box-sizing:border-box;overflow-y:auto;
+  display:flex;flex-direction:column;gap:7px;color:var(--ink-muted)}
+.help .h{color:var(--lit)}.help .s{color:var(--ink);margin-top:5px}
+.help>span{display:block;line-height:0}
+/* help scrollbar: thin, square, light grey; only shows when the text overflows */
+.help::-webkit-scrollbar{width:10px}
+.help::-webkit-scrollbar-track{background:transparent;margin:var(--float-gap) 0} /* float-gap above and below too */
+.help::-webkit-scrollbar-thumb{background:var(--ink-muted);border-radius:0;border-right:var(--float-gap) solid transparent;background-clip:padding-box} /* 6 px bar, --float-gap off the side; the track margin keeps it off the top and bottom */
+.help::-webkit-scrollbar-thumb:hover{background:var(--ink)}
+.help::-webkit-scrollbar-button{display:none;height:0}
+@supports not selector(::-webkit-scrollbar){.help{scrollbar-width:thin;scrollbar-color:var(--ink-muted) transparent}}
+@media (max-width:720px){.top{flex-direction:column}.oled-wrap{flex:none;width:100%}.help-col{width:100%}.help{position:static;max-height:260px}
+  .app .hints{display:none} /* keyboard hints: no keyboard on a phone */}
+#oled{width:100%;height:100%;image-rendering:pixelated;display:block}
+.stagebox{width:100%;max-width:1079px;aspect-ratio:1079/503;position:relative}
+.stage{position:absolute;top:0;left:0;width:1079px;height:503px;transform-origin:0 0;background:var(--body);
+  border:1px solid var(--hairline);border-radius:var(--radius-body)}
+.stage>*{position:absolute;box-sizing:border-box}
+button{font:inherit;color:inherit;padding:0;margin:0;cursor:pointer}
+button:focus-visible,.enc:focus-visible{outline:1px solid var(--lit);outline-offset:2px}
+.rb{border-radius:9999px;border:1px solid var(--control);background:var(--raised);display:flex;align-items:center;justify-content:center}
+/* font4x5 text: glyphs are a pixel-exact mask, so CSS color still works */
+/* mouse-over label: name and keyboard key of a control, square, above the control */
+.tip{position:absolute;z-index:20;background:var(--black);color:var(--ink);border:1px solid var(--control);padding:5px 6px;line-height:0;pointer-events:none;white-space:nowrap;display:none}
+.px{display:inline-block;background-color:currentColor;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;pointer-events:none;flex:none}
+.rb{color:var(--ink)}
+.rb.on{background:var(--lit);border-color:var(--lit);color:var(--black)}
+.rb.held{border-color:var(--lit);color:var(--lit)}
+.enc{cursor:ns-resize;touch-action:none}
+.enc.mot{border-style:dashed} /* REC: this knob has a recording */
+.enc i{position:absolute;left:50%;top:50%;width:2px;height:50%;margin-left:-1px;transform-origin:50% 0;background:var(--ink);pointer-events:none}
+.led{width:4px;height:4px;background:var(--hairline)}
+.led.on{background:var(--lit)}
+.enc-l{width:92px;display:flex;justify-content:center;color:var(--ink)}
+.wm{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;color:var(--ink)}
+.wm>div{display:flex;justify-content:center}
+.wm .cur{margin-left:2px;animation:wmblink var(--beat,.5s) steps(1) infinite}.wm .cur.sync{animation:none}@keyframes wmblink{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.wm .cur{animation:none}}
+/* thank you: hidden in the corner under the device, the names show on hover or focus */
+.ty{align-self:flex-end;position:relative;font:11px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--ink-muted);opacity:.55;cursor:default;outline:none;margin-top:4px}
+.ty:hover,.ty:focus{opacity:1}
+.ty-l{display:none;position:absolute;right:0;bottom:calc(100% + 6px);z-index:30;width:300px;background:var(--black);color:var(--ink);border:1px solid var(--control);padding:10px 12px;text-align:left}
+.ty:hover .ty-l,.ty:focus .ty-l{display:block}
+.ty-l b{display:block;color:var(--ink-muted);font-weight:600;margin:6px 0 2px}.ty-l b:first-child{margin-top:0}
+.pill{width:20px;height:56px;border-radius:9999px;border:1px solid var(--control);background:var(--raised)}
+.pill.on{background:var(--lit);border-color:var(--lit)}
+.pad{width:81px;height:59px;border-radius:var(--radius-pad);background:var(--raised);border:0;touch-action:none}
+.step{touch-action:none}
+.step.st{background:var(--tc);border-color:var(--tc)}
+.step.head{outline:2px solid var(--lit);outline-offset:2px}
+.hints{color:var(--ink-muted);display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-4);justify-content:center;max-width:1079px}
+.hints>span{display:flex;gap:8px;align-items:center}
+.hints .k{color:var(--ink)}
+.pad.blink{animation:blink .4s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+.pad.soloff{animation:soloff 1.6s ease-in-out infinite} /* silent by a solo: a slow soft pulse, unlike the mute blink */
+@keyframes soloff{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="app">
+  <div class="top">
+    <div class="oled-wrap"><canvas id="oled" width="128" height="64" aria-label="Screen"></canvas></div>
+    <div class="help-col"><div class="help" id="help" aria-live="polite"></div></div>
+  </div>
+  <div class="stagebox" id="box"><div class="stage" id="stage"></div></div>
+  <div class="hints" id="hints" aria-label="Keys: space play and stop, shift hold, 1 to 8 select track, drag or wheel to turn knobs"></div>
+  <div class="ty" tabindex="0">thank you &#9825;<div class="ty-l" role="note">
+    <b>Code and fonts we use</b>Robin Schmidt: Open303 (ACID)<br>Airwindows (Chris Johnson): Galactic (HALL)<br>Ghost Note Audio / Charles Vestal: CloudSeed<br>mestela, soejrd: Sophie (SOPHIE)<br>Emilie Gillet: Plaits (SNARE)<br>Jezar: Freeverb (ROOM)<br>Charles Vestal: Schwung, font4x5<br>megadake: Movy<br>savingaurora: Elektron Pixel Font
+    <b>Ideas we built on</b>&Eacute;milie Gillet: Mutable Instruments Clouds (GRAIN)<br>Andrew Simper: Cytomic SVF filter<br>Jon Dattorro: plate reverb<br>Giannoulis, Massberg and Reiss: compressor design<br>Robin Whittle: Devil Fish (ACID decay)<br>Steve Duda: OTT (SMASH)
+  </div></div>
+</div>
+<script>
+"use strict";
+/* ---------- font4x5 (Schwung, MIT): one renderer for screen and device ---------- */
+const G=__GLYPHS__;
+const glyph=c=>G[c]||G[c.toUpperCase()]||G[' '];
+function tw(s,k=1){let w=0;for(const c of s)w+=glyph(c)[0];return Math.max(0,w-1)*k;}
+function glyphs(ctx,s,X,Y,k=1){for(const c of s){const g=glyph(c);
+  for(let r=0;r<g[3];r++){const row=g[4+r];for(let b=0;b<g[2];b++)if(row>>b&1)ctx.fillRect(X+b*k,Y+(g[1]+r)*k,k,k);}X+=g[0]*k;}}
+const pxCache=new Map();
+function pxURL(s,k){const key=k+'|'+s;if(!pxCache.has(key)){const c=document.createElement('canvas');c.width=Math.max(1,tw(s,k));c.height=5*k;
+  const g=c.getContext('2d');g.fillStyle='#fff';glyphs(g,s,0,0,k);pxCache.set(key,c.toDataURL());}return pxCache.get(key);}
+/* set the text of a device label: a span whose mask is the pixel text at scale k */
+function pix(e,s,k){let p=e.querySelector(':scope>.px');if(!p){p=document.createElement('span');p.className='px';e.appendChild(p);}
+  if(p.dataset.t===s+k)return p;p.dataset.t=s+k;const u=`url(${pxURL(s,k)})`;
+  p.style.width=tw(s,k)+'px';p.style.height=5*k+'px';p.style.webkitMaskImage=u;p.style.maskImage=u;p.style.visibility=s.trim()?'':'hidden';return p;}
+/* ---------- layout: Move photo coordinates -> stage px ---------- */
+const S=0.7,OX=228,OY=382;
+const P=(x,y)=>[Math.round((x-OX)*S),Math.round((y-OY)*S)];
+const stage=document.getElementById('stage'),box=document.getElementById('box');
+function fit(){stage.style.transform=`scale(${box.clientWidth/1079})`;}
+new ResizeObserver(fit).observe(box);fit();
+function el(tag,cls,x,y,w,h,parent=stage){const e=document.createElement(tag);e.className=cls;
+  e.style.left=x+'px';e.style.top=y+'px';if(w!=null){e.style.width=w+'px';e.style.height=h+'px';}parent.appendChild(e);return e;}
+function roundBtn(cx,cy,d,cls,label){const[x,y]=P(cx,cy),r=Math.round(d*S);
+  const b=el('button','rb '+cls,x-(r>>1),y-(r>>1),r,r);if(label!=null)pix(b,label,label.length===1?3:2);
+  b.setAttribute('aria-label',label||cls);return b;}
+

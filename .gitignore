@@ -1,0 +1,4 @@
+move/dist/
+core/efs_core.wasm
+core/efs_core_js.js
+*.so
