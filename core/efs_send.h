@@ -175,7 +175,7 @@ static void send_update(Send *s, int type, float rate, float bpm, float push) {
         if (!g->sp_ok || g->sp->rate != rate) { tank_init(g->sp, s->bl, s->br, SD_BUF, rate, 0x5B12u ^ (uint32_t)(unsigned long)s); g->sp_ok = 1; }
         {   float k = p[1] + push * (1.f - p[1]), dec = k < 0.85f ? k / 0.85f : 1.f, f = k < 0.85f ? 0.f : (k - 0.85f) / 0.15f;
             /* INTENSITY: up to 85 % the decay; above it the output goes back into the tank, past the point where it rings forever:
-               fully open it runs away like TAPE, held by the tanh in the tank; same calibration as the slot's FEEDBK */
+               fully open it runs away like TAPE, held by the tanh in the tank (Lef 13 nov); same calibration as the slot's FEEDBK */
             float th = 0.22f - 0.19f * dec;
             tank_set(g->sp, p[0], dec, p[2], p[3], !playing ? 0.f : th * (f < 0.75f ? SP_FBK * f / 0.75f : SP_FBK + (f - 0.75f) * 8.8f)); }   /* the tank needs more than one spring: fully open 3x the ringing point */
         break; }
@@ -312,10 +312,10 @@ typedef struct {
 static void comp_update(Comp *c, const float *q, float rate, float push) {
     int t = (int)(q[0] * (float)CP_TYPES); if (t >= CP_TYPES) t = CP_TYPES - 1;
     c->type = t;
-    c->thr = -40.f + q[1] * 40.f - push * 18.f - 6.02f;                       /* -40..0 dB, PERF COMP pushes it down; -6 dB: the bus has 12 dB headroom now, the knob reads as before */
+    c->thr = -40.f + q[1] * 40.f - push * 18.f - 6.02f;                       /* -40..0 dB, PERF COMP pushes it down; -6 dB: the bus has 12 dB headroom now, the knob reads as before (Lef 4 dec) */
     c->ratio = 1.f + 19.f * q[2] * q[2];                                     /* 1:1 (off) .. 20:1 */
     if (t == CP_SMASH) c->ratio = efs_clamp(1.f + (c->ratio - 1.f) * 2.f, 1.f, 40.f);
-    if (q[2] >= 0.99f) c->ratio = 1000.f;                                    /* fully right = LIMIT */
+    if (q[2] >= 0.99f) c->ratio = 1000.f;                                    /* fully right = LIMIT (Lef 15 nov) */
     c->knee = t == CP_GLUE ? 10.f : t == CP_PUNCH ? 2.f : 6.f;
     float atk = 0.0001f * efs_exp2(q[3] * 10.f) * (t == CP_PUNCH ? 0.5f : 1.f);   /* 0.1..100 ms */
     float rel = 0.01f * efs_exp2(q[4] * 7.2f);                                     /* 10 ms..1.5 s */
@@ -377,7 +377,7 @@ static inline void comp_tick(Comp *c, float *L, float *R) {
     float m = 0.5f * (dl + dr), mg = m * g;
     c->ein += c->cavg * (m * m - c->ein); c->eout += c->cavg * (mg * mg - c->eout);
     float want = c->eout > 1e-9f ? efs_sqrt(c->ein / c->eout) : 1.f;
-    /* AUTO make-up never clips: the loudness match first (-6 .. +18 dB), then the peak limit, which may go lower (to -26 dB).
+    /* AUTO make-up never clips (Lef 7 dec): the loudness match first (-6 .. +18 dB), then the peak limit, which may go lower (to -26 dB).
        The peak is the larger side of the input before the delay (a look-ahead of CP_LA samples) times the compressor gain, so the make-up
        is cut before the peak arrives; the target is -3.3 dBFS at the output (x4 after the bus headroom) = below the OUT meter's overload block */
     float ia = il < 0.f ? -il : il, ib = ir < 0.f ? -ir : ir, pin = (ia > ib ? ia : ib) * g;

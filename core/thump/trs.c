@@ -234,7 +234,7 @@ static void trs_render(bohm_instance_t *inst, float *out_l, float *out_r, int fr
 
         /* CLICK: sharp decaying sine tick (~2.5 kHz), gated by trs_env. */
         float tenv  = env_tick(&t->trs_env);
-        /* 0.118.223: the sine tick next to the snap sounded like a cowbell; now an atonal, high-passed noise burst */
+        /* 0.118.223 (Lef 15 dec): the sine tick next to the snap sounded like a cowbell; now an atonal, high-passed noise burst */
         t->click_rng ^= t->click_rng << 13; t->click_rng ^= t->click_rng >> 17; t->click_rng ^= t->click_rng << 5;
         float wn = (float)(int)t->click_rng * (1.0f / 2147483648.0f);
         t->click_lp += 0.3f * (wn - t->click_lp);

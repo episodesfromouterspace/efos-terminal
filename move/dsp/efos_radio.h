@@ -1,4 +1,4 @@
-/* RADIO for the SAMPLE engine: a random internet radio station over Wi-Fi as the input of SAMPLE tracks
+/* RADIO for the SAMPLE engine (Lef 18 nov): a random internet radio station over Wi-Fi as the input of SAMPLE tracks
  * with ALGO RADIO. Built without a C library, like the rest of the DSP: the network is a few Linux system calls
  * (non-blocking sockets), polled once per audio block, so nothing ever waits.
  *
@@ -70,9 +70,10 @@ static struct {
     uint32_t rng;
     char url[512];                          /* the stream url of the station that plays (a saved station is this url) */
     char q[48]; int qmode, qoff, fixed;     /* FIND: qmode 1 = by name, 2 = by tag; qoff = the next best one after a failure; fixed = a saved station (no other one on failure) */
+    int nres, lst; char rname[8][44], rurl[8][256], pvu[512], pvn[48];   /* SEARCH (qmode 3): up to 8 results (name, http url); lst = the answer is in; pv = the station that played before */
     int pend; char purl[512], pname[48], pq[48];   /* a request that came while no SAMPLE track wanted the radio: runs when it does */
 } rad;
-static const char *R_API = "all.api.radio-browser.info";   /* round-robin name: always the servers that run now */
+static const char *R_API = "all.api.radio-browser.info";   /* round-robin name: always the servers that run now (Lef test 22 nov) */
 static const char *r_why_set;              /* a failure reason given by the step that failed */
 
 static int r_len(const char *s) { int n = 0; while (s[n]) n++; return n; }
@@ -91,6 +92,8 @@ static int radio_status(char *b, int cap) {
 }
 
 /* an url "http://host[:port]/path" into host, port, path; 0 = not plain http */
+/* an https address is tried on plain http: many stream servers answer both (1.0.20); the ones that do not fail with TO HTTPS */
+static void r_unhttps(char *u) { if (u[0] == 'h' && u[1] == 't' && u[2] == 't' && u[3] == 'p' && u[4] == 's' && u[5] == ':' && u[6] == '/' && u[7] == '/') { for (int i = 4; ; i++) { u[i] = u[i + 1]; if (!u[i]) break; } } }
 static int r_url(const char *u) {
     if (!(u[0] == 'h' && u[1] == 't' && u[2] == 't' && u[3] == 'p' && u[4] == ':' && u[5] == '/' && u[6] == '/')) return 0;
     u += 7; int i = 0; rad.port = 80;
@@ -174,7 +177,7 @@ static void r_fail(void) {                 /* this station or server failed: ano
         else r_cat(w, rad.phase ? "STREAM" : "JSON", sizeof w);
         r_cpy(rad.why, w, sizeof rad.why); r_why_set = 0; }
     r_close(&rad.fd); r_close(&rad.dfd);
-    if (rad.fixed || ++rad.tries > 5) { rad.st = RS_ERR; return; }                      /* a saved station: no other one in its place */
+    if (rad.fixed || ++rad.tries > 5) { rad.st = RS_ERR; if (rad.qmode == 3) rad.lst = 1; return; }                      /* a saved station: no other one in its place */
     if (rad.qmode && rad.phase) rad.qoff++;                                             /* FIND: the next best station */
     rad.phase = 0; rad.st = RS_WAIT; rad.wait = 100;                                     /* about 0.3 s */
 }
@@ -186,16 +189,21 @@ static void r_begin(void) {                /* look up rad.host (or take it as an
 static void r_ask_directory(void) {
     rad.phase = 0; rad.redirects = 0;
     r_cpy(rad.host, R_API, sizeof rad.host); rad.port = 80; rad.code = 0;
+    if (rad.qmode == 3) {                       /* SEARCH: the 8 best known stations whose name holds the words */
+        r_cpy(rad.path, "/json/stations/search?name=", sizeof rad.path); r_cat(rad.path, rad.q, sizeof rad.path);
+        r_cat(rad.path, "&codec=MP3&hidebroken=true&order=votes&reverse=true&limit=8", sizeof rad.path);
+        r_begin(); return;
+    }
     if (rad.qmode) {                           /* FIND: the best known station (most votes) whose name (or else tag) holds the words */
         r_cpy(rad.path, rad.qmode == 1 ? "/json/stations/search?name=" : "/json/stations/search?tag=", sizeof rad.path);
         r_cat(rad.path, rad.q, sizeof rad.path);
-        r_cat(rad.path, "&codec=MP3&is_https=false&hidebroken=true&order=votes&reverse=true&limit=1&offset=", sizeof rad.path);
+        r_cat(rad.path, "&codec=MP3&hidebroken=true&order=votes&reverse=true&limit=1&offset=", sizeof rad.path);
         char t[8]; int n = 0; unsigned o = (unsigned)rad.qoff % 100u; do { t[n++] = (char)('0' + o % 10u); o /= 10u; } while (o && n < 7);
         char q[8]; for (int i = 0; i < n; i++) q[i] = t[n - 1 - i]; q[n] = 0; r_cat(rad.path, q, sizeof rad.path);
         r_begin(); return;
     }
     r_cpy(rad.path, "/json/stations/search?codec=MP3&is_https=false&hidebroken=true&order=random&limit=1&offset=", sizeof rad.path);
-    {   /* a random offset makes every ask a new address, so no cache in between hands back the same station */
+    {   /* a random offset makes every ask a new address, so no cache in between hands back the same station (Lef 26 nov) */
         char q[8]; unsigned o = (rad.rng >> 11) % 200u; int n = 0; char t[8]; do { t[n++] = (char)('0' + o % 10u); o /= 10u; } while (o && n < 7);
         for (int i = 0; i < n; i++) q[i] = t[n - 1 - i]; q[n] = 0; r_cat(rad.path, q, sizeof rad.path); }
     r_begin();
@@ -215,6 +223,17 @@ static void radio_find(const char *w) {      /* FIND: the words typed on the Mov
     if (!k) { rad.st = RS_ERR; r_cpy(rad.why, "NO WORDS", sizeof rad.why); return; }
     r_ask_directory();
 }
+static void radio_search(const char *w) {    /* SEARCH: a list of stations, no tuning; the one that played comes back afterwards */
+    if (rad.url[0] && !rad.qmode) { r_cpy(rad.pvu, rad.url, sizeof rad.pvu); r_cpy(rad.pvn, rad.name, sizeof rad.pvn); } else if (!rad.pvu[0] || rad.qmode != 3) { rad.pvu[0] = 0; rad.pvn[0] = 0; }
+    r_close(&rad.fd); r_close(&rad.dfd);
+    int k = 0; for (int i = 0; w[i] && k < 40; i++) { char c = w[i];
+        if (c == ' ') { rad.q[k++] = '%'; rad.q[k++] = '2'; rad.q[k++] = '0'; }
+        else if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '.') rad.q[k++] = c; }
+    rad.q[k] = 0;
+    rad.tries = 0; rad.qmode = 3; rad.qoff = 0; rad.fixed = 0; rad.nres = 0; rad.lst = 0; rad.why[0] = 0;
+    if (!k) { rad.lst = 1; rad.qmode = 0; return; }
+    r_ask_directory();
+}
 static void radio_tune(const char *u, const char *nm) {   /* a saved station: its stream url, no directory */
     r_close(&rad.fd); r_close(&rad.dfd);
     rad.tries = 0; rad.qmode = 0; rad.fixed = 1; rad.why[0] = 0; rad.redirects = 0;
@@ -225,7 +244,7 @@ static void radio_tune(const char *u, const char *nm) {   /* a saved station: it
 }
 static void radio_go(void) {                 /* what was asked, now that a SAMPLE track wants the radio */
     int p = rad.pend; rad.pend = 0;
-    if (p == 1) radio_tune(rad.purl, rad.pname); else if (p == 2) radio_find(rad.pq); else radio_new();
+    if (p == 1) radio_tune(rad.purl, rad.pname); else if (p == 2) radio_find(rad.pq); else if (p == 3) radio_search(rad.pq); else radio_new();
 }
 static void radio_stop(void) { r_close(&rad.fd); r_close(&rad.dfd); rad.st = RS_OFF; rad.playing = 0; rad.fill = 0; rad.w = rad.r = 0; }
 
@@ -246,12 +265,35 @@ static int r_json(const char *s, int n, const char *key, char *out, int cap) {
     }
     return 0;
 }
+static void r_clean(const char *nm, char *out, int cap) {   /* a name in capitals, plain letters (the screen font) */
+    int k = 0; for (int i = 0; nm[i] && k < cap - 1; i++) { char c = nm[i]; if (c == ' ' && k == 0) continue; if (c >= 'a' && c <= 'z') c = (char)(c - 32);
+        if ((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == ' ' || c == '-' || c == '.' || c == '&') out[k++] = c; }
+    while (k > 0 && out[k - 1] == ' ') k--; out[k] = 0;
+}
 static void r_station_from(const char *s, int n) {
     char u[512], nm[128];
+    if (rad.qmode == 3) {                                                                 /* SEARCH: every object of the array is a station */
+        rad.nres = 0;
+        for (int i = 0; i < n && rad.nres < 8; i++) {
+            if (s[i] != '{') continue;
+            int j = i + 1, dp = 1, q = 0;   /* the end of the object, braces inside a string do not count */
+            while (j < n && dp) { char c = s[j]; if (q) { if (c == '\\') j++; else if (c == '"') q = 0; } else if (c == '"') q = 1; else if (c == '{') dp++; else if (c == '}') dp--; if (dp) j++; }
+            if (r_json(s + i, j - i, "url_resolved", u, sizeof u) && (r_unhttps(u), 1) && u[0] == 'h' && u[1] == 't' && u[2] == 't' && u[3] == 'p' && u[4] == ':' && r_len(u) < 255) {
+                if (!r_json(s + i, j - i, "name", nm, sizeof nm)) nm[0] = 0;
+                r_clean(nm, rad.rname[rad.nres], 44); if (!rad.rname[rad.nres][0]) r_cpy(rad.rname[rad.nres], "STATION", 44);
+                r_cpy(rad.rurl[rad.nres], u, 256); rad.nres++;
+            }
+            i = j;
+        }
+        rad.lst = 1; rad.qmode = 0;
+        if (rad.pvu[0]) radio_tune(rad.pvu, rad.pvn); else { rad.st = RS_ERR; r_cpy(rad.why, "LIST", sizeof rad.why); }
+        return;
+    }
     if (!r_json(s, n, "url_resolved", u, sizeof u)) {
         if (rad.qmode == 1) { rad.qmode = 2; rad.qoff = 0; r_ask_directory(); return; }             /* no name holds the words: try them as a tag (classic, jazz ...) */
         if (rad.qmode == 2) { r_why_set = "NOT FOUND"; rad.tries = 99; r_fail(); return; }
         r_why_set = "JSON"; r_fail(); return; }
+    if (rad.qmode) r_unhttps(u);                                                    /* a typed search may find an https-only listing: try it on http */
     if (!r_url(u)) { r_why_set = "HTTPS ONLY"; r_fail(); return; }
     r_cpy(rad.url, u, sizeof rad.url);
     if (r_json(s, n, "name", nm, sizeof nm)) {                                       /* the name in capitals, plain letters (the screen font) */

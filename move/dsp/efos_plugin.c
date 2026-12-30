@@ -128,6 +128,7 @@ static void line(const char *s) {
     else if (IS("rs")) { int t = ri(&s); efs_reseed(t, ri(&s)); }
     else if (IS("st")) { int t = ri(&s); efs_stutter(t, ri(&s)); }
     else if (IS("cap")) efs_cap(ri(&s));
+    else if (IS("cev")) { int a = ri(&s), b = ri(&s); efs_cap_evo(a, b, ri(&s)); }
     else if (IS("clr")) efs_clear();
     else if (IS("rep")) efs_repeat(ri(&s));
     else if (IS("rept")) { int t = ri(&s); efs_repeat_track(t, ri(&s)); }
@@ -139,8 +140,12 @@ static void line(const char *s) {
     else if (IS("play")) efs_play(ri(&s));
     else if (IS("rr")) { if (rad.want) radio_new(); }                  /* RND.R: a new random station */
     else if (IS("rt")) { rest(&s, rad.purl, sizeof rad.purl, 1); rest(&s, rad.pname, sizeof rad.pname, 0); rad.pend = 1; if (rad.want) radio_go(); }   /* a saved station: stream url, name */
+    else if (IS("rfp")) { int i = ri(&s); if (i >= 0 && i < rad.nres && rad.want) radio_tune(rad.rurl[i], rad.rname[i]); }   /* SEARCH: tune result i */
+    else if (IS("rfs")) { rest(&s, rad.pq, sizeof rad.pq, 0); rad.pend = 3; if (rad.want) radio_go(); }                                                       /* SEARCH: a list of stations with these words */
     else if (IS("rq")) { rest(&s, rad.pq, sizeof rad.pq, 0); rad.pend = 2; if (rad.want) radio_go(); }                                                   /* FIND: words to search for */
     else if (IS("smr")) { int t = ri(&s); efs_sample_rec(t, ri(&s)); }   /* SAMPLE: REC on / off */
+    else if (IS("prof")) efs_prof_set(ri(&s));                           /* MONITOR on / off */
+    else if (IS("sms")) efs_sample_src(ri(&s));                          /* SAMPLE: record source (0 input, 1 master) */
     else if (IS("smp")) { int t = ri(&s); efs_sample_preview(t, ri(&s)); }   /* SAMPLE: PLAY on / off */
     else if (IS("sgr")) efs_sample_grec(ri(&s));                         /* the Sample button: GENERAL buffer on / off */
     else if (IS("sgt")) efs_sample_gtake(ri(&s));                        /* its newest take into a SAMPLE track */
@@ -223,7 +228,7 @@ static void *create_instance(const char *dir, const char *defaults) {
 }
 static void destroy_instance(void *inst) { (void)inst; efs_play(0); if (mco_run) { mco_send(0xFC); mco_run = 0; } }
 
-/* MIDI IN monitor (MENU > MIDI > MIDI IN): everything the host passes to the DSP, by source, with the last 16 messages (packed
+/* MIDI IN monitor (MENU > MIDI > MIDI IN, Lef 6 dec): everything the host passes to the DSP, by source, with the last 16 messages (packed
    source << 24 | status << 16 | d1 << 8 | d2), so a controller is seen even when the UI callbacks do not fire */
 static volatile long md_seq, md_c[4], md_clk; static volatile unsigned long md_ring[16];
 static void on_midi(void *inst, const uint8_t *m, int len, int source) {
@@ -266,7 +271,19 @@ static int get_param(void *inst, const char *key, char *b, int cap) {
         for (long i = from; i < q; i++) { n = wsp(b, n, cap); n = wint(b, n, cap, (long)md_ring[i & 15]); }
         b[n] = 0; return n;
     }
+    if (__builtin_strcmp(key, "prof") == 0) {            /* MONITOR: counter frequency, blocks, then the 28 time sums (slots: see efs_core.c) */
+        int n = wint(b, 0, cap, (long)efs_prof_freq()); n = wsp(b, n, cap); n = wint(b, n, cap, (long)efs_prof_blocks());
+        for (int i = 0; i < 28; i++) { n = wsp(b, n, cap); n = wint(b, n, cap, (long)efs_prof_get(i)); }
+        b[n] = 0; return n;
+    }
     if (__builtin_strcmp(key, "radio") == 0) return radio_status(b, cap);
+    if (__builtin_strcmp(key, "radres") == 0) {          /* the SEARCH answer: "0" still asking, "1" ready, then one name per line (rfp i tunes one) */
+        int n = 0; if (cap < 4) return 0; b[n++] = rad.lst ? '1' : '0';
+        if (rad.lst) for (int i = 0; i < rad.nres; i++) {
+            int need = r_len(rad.rname[i]) + 2; if (n + need >= cap) break;
+            b[n++] = '\n'; for (int k = 0; rad.rname[i][k]; k++) b[n++] = rad.rname[i][k]; }
+        b[n] = 0; return n;
+    }
     if (__builtin_strcmp(key, "radiou") == 0) { int i = 0; while (rad.url[i] && i < cap - 1) { b[i] = rad.url[i]; i++; } b[i] = 0; return i; }   /* the url of the station that plays (SAVE) */
     if (__builtin_strcmp(key, "fxcpu") == 0) {           /* MENU > VERSION: % of one core x 1000 for one slot of each effect type */
         int n = 0; static volatile float sink;

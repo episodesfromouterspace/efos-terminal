@@ -1,4 +1,4 @@
-/* WAVETABLE (SYNTH) and WAVETABLE DRUM (DRUMS), own code.
+/* WAVETABLE (SYNTH) and WAVETABLE DRUM (DRUMS), own code (Lef 20 nov).
  *
  * Tables: frames of 2048 samples (the Serum size). Slots 0..3 hold four built-in tables made at start
  * (SIN>SAW, PWM, SYNC, FORMNT), so there is always sound; slots 4.. hold tables the Move's UI reads from the
@@ -152,7 +152,7 @@ static void wt_bq_lp(WtBq *q, float fc, float Q, float rate) {
     q->b0 = w2 * n; q->b1 = 2.f * q->b0; q->b2 = q->b0; q->a1 = 2.f * (w2 - 1.f) * n; q->a2 = (1.f - w / Q + w2) * n;
 }
 
-/* WARP, after gin's WTOscillator (BSD-3, (c) Roland Rabien; via TinyHouse ported/wt_oscillator.h):
+/* WARP (Lef 22 nov), after gin's WTOscillator (BSD-3, (c) Roland Rabien; via TinyHouse ported/wt_oscillator.h):
  * BEND = gin's bend phase distortion, FORM = gin's formant (phase x 1..5, held at the cycle's end), ASYM and FOLD = gin's
  * post-processing, SYNC = hard sync, the slave up to 36 semitones above the layer's own phase (TinyHouse's range).
  * Our own: the warped read keeps the box filter (it reads the integral between the two warped phases; both warps keep

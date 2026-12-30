@@ -21,7 +21,7 @@
 /* NUM_WAVES/BANDS MUST match tools/gen_wavetables.c + src/wavetables.h.
  * BANDS=1 to start: kicks live at 40-200 Hz where aliasing is negligible;
  * add band-limited variants only if the voicing harness detects aliasing on
- * a hi-pitch sweep (B-RESEARCH §New shared primitives). */
+ * a hi-pitch sweep (B-RESEARCH §New shared primitives / CLAUDE.md). */
 /* NUM_WAVES is the TOTAL factory bank size. Indices 0..NUM_FACTORY_WAVES-1 are
  * the original palette (sine, triangle, saw-ish, square, digital, analog) shared
  * by WTR/USR/DIG/etc — their WAVE knobs map over NUM_FACTORY_WAVES so adding GEN

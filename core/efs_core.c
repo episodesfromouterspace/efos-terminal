@@ -48,7 +48,7 @@ typedef struct {
     float curve, penv, fold;               /* CURVE (all), P.ENV and FOLD (Textuur) */
     float gdrive, tatk;                    /* DRIVE of the engines without one of their own; THUMP ATTACK in s */
     float fcur;                            /* FILTER knob, smoothed per block */
-    signed char mo[EFS_MAX_STEPS];         /* TURING+ live hits: the step plays this many hundredths of a step late, 0 = on the grid */
+    signed char mo[EFS_MAX_STEPS];         /* TURING+ live hits (Lef 17 dec): the step plays this many hundredths of a step late, 0 = on the grid */
     unsigned char sv[EFS_MAX_STEPS];       /* its velocity 1..127, 0 = as the pattern plays it */
     double pend; int pend_rd, pend_pass;   /* a hit waiting for its delay: samples left, the step it belongs to */
     int   ufst;                            /* universal filter envelope: 0 off, 1 attack, 2 decay, 3 sustain, 4 release */
@@ -93,15 +93,15 @@ static float out_l[EFS_MAX_BLOCK], out_r[EFS_MAX_BLOCK];
 static float bpm = 120.f, volume = 0.8f, vgain = 0.64f;
 static float scenv[EFS_TRACKS], scg[EFS_TRACKS], screl;   /* SIDECHAIN: level follower of each track, duck gain of each track, release */
 static float scraw[EFS_TRACKS], scfz[EFS_TRACKS], scfe[EFS_TRACKS], scte[EFS_TRACKS] = { 9, 9, 9, 9, 9, 9, 9, 9 }; static long sclast[EFS_TRACKS]; static float fxsh[EFS_TRACKS][3];   /* FX slot 2 twin for the right side of a GRAIN / SPRING in slot 1: filter state, crush hold */   /* SIDECHAIN: each track's output, the detector filter, its follower, the per-hit duck phase (>= 1 = idle), the last source hit seen */
-#define HR 0.25f                           /* master headroom: -12 dB: 8 tracks peak about +10 dB on the bus */
-/* ANALOG SUMMING: the mix bus as a summing amp: linear at normal levels, a soft, slightly asymmetric rounding
+#define HR 0.25f                           /* master headroom: -12 dB (Lef 4 dec; was -6 dB): 8 tracks peak about +10 dB on the bus */
+/* ANALOG SUMMING (Lef 4 dec): the mix bus as a summing amp: linear at normal levels, a soft, slightly asymmetric rounding
    (even harmonics) only when many loud tracks pile up, about -0.6 dB at +10 dB of sum; a DC blocker takes the offset away */
 static float tpk[EFS_TRACKS];   /* per-track peak (after LEVEL and effects, before the master) since the screen last asked */
 static float sumx[2], sumy[2], opk;   /* opk: the output peak since the screen last asked (before the ceiling) */
 static inline float sum_amp(float x, int c) {
     float y = (efs_tanh(0.6f * x + 0.04f) - 0.0399787f) * (1.f / 0.6f);
     float o = y - sumx[c] + 0.9995f * sumy[c]; sumx[c] = y; sumy[c] = o; return o; }
-/* OUTPUT: clean up to -3 dBFS, above it a soft knee that never passes -0.3 dBFS (was a tanh on everything) */
+/* OUTPUT (Lef 4 dec): clean up to -3 dBFS, above it a soft knee that never passes -0.3 dBFS (was a tanh on everything) */
 static inline float out_ceil(float x) {
     const float t = 0.708f, c = 0.966f; float a = x < 0.f ? -x : x;
     if (a <= t) return x;
@@ -161,9 +161,9 @@ static Noise nzs[EFS_TRACKS];
 static TankCore tankst[EFS_TRACKS];   /* TANK engine (efs_tank.h, via efs_fx.h) */
 static float tkping[EFS_TRACKS];
 /* a source on a param: added and kept in 0..1; on SAMPLE INDEX it wraps round (past the last slice = slice 1 again),
-   so a full-depth LFO reaches every slice from any knob position */
+   so a full-depth LFO reaches every slice from any knob position (Lef 18 nov) */
 static inline float mod_add(int d, float p, float x) {
-    if (d == EFS_SM_START) { float y = p + x; y -= (float)(int)y; if (y < 0.f) y += 1.f; return y; }   /* START goes round: a RAMP runs through the whole sample, RANDOM jumps anywhere */
+    if (d == EFS_SM_START) { float y = p + x; y -= (float)(int)y; if (y < 0.f) y += 1.f; return y; }   /* START goes round: a RAMP runs through the whole sample, RANDOM jumps anywhere (Lef 26 nov) */
     if (d != EFS_SM_INDEX) return efs_clamp(p + x, 0.f, 1.f);
     float y = p * (127.f / 128.f) + x; y -= (float)(int)y; if (y < 0.f) y += 1.f;    /* sm_idx reads p x 127/128: wrap in that range */
     return efs_clamp(y * (128.f / 127.f), 0.f, 1.f);
@@ -198,7 +198,7 @@ static int lanes_set(Lanes *l, float *p, int q, float v, int s) {      /* a norm
     if (!keep) p[q] = v;
     return keep;
 }
-/* a track lane's value on step s: its lock; else the lock of the last trigger before it, held over empty steps,
+/* a track lane's value on step s (Lef 22 nov): its lock; else the lock of the last trigger before it, held over empty steps,
    while a trigger without a lock plays the knob again; PLOCK.H: held over every step until the next lock (round the pattern) */
 static inline float lane_val(const Lanes *l, int k, int s, int len, int hold, const Track *t) {
     float x = l->v[k][s]; if (x >= 0.f) return x;
@@ -423,12 +423,12 @@ static void update_track(Track *t, int frames) {
         t->tw += (t->twt - t->tw) * (1.f - efs_exp(-dt * 1.2f));
         if (tu > 0.f) { float c = t->tw * tu * tu * 0.6f; t->f0 *= efs_exp2(c / 12.f); t->f0n *= efs_exp2(c / 12.f); t->pst += c; }
         if (tune_mod != 0.f) { float c = tune_mod * 24.f; t->f0 *= efs_exp2(c / 12.f); t->f0n *= efs_exp2(c / 12.f); t->pst += c; } }
-    if (v->cd != 0.f && t->engine != SID_ENGINE) m[EFS_DECAY] = efs_clamp(m[EFS_DECAY] + v->cd, 0.f, 1.f);   /* VAR.D: knob steps added to DECAY, so it also works from DECAY 0; every engine reads this m */
+    if (v->cd != 0.f && t->engine != SID_ENGINE) m[EFS_DECAY] = efs_clamp(m[EFS_DECAY] + v->cd, 0.f, 1.f);   /* VAR.D: knob steps added to DECAY, so it also works from DECAY 0 (Lef 20 nov); every engine reads this m */
     float d = m[EFS_DECAY];
     int e = t->engine, lng = e == 1 || e == 2 || e == 3 || e == 4 || e == DUST_ENGINE || e == CHORD_ENGINE || e == SHARK_ENGINE
-                           || e == HIVE_ENGINE || e == NEBULA_ENGINE || e == WAVE_ENGINE || e == SAMPLE_ENGINE || e == NOISE_ENGINE || e == GRAIN_ENGINE;   /* SAMPLE up to 8 s too */
-    float decay = lng ? 8.f * d * d * d : (e ? 4.f : 2.f) * d * d;     /* 0 = off, then 4 s (FM percussion 2 s) x knob squared;
-                                                                          the synths (TEX, DUST, J60, SHARK, HIVE, NEBULA, WAVETABLE) 8 s x knob cubed: the middle stays 1 s */
+                           || e == HIVE_ENGINE || e == NEBULA_ENGINE || e == WAVE_ENGINE || e == SAMPLE_ENGINE || e == NOISE_ENGINE || e == GRAIN_ENGINE;   /* SAMPLE up to 8 s too (Lef 4 dec) */
+    float decay = lng ? 8.f * d * d * d : (e ? 4.f : 2.f) * d * d;     /* 0 = off, then 4 s (FM percussion 2 s, Lef 14 nov) x knob squared;
+                                                                          the synths (TEX, DUST, J60, SHARK, HIVE, NEBULA, WAVETABLE) 8 s x knob cubed: the middle stays 1 s (Lef 25 nov) */
     float a = t->p[EFS_ATTACK];                                            /* Shift + DECAY */
     v->atk = 4.f * a * a;                                                  /* 0..4 s, same curve */
     if (!(t->p[EFS_DECAY] > 0.996f && t->engine && t->engine != HANDS_ENGINE && t->engine != THUMP_ENGINE && t->engine != SNARE_ENGINE && t->engine != WDRUM_ENGINE && t->engine != TANK_ENGINE) && v->atk > decay)
@@ -436,7 +436,7 @@ static void update_track(Track *t, int frames) {
     v->dcoef = decay > 0.0002f ? fall_coef(decay, sr) : 0.f;
     v->icoef = decay > 0.0002f ? fall_coef(decay * 0.5f, sr) : 0.f;
     v->dph = decay > 0.0002f ? inv_sr / decay : 1.f;
-    {   /* CURVE turned while a note rings (1.0.8, ticks on SHARK): the shape moves in small steps, so the level never jumps; a big jump (P-lock, preset) or silence snaps */
+    {   /* CURVE turned while a note rings (1.0.8, Lef: ticks on SHARK): the shape moves in small steps, so the level never jumps; a big jump (P-lock, preset) or silence snaps */
         float ct = t->p[EFS_CURVE], dc = ct - t->curve, mx = 0.00002f * (float)frames;
         if (!t->v.active || dc > 0.25f || dc < -0.25f || (dc >= -mx && dc <= mx)) t->curve = ct; else t->curve += dc > 0.f ? mx : -mx; }
     t->fold = t->p[EFS_FOLD];
@@ -468,7 +468,7 @@ static void update_track(Track *t, int frames) {
     float fk = t->fcur;
     int ufsyn = t->engine == CHORD_ENGINE || t->engine == SHARK_ENGINE || t->engine == HIVE_ENGINE;   /* 1.0.8: their filter envelope IS this one (voice_tick reads t->ufv); the track filter stays open */
     if (t->ufst && !(t->engine == ACID_ENGINE || t->engine == SID_ENGINE || t->engine == S101_ENGINE || t->engine == MS20_ENGINE || t->engine == KP6_ENGINE)) {
-        /* the universal filter envelope: ATTACK, DECAY to SUSTAIN, RELEASE after the gate (the HOLD time, at least attack + decay), CURVE of its own */
+        /* the universal filter envelope (Lef 17 dec): ATTACK, DECAY to SUSTAIN, RELEASE after the gate (the HOLD time, at least attack + decay), CURVE of its own */
         float ta = 4.f * t->p[EFS_UF_ATK] * t->p[EFS_UF_ATK], td = 4.f * t->p[EFS_UF_DEC] * t->p[EFS_UF_DEC], trl = 4.f * t->p[EFS_UF_REL] * t->p[EFS_UF_REL];
         float su = t->p[EFS_UF_SUS], cv = t->p[EFS_UF_CRV];
         t->uft += dt;
@@ -524,7 +524,7 @@ static void update_track(Track *t, int frames) {
     if (t->engine == HANDS_ENGINE) hands_noise(&hands[ti], t->p[EFS_HN_MIX], t->p[EFS_HN_TYPE], t->p[EFS_HN_ATK], t->p[EFS_HN_DEC], t->p[EFS_HN_FLT], sr);
     { Hands *u = &hands[ti]; ftz(&u->b1.ic1); ftz(&u->b1.ic2); ftz(&u->b2.ic1); ftz(&u->b2.ic2); ftz(&u->z1); ftz(&u->z2); ftz(&u->burst); ftz(&u->tl); }
     if (t->engine == CHORD_ENGINE) { chord_update(&chord[ti], m, t->p[EFS_COLOR], t->p[EFS_CVOICE], t->p[EFS_PWM], t->f0, sr); chord[ti].amt = t->p[EFS_CHAMT]; chord_dco(&chord[ti], &t->p[EFS_J6_WAVE], sr); }
-    if (t->engine == SHARK_ENGINE) { shark_update(&shark[ti], m, t->p[EFS_COLOR], t->p[EFS_PWM], t->p[EFS_CVOICE], t->f0); chord_set_chorus(&chord[ti], t->p[EFS_SCHOR], sr); chord[ti].amt = t->p[EFS_CHAMT]; }   /* SHARK borrows the J60 chorus */
+    if (t->engine == SHARK_ENGINE) { shark_update(&shark[ti], m, t->p[EFS_COLOR], t->p[EFS_PWM], t->p[EFS_CVOICE], t->f0); chord_set_chorus(&chord[ti], t->p[EFS_SCHOR], sr); chord[ti].amt = t->p[EFS_CHAMT]; }   /* SHARK borrows the J60 chorus (Lef 17 nov) */
     strip_update(&strip[ti], t->p[EFS_SEQ_L], t->p[EFS_SEQ_M], t->p[EFS_SEQ_F], t->p[EFS_SEQ_H], t->p[EFS_SCOMP], t->p[EFS_BMONO], t->p[EFS_BMONO_F], t->p[EFS_SSAT], t->p[EFS_SCON], sr);
     { Shark *u = &shark[ti]; ftz(&u->y1); ftz(&u->y2); ftz(&u->y3); ftz(&u->y4); }
     if (t->engine == SID_ENGINE) sid_update(&sidv[ti], m, t->p, t->f0, 60.f / (bpm * 4.f) * CDIV[efs_cdiv_index(t->p[EFS_CDIV])] * sr, sr);
@@ -563,7 +563,7 @@ static void update_track(Track *t, int frames) {
         const float *q = &t->p[s ? EFS_FX2_TYPE : EFS_FX1_TYPE];
         int type = (int)(q[0] * (float)FX_TYPES); if (type >= FX_TYPES) type = FX_TYPES - 1;
         int base = type;
-        {   /* TYPE.1 / TYPE.2: modulation steps the slot through FILTER DRIVE CRUSH RING RESO DELAY SPRING
+        {   /* TYPE.1 / TYPE.2 (Lef 15 nov): modulation steps the slot through FILTER DRIVE CRUSH RING RESO DELAY SPRING
                (never GRAIN or OFF); the new type takes over on the next hit of the track, so the change hides in the attack */
             static const int CYC[7] = { FX_FILTER, FX_DRIVE, FX_CRUSH, FX_RING, FX_RESO, FX_DELAY, FX_SPRING };
             int bi = -1; for (int j = 0; j < 7; j++) if (CYC[j] == type) bi = j;
@@ -607,7 +607,7 @@ static void update_track(Track *t, int frames) {
 
 /* ---------- voice ---------- */
 static float hit_cp = 1.f;                 /* the CHAOS pitch of the hit being triggered, for THUMP */
-/* PLAY pad on ENGINE: one hit of the track on its ROOT note (lane note 0, no slide); the next step sets its own note again */
+/* PLAY pad on ENGINE (Lef 22 nov): one hit of the track on its ROOT note (lane note 0, no slide); the next step sets its own note again */
 static void lanes_base(Lanes *l, float *p) {   /* every recorded param back to its normal value */
     for (int k = 0; k < LK_LANES; k++) { int q = l->par[k]; if (q >= 0) p[q] = l->base[k]; }
 }
@@ -618,7 +618,7 @@ void efs_preview(int track, float vel) {
     efs_trigger(track, vel);
 }
 
-/* a held step + PLAY: one hit as that step plays it: its P-locks, its note, its velocity (VAR.2 = ghost);
+/* a held step + PLAY (Lef 22 nov): one hit as that step plays it: its P-locks, its note, its velocity (VAR.2 = ghost);
    the locks stay until the next step or the next PLAY */
 void efs_preview_step(int track, int step) {
     if (track < 0 || track >= EFS_TRACKS || step < 0 || step >= EFS_MAX_STEPS) return;
@@ -643,7 +643,7 @@ void efs_trigger(int track, float vel) {
     v->cp = 1.f; v->cd = 0.f;
     t->fxl[0] = t->fxw[0]; t->fxl[1] = t->fxw[1];   /* TYPE.1 / TYPE.2: a modulated slot type changes on the hit */
     v->peak = vel;
-    {   float h = t->p[EFS_HOLD]; v->hold = h > 0.996f ? -1.f : 8.f * h * h * h * sr; }   /* HOLD */
+    {   float h = t->p[EFS_HOLD]; v->hold = h > 0.996f ? -1.f : 8.f * h * h * h * sr; }   /* HOLD (Lef 4 dec) */
     v->a0 = v->amp; v->aph = 0.f; v->ainc = inv_sr / (v->atk > 0.001f ? v->atk : 0.001f);
     if (v->amp >= v->peak) { v->amp = v->ex = v->peak; v->ph = 1.f; v->attacking = 0; } else v->attacking = 1;
     v->fy0 = v->fy; v->faph = 0.f; v->fst = 1;
@@ -821,7 +821,7 @@ static inline float voice_tick(Track *t, float level) {
     if (t->engine == NEBULA_ENGINE) return efs_tanh(cey[t - tr] * v->amp * level * 0.7f);
     if (t->engine == GRAIN_ENGINE) return efs_tanh(gbo[t - tr] * v->amp * level * 0.8f);
     if (t->engine == NOISE_ENGINE) return efs_tanh(nzn_tick(&nzs[t - tr], v->amp) * v->amp * level * 0.8f);
-    if (t->engine == SAMPLE_ENGINE) { int ti = (int)(t - tr); float x = sample_tick(ti); if (!smp[ti].play) v->active = 0; return x * v->amp * level; }
+    if (t->engine == SAMPLE_ENGINE) { int ti = (int)(t - tr); float x = sample_tick(ti); if (!smp[ti].play) v->active = 0; if (sm_srcm && smp[ti].rec == 2) return 0.f; return x * v->amp * level; }
     if (t->engine == SNARE_ENGINE) { float vl = v->vel > 0.001f ? v->vel : 0.001f; return efs_tanh(snare_tick((int)(t - tr), v->amp / vl) * level * SN_GAIN); }
     if (t->engine == SOPHIE_ENGINE) { float vl = v->vel > 0.001f ? v->vel : 0.001f; return efs_tanh(sophie_tick((int)(t - tr), t->f0, v->amp / vl, vl) * level * SO_GAIN); }
     if (t->engine == HIVE_ENGINE) {
@@ -891,7 +891,7 @@ static CapEv cap_ev[CAP_N];
 static int   cap_head, cap_count;           /* ring: next write, filled */
 static int   cap_want = -1, cap_bars;       /* request for the next bar; bars looping now */
 static double cap_end, cap_start, cap_last; /* end of the recorded part, loop start (bar), last loop position */
-static int   cap_rs, cap_rc, cap_k;         /* first hit of the looped part, how many, next to play */
+static int   cap_k;                      /* next hit of the loop to play */
 static double cap_step = 6000.0;            /* samples per 16th, set each block */
 static inline double cap_now(void) { return (double)gpos + (double)gsince / cap_step; }
 static void cap_record(int track, float vel, float pt, int ppos) {
@@ -902,36 +902,74 @@ static void cap_record(int track, float vel, float pt, int ppos) {
 /* at once: loop the last bars up to now (1, 2, 4 or 8), another length, or off. The loop length is whole bars, so it stays on
    the bar grid without waiting; a new length keeps the same end. Less recorded than asked: the loop takes the whole bars there are */
 static double cap_rec0 = 0.0;               /* where the record started (PLAY) */
+/* The loop plays from its own buffer (1.0.48): hits with a position p inside the loop. A longer loop keeps what is there and the new bars stay silent, a shorter one
+   keeps the last part; EVOLVE (EVO.AM / EVO.IN above 0) slowly adds, moves and removes hits in the loop itself. */
+#define CAP_LN 4096
+typedef struct { double p; float vel, pt; short track, ppos; } CapLp;
+static CapLp cap_lp[CAP_LN];
+static int   cap_ln;                        /* hits in the loop buffer, sorted by p */
+static int   cap_eon, cap_ein, cap_eam;     /* EVOLVE on, EVO.IN, EVO.AM (0..127) */
+static uint32_t cap_rng = 0xC4B1u;
+static int cap_cmp_ins(CapLp *e) {          /* insert keeping the order by p */
+    if (cap_ln >= CAP_LN) return 0;
+    int i = cap_ln; while (i > 0 && cap_lp[i - 1].p > e->p) { cap_lp[i] = cap_lp[i - 1]; i--; }
+    cap_lp[i] = *e; cap_ln++; return 1;
+}
 static void cap_apply(void) {
     int b = cap_want; cap_want = -1;
     if (b <= 0) { cap_bars = 0; return; }
-    if (!cap_bars) cap_end = cap_now();     /* the record stops here */
-    int have = (int)((cap_end - cap_rec0) / 16.0);
-    while (b > 1 && b > have) b >>= 1;      /* no empty bars in the loop */
-    cap_bars = b; cap_start = cap_end;
-    double L = 16.0 * b, from = cap_end - L;
-    cap_rs = cap_head; cap_rc = 0;           /* walk back to the first hit inside [from, end) */
-    for (int n = 0; n < cap_count; n++) {
-        int i = (cap_head - 1 - n + CAP_N) % CAP_N;
-        if (cap_ev[i].t < from) break;
-        if (cap_ev[i].t < cap_end) { cap_rs = i; cap_rc++; }
+    if (cap_bars && b == cap_bars) return;
+    double L = 16.0 * b;
+    if (!cap_bars) {
+        cap_end = cap_now();                 /* the record stops here */
+        int have = (int)((cap_end - cap_rec0) / 16.0);
+        while (b > 1 && b > have) b >>= 1;   /* no empty bars in the loop */
+        L = 16.0 * b;
+        double from = cap_end - L; cap_ln = 0;
+        for (int n = cap_count - 1; n >= 0; n--) {   /* oldest first */
+            int i = (cap_head - 1 - n + CAP_N) % CAP_N;
+            if (cap_ev[i].t < from || cap_ev[i].t >= cap_end) continue;
+            if (cap_ln >= CAP_LN) break;
+            CapLp *e = &cap_lp[cap_ln++]; e->p = cap_ev[i].t - from; e->vel = cap_ev[i].vel; e->pt = cap_ev[i].pt; e->track = cap_ev[i].track; e->ppos = cap_ev[i].ppos;
+        }
+        cap_start = cap_end;
+    } else {
+        double Lo = 16.0 * cap_bars;
+        if (L > Lo) {                        /* longer: what is there stays, the new bars are silent; EVOLVE fills them in */
+        } else {                             /* shorter: the last part stays */
+            int w = 0; double sh = Lo - L;
+            for (int j = 0; j < cap_ln; j++) if (cap_lp[j].p >= sh) { cap_lp[w] = cap_lp[j]; cap_lp[w].p -= sh; w++; }
+            cap_ln = w;
+        }
     }
+    cap_bars = b;
     double x = cap_now() - cap_start, pos = x - L * (double)(long long)(x / L);
     cap_last = pos; cap_k = 0;               /* go on from where we are in the loop, no burst of old hits */
-    while (cap_k < cap_rc && cap_ev[(cap_rs + cap_k) % CAP_N].t - from <= pos) cap_k++;
+    while (cap_k < cap_ln && cap_lp[cap_k].p <= pos) cap_k++;
+}
+void efs_cap_evo(int on, int in, int am) { cap_eon = on != 0; cap_ein = in < 0 ? 0 : in > 127 ? 127 : in; cap_eam = am < 0 ? 0 : am > 127 ? 127 : am; }
+static void cap_evolve(double L) {          /* once per round of the loop */
+    if (!cap_eon || cap_ln <= 0) return;
+    float q = 0.6f * (float)(cap_eam + cap_ein) / 254.f;   /* a little EVO.AM or EVO.IN already adds a few hits; at 0 / 0 the loop stays exact */
+    if (q <= 0.f) return;
+    for (int n = 0; n < 2; n++) if (rnd01(&cap_rng) < q) {      /* a new hit, on the 16th grid, like a hit that is already there */
+        CapLp e = cap_lp[(int)(rnd01(&cap_rng) * (float)cap_ln) % cap_ln];
+        e.p = (double)(int)(rnd01(&cap_rng) * (float)(L - 0.001)); e.vel *= 0.6f + 0.4f * rnd01(&cap_rng);
+        cap_cmp_ins(&e);
+    }
+    if (rnd01(&cap_rng) < q * 0.5f && cap_ln > 4) { int i = (int)(rnd01(&cap_rng) * (float)cap_ln) % cap_ln; for (int j = i; j < cap_ln - 1; j++) cap_lp[j] = cap_lp[j + 1]; cap_ln--; }
 }
 static void cap_tick(void) {
     double L = 16.0 * cap_bars, x = cap_now() - cap_start;
     double pos = x - L * (double)(long long)(x / L);
-    if (pos < cap_last) cap_k = 0;           /* round again */
+    if (pos < cap_last) { cap_k = 0; cap_evolve(L); }   /* round again */
     cap_last = pos;
-    double from = cap_end - L;
-    while (cap_k < cap_rc) {
-        CapEv *e = &cap_ev[(cap_rs + cap_k) % CAP_N];
-        if (e->t - from > pos) break;
+    while (cap_k < cap_ln) {
+        CapLp *e = &cap_lp[cap_k];
+        if (e->p > pos) break;
         cap_k++;
         Track *t = &tr[e->track];
-        if (t->mute || e->t >= cap_end) continue;
+        if (t->mute) continue;
         int keep = t->ppos; t->ppos = e->ppos; t->pt = e->pt;
         hits |= 1u << e->track;
         efs_trigger(e->track, e->vel);
@@ -975,13 +1013,13 @@ static float step_weight(int pos) {
 static int hit_gate(Track *t, int heard, int skip_prob) {
     float dens = g[EFS_G_DENS];
     if (dens < 0.45f && step_weight(t->pos) >= dens / 0.45f) return 0;   /* break: thin out below the neutral zone */
-    if (skip_prob) return 1;   /* a step with a % condition has its own chance: the track PROB does not apply, DENS does */
+    if (skip_prob) return 1;   /* a step with a % condition has its own chance: the track PROB does not apply, DENS does (Lef 17 dec) */
     float c = t->p[heard ? EFS_LCHANCE : EFS_CHANCE];
     return !(c < 1.f && rnd01(&t->hrng) >= c);
 }
 
 
-/* ---------- ARP on PITCH 3: the notes of the chord / scale around the hit's pitch (SRC a) or of the pitch lane (SRC b), played at RATE ---------- */
+/* ---------- ARP on PITCH 3 (Lef 10 dec): the notes of the chord / scale around the hit's pitch (SRC a) or of the pitch lane (SRC b), played at RATE ---------- */
 static int arp_own(const Track *t) { return t->engine == S101_ENGINE || t->engine == MS20_ENGINE || t->engine == KP6_ENGINE || t->engine == SID_ENGINE; }   /* these have an ARP of their own */
 static float ARP_BEATS[8] = { 1.f, 0.5f, 0.25f, 0.125f, 0.0625f, 1.f / 3.f, 1.f / 6.f, 1.f / 12.f };   /* 1/4 1/8 1/16 1/32 1/64 1/8T 1/16T 1/32T */
 /* called with t->pt = the lane note of this hit: builds the notes and puts the first one in t->pt; 1 = the arp is on */
@@ -1041,7 +1079,7 @@ static void seq_hit(Track *t, int index, int on, int heard, int gate) {
     if (stu[index].nr && stu[index].want) return;   /* a held NOTE REPEAT plays this track instead of its pattern */
     float vel = 1.f, dens = g[EFS_G_DENS];
     if (g[EFS_G_MCHANCE] < 1.f && rnd01(&t->hrng) >= g[EFS_G_MCHANCE]) return;   /* master CHANCE */
-    if (on && BIT4(t->gs, t->rd)) vel = 0.5f;   /* VAR.2 ghost note */
+    if (on && BIT4(t->gs, t->rd)) vel = 0.5f;   /* VAR.2 ghost note (Lef 15 nov) */
     if (on && t->sv[t->rd]) vel *= (float)t->sv[t->rd] / 127.f;   /* a live hit keeps the pressure it was played with */
     if (on) {
         if (!(gate < 0 ? hit_gate(t, heard, 0) : gate)) return;
@@ -1082,15 +1120,15 @@ static void seq_hit(Track *t, int index, int on, int heard, int gate) {
         int ci = (int)(t->p[EFS_VDCLK] * 6.f); if (ci < 0) ci = 0; if (ci > 5) ci = 5;
         double q = steppos * VD_PER16[ci] + 0.02; long idx = (long)q; if (q < 0.0 && (double)idx != q) idx--;   /* a hit a hair before the grid counts as on it */
         if (idx != t->vd_idx) { t->vd_idx = idx; t->vd_r = rnd01(&t->hrng); }   /* hits in the same cell share one decay */
-        t->v.cd = d < -0.004f || d > 0.004f ? t->vd_r * t->vd_r * d * (128.f / 127.f) : 0.f; }   /* up to 64 DECAY knob steps, skewed: mostly near DECAY, now and then far off */
-    {   /* PROB: with this chance a hit starts a stutter of 2, 4 or 8 16ths that repeats exactly this hit */
+        t->v.cd = d < -0.004f || d > 0.004f ? t->vd_r * t->vd_r * d * (128.f / 127.f) : 0.f; }   /* up to 64 DECAY knob steps, skewed: mostly near DECAY, now and then far off (Lef 20 nov) */
+    {   /* PROB: with this chance a hit starts a stutter of 2, 4 or 8 16ths that repeats exactly this hit (Lef 14 nov) */
         Stut *s = &stu[index]; float a = t->p[EFS_STAUTO];
         if (a > 0.f && !t->mute && !s->held && s->auto16 <= 0 && s->left <= 0 && s->state == ST_OFF && (a >= 0.995f || rnd01(&auto_rng) < a)) {
             s->auto16 = 2 << (int)(rnd01(&auto_rng) * 2.999f); stut_set(s, 1); stut_start(s, &stp[index]);
         }
     }
     if (ch > 0.f) {                        /* CHAOS leaves ATTACK and DECAY alone (VAR.D varies the decay) */
-        if (rnd01(&t->hrng) < ch * 0.25f) {    /* roll on the grid: 2 hits = 32nds or 4 hits = 64ths in this step, from the hit itself */
+        if (rnd01(&t->hrng) < ch * 0.25f) {    /* roll on the grid (Lef 22 nov): 2 hits = 32nds or 4 hits = 64ths in this step, from the hit itself */
             int n = rnd01(&t->hrng) < 0.5f ? 1 : 3;
             float len = (float)sr * 60.f / (bpm * 4.f) * CDIV[efs_cdiv_index(t->p[EFS_CDIV])];
             t->rat_n = n; t->rat_gap = t->rat_cnt = len / (float)(n + 1); t->rat_vel = vel * 0.8f;
@@ -1108,7 +1146,7 @@ static inline int listen_src(const Track *t) {            /* -1 off, else the tr
     return l - 1;
 }
 
-/* TRIG CONDITIONS, as on Elektron boxes. Codes:
+/* TRIG CONDITIONS (Lef 25 nov), as on Elektron boxes. Codes:
    1..21 = % (COND_PCT), 22..56 = A:B (B = 2..8, A = 1..B), 57 FILL, 58 NOT FILL, 59 PRE, 60 NOT PRE,
    61 NEI, 62 NOT NEI, 63 1ST, 64 NOT 1ST, 65 LAST, 66 NOT LAST, 67..166 = 1..100 %.
    PRE: the result of the last other condition on this track; NEI: the same of the track before (T1 has none: false).
@@ -1117,7 +1155,7 @@ static const unsigned char COND_PCT[21] = { 1, 2, 4, 6, 9, 13, 19, 25, 33, 41, 5
 static int last_bar;
 static int cond_pass(Track *t, int index, int c) {
     int r;
-    if (c >= 67 && c <= 166) r = rnd01(&t->hrng) * 100.f < (float)(c - 66);   /* 1 .. 100 %, set on the PROB knob */
+    if (c >= 67 && c <= 166) r = rnd01(&t->hrng) * 100.f < (float)(c - 66);   /* 1 .. 100 %, set on the PROB knob (Lef 29 nov) */
     else if (c >= 1 && c <= 21) r = rnd01(&t->hrng) * 100.f < COND_PCT[c - 1];
     else if (c <= 56) { int k = c - 22, b = 2; while (k >= b) { k -= b; b++; } r = t->loops % b == k; }
     else if (c <= 58) r = t->fill;
@@ -1131,7 +1169,7 @@ static int cond_pass(Track *t, int index, int c) {
     return r;
 }
 
-/* OTOMAT: a cellular-automaton sequencer after Otomata by Batuhan Bozkurt (2011), built from its rules.
+/* OTOMAT (Lef 26 nov): a cellular-automaton sequencer after Otomata by Batuhan Bozkurt (2011), built from its rules.
    An 8 x 8 field of cells, each moving up, right, down or left one square per 16th. A cell that would leave the field
    turns back and fires: moving up or down it fires the track of its column, left or right the track of its row.
    Cells that land on the same square all turn a quarter clockwise. Tracks with ALGO = OTOMAT play on these hits. */
@@ -1160,7 +1198,7 @@ int efs_oto_cell(int i) { return i < 0 || i >= oto.n ? -1 : oto.x[i] * 32 + oto.
 
 /* TRIG.R and TRIG.D (mod destinations): read once per loop, at its first step */
 static void seq_latch(Track *t) {
-    if (t->lloop) t->hrng = t->hrng_loop; else t->hrng_loop = t->hrng;   /* LOOP LOCK: same draws again = same variations */
+    if (t->lloop) t->hrng = t->hrng_loop; else t->hrng_loop = t->hrng;   /* LOOP LOCK (Lef 17 dec): same draws again = same variations */
     int len = t->len < 1 ? 1 : t->len;
     float x = (t->p[EFS_ROTM] - 0.5f) * 2.f * (float)len;
     int r = (int)(x + (x < 0.f ? -0.5f : 0.5f)) % len; if (r < 0) r += len;
@@ -1267,8 +1305,8 @@ void efs_clear(void) {
         for (int i = 0; i < EFS_TRACKS; i++) { tr[i].count = 1.0; tr[i].pos = -1; tr[i].ppos = -1; tr[i].loops = 0; tr[i].cpre = 0; }
     }
 }
-float efs_track_peak(int i) { if (i < 0 || i >= EFS_TRACKS) return 0.f; float v = tpk[i]; tpk[i] = 0.f; return v; }   /* per-track clip warning on LEVEL */
-float efs_out_peak(void) { float v = opk; opk = 0.f; return v; }   /* the OUT meter on PERFORM */
+float efs_track_peak(int i) { if (i < 0 || i >= EFS_TRACKS) return 0.f; float v = tpk[i]; tpk[i] = 0.f; return v; }   /* per-track clip warning on LEVEL (Lef 6 dec) */
+float efs_out_peak(void) { float v = opk; opk = 0.f; return v; }   /* the OUT meter on PERFORM (Lef 4 dec) */
 float efs_comp_gr(void) { float v = comp.gr_min; comp.gr_min = 0.f; return v; }
 
 /* ---------- public ---------- */
@@ -1362,7 +1400,21 @@ void efs_init(float rate) {
 }
 
 static void clk_block(void);
+/* MONITOR (1.0.19): where the time goes. aarch64 counter, read only while switched on; slots 0..23 = per track (voice, FX chain, rest), 24 master, 25 sends, 26 comp, 27 whole block */
+static int prof_on; static unsigned long long prof_acc[28], prof_pt, prof_blk, prof_t0;
+#if defined(__aarch64__)
+static inline unsigned long long prof_rd(void) { unsigned long long v; __asm__ volatile("mrs %0, cntvct_el0" : "=r"(v)); return v; }
+unsigned long long efs_prof_freq(void) { unsigned long long v; __asm__ volatile("mrs %0, cntfrq_el0" : "=r"(v)); return v; }
+#else
+static inline unsigned long long prof_rd(void) { return 0; }
+unsigned long long efs_prof_freq(void) { return 1; }
+#endif
+#define PROF_LAP(slot) do { if (prof_on) { unsigned long long q_ = prof_rd(); prof_acc[slot] += q_ - prof_pt; prof_pt = q_; } } while (0)
+void efs_prof_set(int on) { if (on && !prof_on) { for (int i = 0; i < 28; i++) prof_acc[i] = 0; prof_blk = 0; } prof_on = on; }
+unsigned long long efs_prof_get(int i) { return i >= 0 && i < 28 ? prof_acc[i] : 0; }
+unsigned long long efs_prof_blocks(void) { return prof_blk; }
 void efs_render(int frames) {
+    if (prof_on) prof_t0 = prof_rd();
     if (frames > EFS_MAX_BLOCK) frames = EFS_MAX_BLOCK;
     clk_block();                                   /* an external MIDI clock leads tempo and transport */
     wt_buffer_step();                              /* a new Sample-button take becomes the BUFFER table */
@@ -1378,14 +1430,14 @@ void efs_render(int frames) {
         lstep[i] = (tr[i].level - tr[i].level_cur) / (float)frames;
         lv[i] = tr[i].level_cur;
         tr[i].level_cur = tr[i].level;
-        /* PERF WASH (EFS_G_FDBK) opens send A a little on every track and pushes its tail; send B is left alone */
+        /* PERF WASH (EFS_G_FDBK) opens send A a little on every track and pushes its tail; send B is left alone (Lef 24 nov) */
         sa[i] = efs_clamp(tr[i].p[EFS_FB_SEND] + g[EFS_G_FDBK] * 0.4f, 0.f, 1.f);
         sb[i] = tr[i].p[EFS_RV_SEND];
         pa[i] = tr[i].p[EFS_PRE_A] > 0.5f; pb[i] = tr[i].p[EFS_PRE_B] > 0.5f;
         float pn = tr[i].p[EFS_PAN] * 0.25f;                                  /* constant power, centre = 1 / 1 */
         gl[i] = 1.4142f * efs_sin2pi(pn + 0.25f); gr[i] = 1.4142f * efs_sin2pi(pn);
     }
-    /* after update_track, so a CLOCK moved by MOD counts too: a new clock divider keeps the track locked to the master clock: its next step is the one it would
+    /* after update_track, so a CLOCK moved by MOD counts too (Lef 22 nov): a new clock divider keeps the track locked to the master clock: its next step is the one it would
        have reached had it always run at this rate, so going back to 1 lines up with the other tracks again */
     for (int i = 0; i < EFS_TRACKS && playing; i++) {
         Track *t = &tr[i];
@@ -1474,6 +1526,7 @@ void efs_render(int frames) {
         dn = -dn;                                  /* +-1e-15 (-300 dB): far below hearing, keeps decaying tails out of the slow denormal range */
         for (int i = 0; i < EFS_TRACKS; i++) {
             lv[i] += lstep[i];
+            if (prof_on) prof_pt = prof_rd();
             /* voice and effect slots at full level, then the track LEVEL like a mixer fader;
                a PRE send is taken before that fader, so LEVEL 0 leaves only the wet signal */
             if (tr[i].engine == GRAIN_ENGINE) gbo[i] = gb_tick(i, tr[i].v.active);
@@ -1483,8 +1536,9 @@ void efs_render(int frames) {
             {   int e = tr[i].engine;           /* DRIVE of the engines that have no drive of their own */
                 if (tr[i].gdrive > 1.0001f && (e == DUST_ENGINE || e == CHORD_ENGINE || e == MATTER_ENGINE || e == HIVE_ENGINE || e == NEBULA_ENGINE || e == WAVE_ENGINE || e == NOISE_ENGINE || e == GRAIN_ENGINE))
                     o = efs_tanh(o * tr[i].gdrive) / efs_sqrt(tr[i].gdrive); }
+            PROF_LAP(i * 3);
             o += dn;
-            {   /* FB.AUX (drum engines): the finished track goes back in before the filter, through a soft clip and a tilt tone (FB.TON: left dark, right bright); only while the voice sounds, STOP and a silent voice empty the loop */
+            {   /* FB.AUX (drum engines, Lef 15 dec): the finished track goes back in before the filter, through a soft clip and a tilt tone (FB.TON: left dark, right bright); only while the voice sounds, STOP and a silent voice empty the loop */
                 float fa = tr[i].p[EFS_FB_AMT];
                 if (fa > 0.001f && playing && tr[i].v.active) {
                     float tn = tr[i].p[EFS_FB_TON], x = fbz[i], y;
@@ -1502,7 +1556,7 @@ void efs_render(int frames) {
                 for (int q = 0; q < 2; q++) { Fx *z = &fx[i][q]; if (z->type == FX_VOCODER) { int c = z->vt->src; z->vt->ext = c >= 0 && c < EFS_TRACKS && c != i ? scraw[c] : 0.f; } }   /* VOCODER T1 .. T8 */
                 o = fx_tick(f0, o);
                 int wide = FX_STEREO(f0->type) && (f1->type == FX_FILTER || f1->type == FX_DRIVE || f1->type == FX_CRUSH || f1->type == FX_RING);
-                if (wide) {   /* slots in series for the width too: slot 2 runs on left and right, the right on a twin with its own filter state */
+                if (wide) {   /* slots in series for the width too (Lef 19 nov): slot 2 runs on left and right, the right on a twin with its own filter state */
                     Fx s = *f1; float *z = fxsh[i]; s.f.ic1 = z[0]; s.f.ic2 = z[1]; s.hold = z[2];
                     float l = fx_tick(f1, o + f0->side), r = fx_tick(&s, o - f0->side);
                     z[0] = s.f.ic1; z[1] = s.f.ic2; z[2] = s.hold;
@@ -1513,6 +1567,7 @@ void efs_render(int frames) {
                 ctap[i] = bad(o) ? 0.f : o;
                 fbz[i] = bad(o) ? 0.f : (o > 4.f ? 4.f : o < -4.f ? -4.f : o);
                 gside = ((wide ? gside : FX_STEREO(f0->type) ? f0->side : 0.f) + (FX_STEREO(f1->type) ? f1->side : 0.f)) * t->lg; }
+            PROF_LAP(i * 3 + 1);
             o = strip_tick(&strip[i], o);                        /* CHANNEL STRIP: EQ, then COMP (the SIDECHAIN ducks after it) */
             Stut *su = &stu[i];
             stut_tick(su, &stp[i], &o, 1, sr);                   /* always: it also records */
@@ -1523,10 +1578,10 @@ void efs_render(int frames) {
             if (bad(o) || o > 64.f || o < -64.f) { heal_track(i); stut_clear(su); o = 0.f; }
             o = rpt_tick(i, o, tr[i].mute);
             {   /* SIDECHAIN: another track's level ducks this one (instant attack, 150 ms release, ~5 ms smoothing);
-                   TIME: shorter or longer than the source; FILT.S: a LP / HP on what the detector hears */
+                   TIME: shorter or longer than the source (Lef 22 nov); FILT.S: a LP / HP on what the detector hears (Lef 19 nov) */
                 int sc = (int)(tr[i].p[EFS_SC_SRC] * 9.f); float amt = tr[i].p[EFS_SC_AMT], want = 1.f, tm = tr[i].p[EFS_SC_TIME], fl = tr[i].p[EFS_SC_FILT] - 0.5f;
                 if (sc >= 1 && sc <= EFS_TRACKS && sc - 1 != i && amt > 0.f) { Track *q = &tr[sc - 1];
-                    /* TIME: middle = FOLLOW; left = after each hit of the source the duck dies away in 1 s .. 1/64 s, shorter than
+                    /* TIME (Lef 22 nov): middle = FOLLOW; left = after each hit of the source the duck dies away in 1 s .. 1/64 s, shorter than
                        a long source; right = it lets go slower, a release of 150 ms .. 1.5 s */
                     float d = tm * 2.f - 1.f, a;
                     if (d > -0.02f && d < 0.02f) d = 0.f;
@@ -1572,25 +1627,32 @@ void efs_render(int frames) {
                 sl += side; sr2 -= side; }
             ina += (pa[i] ? o : post) * sa[i];
             inb += (pb[i] ? o : post) * sb[i];
+            PROF_LAP(i * 3 + 2);
         }
+        if (prof_on) prof_pt = prof_rd();
         float l, r, al, ar, bl, br;
-        /* HEADROOM: the sum of the tracks and the sends 6 dB down before the master FX and the compressor,
+        /* HEADROOM (Lef 14 nov): the sum of the tracks and the sends 6 dB down before the master FX and the compressor,
            won back at the very end, so COMP and SAT do not saturate at once */
         master_tick(sum_amp(HR * sl, 0) + dn, sum_amp(HR * sr2, 1) + dn, &l, &r);
+        PROF_LAP(24);
         send_tick(&snd[0], HR * ina, sr, &al, &ar);
         send_tick(&snd[1], HR * inb, sr, &bl, &br);
+        PROF_LAP(25);
         l += al + bl; r += ar + br;
         {   float x2[2] = { l, r }; Stut *sm = &stu[EFS_TRACKS];
             stut_tick(sm, &stp[EFS_TRACKS], x2, 2, sr);
             if (sm->act > 0.f && stp[EFS_TRACKS].pans) { float b = sm->pan * sm->act; x2[0] *= 1.f - (b > 0.f ? b : 0.f); x2[1] *= 1.f + (b < 0.f ? b : 0.f); }
             if (bad(x2[0]) || bad(x2[1])) { stut_clear(sm); } else { l = x2[0]; r = x2[1]; } }
         comp_tick(&comp, &l, &r);
+        PROF_LAP(26);
         if (bad(l) || bad(r)) { heal_bus(); l = r = 0.f; }
         vgain += gk * (gtarget - vgain);
         { float a = l * vgain * (1.f / HR), b = r * vgain * (1.f / HR); a = a < 0.f ? -a : a; b = b < 0.f ? -b : b; if (a > opk) opk = a; if (b > opk) opk = b; }
         out_l[n] = out_ceil(l * vgain * (1.f / HR));
+        sm_mtap[n] = 0.5f * (out_l[n] + out_ceil(r * vgain * (1.f / HR)));
         out_r[n] = out_ceil(r * vgain * (1.f / HR));
     }
+    if (prof_on) { prof_acc[27] += prof_rd() - prof_t0; prof_blk++; }
     for (int i = 0; i < EFS_TRACKS; i++)                                     /* modulated params back to their own value (unless a lane set a new one) */
         for (int k = 0; k < 8; k++) if (tr[i].mon[k]) { int d = tr[i].mdst[k]; if (tr[i].p[d] == tr[i].mmod[k]) tr[i].p[d] = tr[i].msv[k]; tr[i].mon[k] = 0; }
 }
@@ -1635,7 +1697,7 @@ void efs_repeat_track(int t, int pad) {
     if (s->state == ST_ON && s->rev_pad != (pad == 7)) { s->state = ST_OFF; s->act = 0.f; }
     if (s->state != ST_OFF && s->nr != (pad != 7)) { s->state = ST_OFF; s->act = 0.f; }   /* switch between NOTE REPEAT and the audio REV */
     tr[t].rep = pad + 1; s->len16 = REP16[pad]; s->rev_pad = pad == 7; s->held = 1; s->rp = 1;
-    s->nr = pad != 7;                        /* pads 1-7: NOTE REPEAT; pad 8 REV stays the audio played backwards */
+    s->nr = pad != 7;                        /* pads 1-7: NOTE REPEAT; pad 8 REV stays the audio played backwards (Lef 15 nov) */
     stut_set(s, 1);
 }
 
@@ -1710,7 +1772,7 @@ static void play_set(int on) {
 void efs_set_steps(int t, uint32_t w0, uint32_t w1, uint32_t w2, uint32_t w3) { if (t >= 0 && t < EFS_TRACKS) { tr[t].st[0] = w0; tr[t].st[1] = w1; tr[t].st[2] = w2; tr[t].st[3] = w3; } }
 void efs_micro_clear(int t) { if (t >= 0 && t < EFS_TRACKS) { for (int i = 0; i < EFS_MAX_STEPS; i++) { tr[t].mo[i] = 0; tr[t].sv[i] = 0; } } }
 void efs_micro_set(int t, int s, int off, int vel) { if (t >= 0 && t < EFS_TRACKS && s >= 0 && s < EFS_MAX_STEPS) { tr[t].mo[s] = (signed char)(off < 0 ? 0 : off > 99 ? 99 : off); tr[t].sv[s] = (unsigned char)(vel < 0 ? 0 : vel > 127 ? 127 : vel); } }
-/* TURING+: a pad press plays the track now, with the pressure of the pad, and writes the hit into the loop where it was played:
+/* TURING+ (Lef 17 dec): a pad press plays the track now, with the pressure of the pad, and writes the hit into the loop where it was played:
    the step that just began plus how far into it (hundredths of a step); q 0..1 pulls it toward the nearest step (0 = as played, 1 = on the grid).
    The app reads what was written with efs_live_get and puts it into its own pattern. */
 void efs_live_hit(int t, float vel, float q) {
@@ -1842,7 +1904,7 @@ static void clk_play(int on) { if (on) { clk_run = 1; clk_ticks = 0; clk_start =
 int   efs_clock_state(void) { return (clk_active() ? 1 : 0) | (playing ? 2 : 0); }   /* bit 0: a MIDI clock leads, bit 1: playing */
 float efs_bpm_now(void) { return bpm; }
 
-/* MENU > VERSION: the cost of one effect in one slot. Runs n samples of noise through a private slot (never the
+/* MENU > VERSION (Lef 20 nov): the cost of one effect in one slot. Runs n samples of noise through a private slot (never the
    playing ones), so the UI process can time it; returns a sum so nothing is optimised away. */
 static Fx fxb; static float fxbbuf[FX_BUF]; static Clouds fxbcl; static ClModes fxbmx; static Spring fxbsp; static AwState fxbaw; static Vt fxbvt;
 float efs_fx_bench(int type, int n) {

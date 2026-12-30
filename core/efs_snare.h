@@ -97,12 +97,12 @@ static void snare_update(int ti, const Track *t, const float *m, float rate) {
     s->chr = s->algo == 1 || s->algo == 2 ? efs_clamp(t->p[EFS_STIME], 0.f, 1.f) : 0.5f;   /* 909 BAL, XXX INDEX; 0.5 = Plaits */
     float f0 = efs_clamp(t->f0, 20.f, 4000.f) / rate;           /* Plaits' normalised frequency */
     s->f0 = f0;
-    s->xm = s->algo >= 2 ? efs_clamp(m[EFS_SHAPE], 0.f, 1.f) : 0.f;   /* X.MOD only on XXX and 000 */
+    s->xm = s->algo >= 2 ? efs_clamp(m[EFS_SHAPE], 0.f, 1.f) : 0.f;   /* X.MOD only on XXX and 000 (Lef 19 nov) */
     s->sweep = efs_clamp(m[EFS_SWEEP], 0.f, 1.f);
     s->drive = efs_clamp(m[EFS_DRIVE], 0.f, 1.f);
     float snappy = efs_clamp(m[EFS_NOISE], 0.f, 1.f);
     s->namt = snappy;
-    if (s->tn == 0) snappy = 0.5f;   /* 808 wires: NOISE is the noise level only, the body and shell stay as at Plaits' middle */
+    if (s->tn == 0) snappy = 0.5f;   /* 808 wires (Lef 19 nov): NOISE is the noise level only, the body and shell stay as at Plaits' middle */
     s->snappy_raw = snappy;
     float decb = efs_clamp(t->p[EFS_TATK], 0.f, 1.f), decr = efs_clamp(t->p[EFS_PWM], 0.f, 1.f), decn = efs_clamp(t->p[EFS_PENV], 0.f, 1.f);
     float tone = efs_clamp(t->p[EFS_FATK], 0.f, 1.f);
@@ -132,7 +132,7 @@ static void snare_update(int ti, const Track *t, const float *m, float rate) {
     {   float xb = decb * (1.f + decb * (decb - 1.f)), fa = s->sweep * s->sweep;
         s->drum_c = 1.f - 1.f / (0.015f * rate) * sn_semi(-xb * 72.f - fa * 12.f + snappy * 7.f);
         s->snare_c = 1.f - 1.f / (0.01f * rate) * sn_semi(-decn * 60.f - snappy * 7.f);
-        s->fm_c = 1.f - 1.f / (0.007f * efs_exp2((t->p[EFS_DECP] - 0.5f) * 4.f) * rate);   /* ENV.P falls in 7 ms; DEC.P 4x shorter .. 4x longer */
+        s->fm_c = 1.f - 1.f / (0.007f * efs_exp2((t->p[EFS_DECP] - 0.5f) * 4.f) * rate);   /* ENV.P falls in 7 ms; DEC.P 4x shorter .. 4x longer (Lef 19 nov) */
         sn_op_set(&s->drum_lp, efs_clamp(3.f * f0, 0.f, 0.497f));
     }
     /* ---- noise filters: COLOR moves them x0.25 .. x4, RESO.N their Q x0.25 .. x4 ---- */

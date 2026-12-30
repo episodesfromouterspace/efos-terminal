@@ -1,4 +1,4 @@
-/* EFOS 101: engine 22, a mono bass synth after the Roland SH-101. Own code, written from public knowledge of the
+/* EFOS 101: engine 22, a mono bass synth after the Roland SH-101 (Lef 6 dec). Own code, written from public knowledge of the
  * instrument's structure; no code of any other project is used.
  *
  * One VCO (band-limited saw and pulse, PWM from the LFO or the envelope), a sub oscillator (square one or two octaves down,

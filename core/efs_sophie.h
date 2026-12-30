@@ -8,7 +8,7 @@
  *  - the amplitude envelope is the track's (ATTACK, DECAY, CURVE, VAR.D) instead of Sophie's fixed exponential;
  *  - the 16-pad kit, its kick architecture on pad 1, the ring delay (an FX slot RESO or DELAY does that) and
  *    the Hit / Live tail mode (knobs always act live) are left out;
- *  - DRIVE and the filter sound more analog: DRIVE is an asymmetric tanh with a DC blocker instead of
+ *  - DRIVE and the filter sound more analog (Lef's wish): DRIVE is an asymmetric tanh with a DC blocker instead of
  *    x / (1 + |x|), and the filter's band state saturates softly.
  * Knobs: ENGINE p1 ATTACK DECAY CURVE VAR.D CUTOFF (SHIFT RESO) ENV.P (= SWEEP, middle 0) VAR.S LEVEL;
  * ENGINE p2 ALGO (model) COLOR METAL FDBK (SHIFT MODE: RAW / SMOOTH) DEC.M CRUSH DRIVE TYPE.F.
@@ -75,7 +75,7 @@ static void sophie_trigger(int ti) {
     s->flow = s->fband = 0.f;
     s->steal_tail = tail; s->steal_n = (int)(0.0015f * rate); if (s->steal_n < 1) s->steal_n = 1;
     s->steal_left = stolen ? s->steal_n : 0;
-    s->pitch_mul = efs_exp(-1.f / (0.028f * efs_exp2((tr[ti].p[EFS_DECP] - 0.5f) * 4.f) * rate));   /* DEC.P */
+    s->pitch_mul = efs_exp(-1.f / (0.028f * efs_exp2((tr[ti].p[EFS_DECP] - 0.5f) * 4.f) * rate));   /* DEC.P (Lef 19 nov) */
     float ms = s->mdec > 0.f ? (s->mdec > 5.f ? s->mdec : 5.f) : 135.f;
     s->metal_mul = efs_exp(-1.f / (ms * 0.001f * rate));
     s->metal_env = 1.f; s->pitch_env = 1.f; s->attack = 0.f;

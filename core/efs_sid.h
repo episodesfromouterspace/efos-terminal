@@ -1,4 +1,4 @@
-/* EFOS SID: engine 20, a bass voice of the C64's SID chip.
+/* EFOS SID: engine 20, a bass voice of the C64's SID chip (Lef 24 nov).
  * The voice is a port of Hermit's jsSID 0.9.1 (c) 2016 Mihaly Horvath "Hermit", WTF license (do what you want with it),
  * https://github.com/og2t/jsSID: the 24-bit phase accumulator, the waveforms with Hermit's pitch-dependent edge shaping
  * against aliasing (pulse, saw), the combined waveforms built the way jsSID builds them (neighbouring DAC bits pulling each
@@ -94,7 +94,7 @@ static void sid_arp_notes(Sid *s) {
 /* m = the 8 macros; p = the track's parameters; f = the note (Hz); step = one step of the track clock in samples */
 static void sid_update(Sid *s, const float *m, const float *p, float f, float step, float rate) {
     s->ad = sid_nib(p[EFS_ATTACK]) << 4 | sid_nib(m[EFS_DECAY]);
-    s->sr = sid_nib(p[EFS_SID_SUS]) << 4 | sid_nib(p[EFS_SID_REL]);                 /* RELEASE: its own knob */
+    s->sr = sid_nib(p[EFS_SID_SUS]) << 4 | sid_nib(p[EFS_SID_REL]);                 /* RELEASE: its own knob (Lef 25 nov) */
     int w = (int)(m[EFS_NOISE] * (float)SW_N); s->wave = w < 0 ? 0 : w >= SW_N ? SW_N - 1 : w;
     s->pw = p[EFS_PWM]; s->pwm = p[EFS_SID_PWM];
     int sb = (int)(p[EFS_SID_SUB] * 3.f); s->sub = sb < 0 ? 0 : sb > 2 ? 2 : sb;
@@ -136,7 +136,7 @@ static inline float sid_tick(Sid *s, float fenv, float rate, int *alive) {
     /* the gate */
     if (s->gate_left > 0.f) { s->gate_left -= 1.f; if (s->gate_left <= 0.f) s->state &= ~(SID_GATE | SID_ATTACK | SID_DECSUS); }
     /* ADSR (jsSID) */
-    s->ratecnt += clk;   /* no ADSR delay bug: a counter past the period steps at once instead of wrapping round 32768 */
+    s->ratecnt += clk;   /* no ADSR delay bug: a counter past the period steps at once instead of wrapping round 32768 (Lef 27 nov) */
     int st; float per;
     if (s->state & SID_ATTACK) st = s->ad >> 4; else if (s->state & SID_DECSUS) st = s->ad & 0xF; else st = s->sr & 0xF;
     per = st == 0 ? (clk > 9.f ? clk : 9.f) : SID_ADSR_PER[st];
@@ -167,7 +167,7 @@ static inline float sid_tick(Sid *s, float fenv, float rate, int *alive) {
             else if (s->arp == 3) { s->an = s->apos; if (n > 1) { if (s->apos + s->adir >= n || s->apos + s->adir < 0) s->adir = -s->adir; s->apos += s->adir; } }   /* UP/DN */
             else { uint32_t x = s->rng; x ^= x << 13; x ^= x >> 17; x ^= x << 5; s->rng = x; s->an = (int)(x % (uint32_t)n); }   /* RND */
             if (s->apos >= n) s->apos %= n;
-            if (s->hold && (s->state & SID_GATE)) s->state = SID_GATE | SID_ATTACK | SID_DECSUS;   /* HOLD + ARP: every ARP note opens the envelope again, from where it is, as the chip does */
+            if (s->hold && (s->state & SID_GATE)) s->state = SID_GATE | SID_ATTACK | SID_DECSUS;   /* HOLD + ARP: every ARP note opens the envelope again, from where it is, as the chip does (Lef 25 nov) */
         }
         f *= efs_exp2(s->arpst[s->an < s->an_n ? s->an : 0] / 12.f);
     }

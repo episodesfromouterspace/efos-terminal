@@ -1,5 +1,5 @@
 
-/* ---------- MIRROR SCREEN: a QR code with the address of Schwung's mirror page ----------
+/* ---------- MIRROR SCREEN (Lef 19 nov): a QR code with the address of Schwung's mirror page ----------
    The address uses the Move's own IP (Android phones often can't find move.local); without one it falls back to move.local.
    The QR encoder (byte mode, ECC L, versions 1..6) follows Project Nayuki's QR Code generator library (MIT,
    Copyright (c) Project Nayuki, https://www.nayuki.io/page/qr-code-generator-library). */
@@ -14,7 +14,7 @@ function _mirIp() {
     if (m && !/^127\./.test(m[1]) && !/^169\.254\./.test(m[1]) && out.indexOf(m[1]) < 0) out.push(m[1]);
   }
   /* the address on the network of the default route (the wifi), read from /proc/net/route: an iPhone hotspot is 172.20.10.x,
-     while 172.16.254.x is the Move's own USB link to a computer, never the phone's network */
+     while 172.16.254.x is the Move's own USB link to a computer, never the phone's network (Lef 19 nov) */
   const ip2n = a => a.split('.').reduce((n, x) => n * 256 + (+x), 0);
   let rt = null;
   try { const f = _std.open('/proc/net/route', 'r'); if (f) { rt = f.readAsString(); f.close(); } } catch (e) {}
@@ -102,7 +102,7 @@ function _qrMake(text) {
   apply(best); format(best);
   return { size, ver, dark: (x, y) => mod[y][x] };
 }
-/* turns Schwung's Mirror Display on when it is off; display_mirror_get/set are Schwung's shadow-UI bindings
+/* turns Schwung's Mirror Display on when it is off (Lef 19 nov); display_mirror_get/set are Schwung's shadow-UI bindings
    (docs/API.md); without them nothing happens. Returns true when it was switched on now. */
 function _mirOn() {
   try { if (typeof display_mirror_set === 'function') {
@@ -112,7 +112,7 @@ function _mirOn() {
 }
 globalThis.efosMirror = {
   on: _mirOn,
-  /* our own page (move/web/efos-mirror.html, shipped in the module folder), served by Schwung's manager at module-assets */
+  /* our own page (move/web/efos-mirror.html, shipped in the module folder), served by Schwung's manager at module-assets (Lef 19 nov) */
   url() { const ip = _mirIp(); return 'http://' + (ip || 'move.local') + ':7700/api/remote-ui/module-assets/efos/efos-mirror.html'; },
   ip: _mirIp,
   qr: _qrMake

@@ -1,4 +1,4 @@
-/* SAMPLE engine: records the Move's audio input (the internal microphone, or line-in when a cable is in)
+/* SAMPLE engine (Lef 18 nov): records the Move's audio input (the internal microphone, or line-in when a cable is in)
  * into one buffer per track; every new recording overwrites the old one. A hit plays one slice of the part between
  * START and END, at PITCH + TUNE (+ the pitch lane), optionally time-stretched.
  *
@@ -24,7 +24,10 @@
 static int16_t sm_pool[EFS_TRACKS + 1][SM_MAX];   /* one buffer per track + one spare: a file loads into the spare, then they swap */
 static int16_t *sm_buf[EFS_TRACKS] = { sm_pool[0], sm_pool[1], sm_pool[2], sm_pool[3], sm_pool[4], sm_pool[5], sm_pool[6], sm_pool[7] };
 static int16_t *sm_spare = sm_pool[EFS_TRACKS];
-static int sm_new_ver, sm_new_len; static const int16_t *sm_new_buf;   /* the newest recording, from anywhere (Sample button, REC, OVERDUB): the wavetable BUFFER */
+static int sm_srcm;                         /* 1: records take the master out of the block before (DATA REC) */
+static float sm_mtap[EFS_MAX_BLOCK];       /* the master (mono); sm_mtap[n] is read before this block writes it, so it is one block old */
+void efs_sample_src(int master) { sm_srcm = master != 0; }
+static int sm_new_ver, sm_new_len; static const int16_t *sm_new_buf;   /* the newest recording, from anywhere (Sample button, REC, OVERDUB): the wavetable BUFFER (Lef 22 nov) */
 static int sm_ver[EFS_TRACKS];               /* +1 whenever a buffer gets new content (a recording ends, a load): the Move saves it as a WAV */
 static float sm_in[EFS_MAX_BLOCK];           /* this block's input, mono */
 static float sm_rad[EFS_MAX_BLOCK];          /* RADIO: this block of the stream, mono (efos_radio.h on the Move) */
@@ -128,14 +131,14 @@ void efs_sample_load_commit(void) {
     for (int k = 0; k < SM_PKN; k++) sm_pk[ti][k] = sm_ld_pk[k];
     sm_ver[ti]++;
 }
-/* ---------- the GENERAL buffer: the Sample button records the mic here, whatever track is selected ----------
+/* ---------- the GENERAL buffer (Lef 19 nov): the Sample button records the mic here, whatever track is selected ----------
  * 44.1 kHz, 16 bit, at most 16 s; press = start at once, again = stop. A SAMPLE track takes the newest take on its PLAY pad. */
 static int16_t sm_gen[SM_MAX];
 static int sm_gen_len, sm_gen_rec, sm_gen_pos, sm_gen_ver, sm_gen_tgt, sm_gen_bar;   /* rec: 0 off, 1 waiting for the bar, 2 recording */
 static uint16_t sm_gen_pk[SM_PKN];
 static int sm_play;                         /* the sequencer runs (set by the frame loop) */
 static float sm_bpm = 120.f;
-/* whole bars, so the take loops in time: the next bar starts it (playing), at most 4 bars (as many as fit),
+/* Lef 19 nov: whole bars, so the take loops in time: the next bar starts it (playing), at most 4 bars (as many as fit),
    a second press ends it at the end of the bar it is in */
 void efs_sample_grec(int on) {
     if (on) {
@@ -179,7 +182,7 @@ int efs_sample_state(void) {               /* bits 0-7: recording or waiting; bi
 void efs_sample_guard(int on) { sm_guard = on != 0; }
 void efs_sample_preview(int ti, int on) {   /* PLAY: on = from START at once, off = stop */
     if (ti < 0 || ti >= EFS_TRACKS) return; Smp *s = &smp[ti];
-    if (on && SM_ENG(tr[ti].engine) && SM_LEN(s) >= 64) { s->pv = 1; s->pvpos = (double)(tr[ti].p[EFS_SM_START] * (float)(SM_LEN(s) - 1)); } else s->pv = 0;   /* at once, from START, so you hear where START sits */
+    if (on && SM_ENG(tr[ti].engine) && SM_LEN(s) >= 64) { s->pv = 1; s->pvpos = (double)(tr[ti].p[EFS_SM_START] * (float)(SM_LEN(s) - 1)); } else s->pv = 0;   /* at once, from START, so you hear where START sits (Lef 22 nov) */
 }
 /* the screen: info[0] state (0 off, 1 waiting, 2 recording), [1] recorded / target length in 1/1000, [2] recorded ms,
  * [3] target ms, [4] play position in 1/1000 of the buffer (-1 = silent); pk = 128 peaks 0..63 over the buffer
@@ -207,13 +210,13 @@ static void sample_update(int ti, Track *t, const float *m) {
     s->radio = sm_idx(t->p[EFS_SM_ALGO], SM_ALGOS) == 1;
     if (SM_IS_FILE(t) && s->rec) { if (s->rec == 2) { if (!s->od) s->len = s->rpos; sm_ver[ti]++; } s->rec = 0; s->od = 0; }   /* switched to FILE while recording: stop */
     s->file = SM_IS_FILE(t);
-    if (!SM_IS_BUF(t)) s->gv = 0;                                                       /* BUFFER: the newest Sample-button take, at once and every new one */
+    if (!SM_IS_BUF(t)) s->gv = 0;                                                       /* BUFFER (Lef 3 dec): the newest Sample-button take, at once and every new one */
     else if (sm_gen_rec == 0 && sm_gen_len >= 64 && s->gv != sm_gen_ver + 1) { efs_sample_gtake(ti); s->gv = sm_gen_ver + 1; }
     float mg = t->p[EFS_SM_MON]; s->mon = sm_guard && !s->radio ? 0.f : mg * mg * 2.f;   /* MIC + speaker: no monitor */                                 /* 0 = off .. +6 dB */
     s->ing = efs_exp2((t->p[EFS_SM_ING] * 127.f - 64.f) / 63.f * 4.f);                    /* -24 .. +24 dB, 64 = 0 dB */
     s->rg = efs_exp2((t->p[EFS_SM_RGN] * 127.f - 64.f) / 63.f * 4.f);                     /* IN.GN: the same range, before the recording */
     if (t->engine == GRAIN_ENGINE) { s->mon = 0.f; s->gv = 0; s->radio = 0; s->file = 0; return; }   /* GRAINBRAIN: records the mic (REC) or holds a loaded file; the grains play in efs_grain.h */
-    float st = 0.f;                                                                     /* EFS_SM_PITCH unused since 0.118.82: PITCH is the PITCH page's knob */
+    float st = 0.f;                                                                     /* EFS_SM_PITCH unused since 0.118.82: PITCH is the PITCH page's knob (Lef 18 nov) */
     float tu = (t->p[EFS_SM_TUNE] * 127.f - 64.f) / 63.f;                                 /* TUNE +-100 cents */
     float extra = t->pst - (m[EFS_PITCH] * 96.f + t->ps - 44.5137f);                      /* the TUNE drift and modulation on TUNE (not the PITCH macro) */
     float pb = t->p[EFS_PITCH] * 127.f - 64.f;                                          /* the PITCH knob (PITCH page): +-24 ST, 64 = 0 */
@@ -224,7 +227,7 @@ static void sample_update(int ti, Track *t, const float *m) {
     float sx = t->p[EFS_SM_STRETCH];
     s->stretch = sx > 0.004f;
     { float xk = sx * 127.f, u = xk <= 1.f ? 0.f : xk <= 32.f ? (xk - 1.f) / 31.f : xk <= 64.f ? 1.f + (xk - 32.f) / 32.f : xk <= 96.f ? 2.f + (xk - 64.f) / 32.f : 3.f + (xk - 96.f) / 31.f; s->lfac = 0.25f * efs_exp2(u); }                       /* 25 % .. 400 %, knob 64 = exactly 100 % */
-    if (t->p[EFS_SM_FIT] >= 0.5f && (s->run ? s->wd : s->b - s->a) >= 64.f) {   /* FIT: one hit plays the slice over the whole track length, follows tempo and LENGTH */
+    if (t->p[EFS_SM_FIT] >= 0.5f && (s->run ? s->wd : s->b - s->a) >= 64.f) {   /* FIT (Lef 5 dec): one hit plays the slice over the whole track length, follows tempo and LENGTH */
         float T = (float)t->len * 60.f / (bpm * 4.f) * CDIV[(int)efs_clamp(t->p[EFS_CDIV] * 8.f, 0.f, 7.f)] * sr;   /* the track length in output samples */
         float nat = (s->run ? s->wd : s->b - s->a) / base * (s->play == 2 ? 2.f : 1.f);                     /* the slice at 100 % (PING plays it twice) */
         s->stretch = 1; s->lfac = efs_clamp(T / nat, 0.25f, 16.f); }
@@ -238,14 +241,14 @@ static void sample_trigger(int ti, Track *t) {
     s->play = 0;
     int L = SM_LEN(s);
     if (L < 64) return;
-    /* LENGTH: the part = START + a length, 1 ms .. all, so it moves with START */
+    /* LENGTH (Lef 18 nov): the part = START + a length, 1 ms .. all, so it moves with START */
     float unit = sr / (float)(s->div > 0 ? s->div : 1) / 1000.f;                    /* buffer samples per ms */
     float s0 = t->p[EFS_SM_START] * (float)L, pl = t->p[EFS_SM_END];
     float len = pl >= 0.996f ? (float)L : unit * efs_exp2(pl * efs_log2((float)L / unit));
     if (len < 16.f) len = 16.f;
     float s1 = s0 + len; if (s1 > (float)L) s1 = (float)L;
     if (s1 - s0 < 16.f) { s0 = s1 - 16.f; if (s0 < 0.f) s0 = 0.f; }
-    /* SLICES 1 .. 128: 1 = the part from START; more = the whole buffer in that many equal slices, START and LENGTH do not count */
+    /* SLICES 1 .. 128 (Lef 26 nov): 1 = the part from START; more = the whole buffer in that many equal slices, START and LENGTH do not count */
     float w = s1 - s0; int n = (int)(t->p[EFS_SM_SLICE] * 127.f + 0.5f) + 1; if (n > 128) n = 128;
     if (n > 1) { s0 = 0.f; w = (float)L / (float)n; while (n > 1 && w < 64.f) { n--; w = (float)L / (float)n; } }
     int k = sm_idx(t->p[EFS_SM_INDEX], n);
@@ -261,7 +264,7 @@ static void sample_trigger(int ti, Track *t) {
     s->gph[0] = 0.f; s->gph[1] = 0.5f; s->gst[0] = s->gst[1] = s->pos;
     s->play = 1 + (d == 2);                   /* 2 = PING */
     s->wd = w; s->run = 0;
-    if (t->p[EFS_SM_RUN] >= 0.5f && d == 0 && !s->loop) { s->b = (float)L; s->run = 1; }   /* SLC.M ENV: on to the end of the sample while the envelope lasts */
+    if (t->p[EFS_SM_RUN] >= 0.5f && d == 0 && !s->loop) { s->b = (float)L; s->run = 1; }   /* SLC.M ENV (Lef 15 dec): on to the end of the sample while the envelope lasts */
 }
 
 static inline float sm_read(const int16_t *buf, int L, double x) {
@@ -298,18 +301,18 @@ static inline float sample_tick(int ti) {
         else if (s->loop) s->pos = s->dir > 0 ? s->a : s->b - 1.f;   /* LOOP: back to the start of the slice */
         else s->play = 0;
     }
-    return x * s->ing;                                                                  /* GAIN: the sample's level */
+    return x * s->ing;                                                                  /* GAIN: the sample's level (Lef 18 nov) */
 }
 
 /* the input side, every sample of a SAMPLE track: recording and the monitor */
 static inline float sample_io(int ti, int n, int bar) {
     Smp *s = &smp[ti];
-    float pvo = 0.f;                                                                     /* PLAY: a preview of the whole buffer */
+    float pvo = 0.f;                                                                     /* PLAY (Lef 18 nov): a preview of the whole buffer */
     if (s->pv == 2 && bar) s->pv = 1;
     if (s->pv == 1) { int L = SM_LEN(s); if (L < 2 || s->pvpos >= (double)(L - 1)) s->pv = 0;
         else { pvo = sm_read(sm_buf[ti], L, s->pvpos) * s->ing; s->pvpos += 1.0 / (double)(s->div > 0 ? s->div : 1); } }
     if (s->file) return pvo;                                                             /* FILE: no input, no monitor */
-    float x = n < sm_in_n || s->radio ? (s->radio ? sm_rad[n] : sm_in[n]) * s->rg : 0.f;   /* IN.GN before the recording; GAIN is on the playback and the monitor */
+    float x = n < sm_in_n || s->radio || sm_srcm ? (s->radio ? sm_rad[n] : sm_srcm ? sm_mtap[n] : sm_in[n]) * s->rg : 0.f;   /* IN.GN before the recording; GAIN is on the playback and the monitor */
     if (s->rec == 1 && bar) { s->rec = 2; s->len = 0; s->div = s->rdiv; s->pkl = s->rlen; for (int k = 0; k < SM_PKN; k++) sm_pk[ti][k] = 0; }
     if (s->rec == 2) {
         if (s->dcnt == 0) {
@@ -323,6 +326,6 @@ static inline float sample_io(int ti, int n, int bar) {
         }
         if (++s->dcnt >= s->rdiv) s->dcnt = 0;
     }
-    return x * s->ing * s->mon + pvo;
+    return (sm_srcm ? 0.f : x * s->ing * s->mon) + pvo;   /* master source: no monitor, it would feed back */
 }
 #endif

@@ -82,62 +82,62 @@ enum {
     /* SAMPLE (ENGINE 2): ALGO START END SLICE INDEX PITCH TUNE MON.L, SHIFT: TIME.M BITS RATE SYNC VAR.I STRETCH DIR IN.G (efs_sample.h) */
     EFS_SM_ALGO, EFS_SM_START, EFS_SM_END, EFS_SM_SLICE, EFS_SM_INDEX, EFS_SM_PITCH, EFS_SM_TUNE, EFS_SM_MON,
     EFS_SM_TIME, EFS_SM_BITS, EFS_SM_RATE, EFS_SM_SYNC, EFS_SM_VARI, EFS_SM_STRETCH, EFS_SM_DIR, EFS_SM_ING,
-    EFS_ACID_SLT, EFS_ACID_ACC,               /* ACID (PITCH 2, SHIFT): TIME.S slide time 10..500 ms, AMT.A accent strength 0..2x */
-    EFS_VDCLK,                                /* SHIFT + VAR.D = CLK.D: how often a new random decay comes, (index + 0.5) / 6 -> 1/64 1/32 1/16 1/8 1/4 1 bar */
-    EFS_SC_TIME, EFS_SC_FILT,                 /* SIDECHAIN: TIME 0.5 = follow the source level, below = shorter (dies 1 s..1/64 s after each hit), above = longer (release to 1.5 s); FILT.S 0.5 = off, LP below, HP above, on the detector only */
-    EFS_L1OF, EFS_L2OF,                       /* SHIFT + LFO1.A / LFO2.A = OFFSET: 0.5 = swing around the knob, 1 = only above it, 0 = only below */
-    EFS_DECP,                                 /* SHIFT + ENV.P = DEC.P on THUMP, SNARE, SOPHIE: the pitch sweep 4x shorter (0) .. as built (0.5) .. 4x longer (1) */
-    /* WAVETABLE and WAVETABLE DRUM (ENGINE 2, efs_wt.h): table A / B = slot (index + 0.5) / 20, POS 0..1, TUNE.B / TUNE.A +-24 semitones,
+    EFS_ACID_SLT, EFS_ACID_ACC,               /* ACID (PITCH 2, SHIFT): TIME.S slide time 10..500 ms, AMT.A accent strength 0..2x (Lef 18 nov) */
+    EFS_VDCLK,                                /* SHIFT + VAR.D = CLK.D: how often a new random decay comes, (index + 0.5) / 6 -> 1/64 1/32 1/16 1/8 1/4 1 bar (Lef 19 nov) */
+    EFS_SC_TIME, EFS_SC_FILT,                 /* SIDECHAIN (Lef 19 nov): TIME 0.5 = follow the source level, below = shorter (dies 1 s..1/64 s after each hit), above = longer (release to 1.5 s); FILT.S 0.5 = off, LP below, HP above, on the detector only */
+    EFS_L1OF, EFS_L2OF,                       /* SHIFT + LFO1.A / LFO2.A = OFFSET: 0.5 = swing around the knob, 1 = only above it, 0 = only below (Lef 19 nov) */
+    EFS_DECP,                                 /* SHIFT + ENV.P = DEC.P on THUMP, SNARE, SOPHIE: the pitch sweep 4x shorter (0) .. as built (0.5) .. 4x longer (1) (Lef 19 nov) */
+    /* WAVETABLE and WAVETABLE DRUM (ENGINE 2, efs_wt.h; Lef 20 nov): table A / B = slot (index + 0.5) / 20, POS 0..1, TUNE.B / TUNE.A +-24 semitones,
        FM (DRUM: X.MOD), RING, MIX.B (A < > B), FB.A, POS.M (B moves A's POS, 0.5 = none), FB.B, X.FB, FINE.B +-1 semitone, SCAN (DRUM: 5 ms .. 2 s) */
     EFS_WT_TA, EFS_WT_PA, EFS_WT_TB, EFS_WT_PB, EFS_WT_TUNEB, EFS_WT_FM, EFS_WT_RING, EFS_WT_MIXB,
     EFS_WT_FBA, EFS_WT_POSM, EFS_WT_FBB, EFS_WT_XFB, EFS_WT_FINE, EFS_WT_SCAN, EFS_WT_TUNEA, EFS_WT_SPARE,
-    /* TANK engine (ENGINE 2, efs_tank.h): EXCITE (ping < > clock noise), RESO.1, HARM, RESO.2, PAR>SER, MODE (L-B-H), GRIT, FDBK;
+    /* TANK engine (ENGINE 2, efs_tank.h; Lef 20 nov): EXCITE (ping < > clock noise), RESO.1, HARM, RESO.2, PAR>SER, MODE (L-B-H), GRIT, FDBK;
        SHIFT: VOICES, DETUNE, FM, AM, CORR (-B .. off .. -B+LH), FB.HZ */
     EFS_TK_EXC, EFS_TK_RES1, EFS_TK_HARM, EFS_TK_RES2, EFS_TK_PAR, EFS_TK_MODE, EFS_TK_GRIT, EFS_TK_FB,
     EFS_TK_VOICES, EFS_TK_DET, EFS_TK_FM, EFS_TK_AM, EFS_TK_CORR, EFS_TK_FBHZ,
-    EFS_TK_ENV,                               /* TANK: the filter envelope, 0.5 = off, above = each hit sweeps up, below = down, up to 4 octaves */
-    /* WAVETABLE / WT DRUM page WARP: per layer A then B: SYNC (hard sync, slave 0..+36 semitones),
+    EFS_TK_ENV,                               /* TANK: the filter envelope, 0.5 = off, above = each hit sweeps up, below = down, up to 4 octaves (Lef 22 nov) */
+    /* WAVETABLE / WT DRUM page WARP (Lef 22 nov; after gin WTOscillator, BSD-3, via TinyHouse): per layer A then B: SYNC (hard sync, slave 0..+36 semitones),
        BEND (phase distortion, 0.5 = none), FORM (formant 1..5x), FOLD, ASYM; then UNISON: VOICES (index + 0.5) / 4 -> 1..4, DETUNE */
     EFS_WT_SYNA, EFS_WT_BNDA, EFS_WT_FRMA, EFS_WT_FLDA, EFS_WT_ASYA,
     EFS_WT_SYNB, EFS_WT_BNDB, EFS_WT_FRMB, EFS_WT_FLDB, EFS_WT_ASYB,
     EFS_WT_UNIV, EFS_WT_UNID,
-    EFS_WT_OTUNE, EFS_WT_OFINE,               /* page OSC: TUNE.O both layers, 0.6 = 0, down to -36 semitones at 0, up to +24 at 1, stepless; FINE.O +-1 semitone */
-    /* LFO 3 (MOD 3 knobs 5-8): RATE, AMOUNT, WAVE, FREE HZ (0 = on the clock), PHASE, OFFSET, as LFO 1 / 2; route / mdest source 5 */
+    EFS_WT_OTUNE, EFS_WT_OFINE,               /* page OSC (Lef 22 nov): TUNE.O both layers, 0.6 = 0, down to -36 semitones at 0, up to +24 at 1, stepless; FINE.O +-1 semitone */
+    /* LFO 3 (MOD 3 knobs 5-8, Lef 22 nov): RATE, AMOUNT, WAVE, FREE HZ (0 = on the clock), PHASE, OFFSET, as LFO 1 / 2; route / mdest source 5 */
     EFS_L3RT, EFS_L3DP, EFS_L3WV, EFS_L3HZ, EFS_L3PH, EFS_L3OF,
-    EFS_LK_GLIDE, EFS_LK_HOLD,                /* TRIGGERS 2: PLOCK.G = P-locked knobs glide to the next step's value over the last 0..1 of a step;
+    EFS_LK_GLIDE, EFS_LK_HOLD,                /* TRIGGERS 2 (Lef 22 nov): PLOCK.G = P-locked knobs glide to the next step's value over the last 0..1 of a step;
                                                  a P-lock lasts until the next trigger (a trigger without a lock = the knob); PLOCK.H (> 0.5) = until the next P-lock */
-    EFS_LMODE,                                /* LIST.M: < 0.5 POST = a listener follows only the source's own hits that pass its DENS and PROB (muted or not);
+    EFS_LMODE,                                /* LIST.M (Lef 24 nov): < 0.5 POST = a listener follows only the source's own hits that pass its DENS and PROB (muted or not);
                                                  >= 0.5 PRE = every pattern step of the source */
-    /* SID: SUSTN, PWM (a slow sweep on PW), SUB (OFF, -1, -2 octaves), FILT.M (LP BP HP NOTCH), CHIP (6581 / 8580),
+    /* SID (Lef 24 nov, efs_sid.h): SUSTN, PWM (a slow sweep on PW), SUB (OFF, -1, -2 octaves), FILT.M (LP BP HP NOTCH), CHIP (6581 / 8580),
        HOLD (the gate stays open until the next note), ARP (OFF UP DOWN UP/DN RND), RATE (1/16 1/32 1/64 50 HZ), OCT (-3 .. +3) */
     EFS_SID_SUS, EFS_SID_PWM, EFS_SID_SUB, EFS_SID_FMODE, EFS_SID_CHIP, EFS_SID_HOLD, EFS_SID_ARP, EFS_SID_RATE, EFS_SID_OCT,
-    EFS_SID_REL,                              /* SID RELEASE, the chip's 16 release times; before, the release followed DECAY */
-    /* J60 DCO page: WAVE (SAW PULSE SAW+PUL), NOISE level, HPF (4 steps), VIB depth, VIB.R rate, VIB.D delay,
+    EFS_SID_REL,                              /* SID RELEASE (Lef 25 nov), the chip's 16 release times; before, the release followed DECAY */
+    /* J60 DCO page (Lef 26 nov, after the Juno-60 panel): WAVE (SAW PULSE SAW+PUL), NOISE level, HPF (4 steps), VIB depth, VIB.R rate, VIB.D delay,
        DRIFT (analog: slow pitch wander per voice), F.KEY (filter keyboard follow) */
     EFS_J6_WAVE, EFS_J6_NOISE, EFS_J6_HPF, EFS_J6_VIB, EFS_J6_VIBR, EFS_J6_VIBD, EFS_J6_DRIFT, EFS_J6_FKEY,
-    EFS_SM_RGN,                               /* SAMPLE IN.GN (SHIFT + ALGO): the input gain into the recording and the monitor, -24 .. +24 dB, 0.5 = 0 dB */
-    EFS_KEYM,                                 /* the track's scale as 12 pitch classes (C = bit 0) / 4096, for AUTOTUNE and the VOCODER */
-    EFS_SM_FIT,                               /* SAMPLE FIT: >= 0.5 = the slice is stretched to last exactly the track length (steps x clock), 25 .. 1600 % */
-    EFS_HOLD,                                 /* HOLD: time at full level between the attack and the decay, 8 s x knob cubed, fully open = ALL (until the sound ends) */
+    EFS_SM_RGN,                               /* SAMPLE IN.GN (SHIFT + ALGO): the input gain into the recording and the monitor, -24 .. +24 dB, 0.5 = 0 dB (Lef 26 nov) */
+    EFS_KEYM,                                 /* the track's scale as 12 pitch classes (C = bit 0) / 4096, for AUTOTUNE and the VOCODER (Lef 3 dec) */
+    EFS_SM_FIT,                               /* SAMPLE FIT (Lef 5 dec): >= 0.5 = the slice is stretched to last exactly the track length (steps x clock), 25 .. 1600 % */
+    EFS_HOLD,                                 /* HOLD (Lef 4 dec): time at full level between the attack and the decay, 8 s x knob cubed, fully open = ALL (until the sound ends) */
     EFS_L4RT, EFS_L4DP, EFS_L4WV, EFS_L4HZ, EFS_L4PH, EFS_L4OF,   /* LFO4: like LFO3 */
     EFS_E2ATK, EFS_E2DCY, EFS_E2DEPTH,       /* ENV2: a second mod envelope, like ENV */
-    EFS_HN_MIX, EFS_HN_TYPE, EFS_HN_ATK, EFS_HN_DEC,   /* HANDS noise layer: MIX, TYPE (WHITE PINK BROWN BLACK), ATTACK, DECAY */
-    EFS_NZ_TYPE, EFS_NZ_VAR, EFS_NZ_DENS, EFS_NZ_SIZE, EFS_NZ_RATE, EFS_NZ_COL, EFS_NZ_TUNE,   /* NOISE engine: TYPE.N 12 types, VAR.N 3 variations, DENS, SIZE, RATE, COLOR, TUNE */
+    EFS_HN_MIX, EFS_HN_TYPE, EFS_HN_ATK, EFS_HN_DEC,   /* HANDS noise layer (Lef 6 dec): MIX, TYPE (WHITE PINK BROWN BLACK), ATTACK, DECAY */
+    EFS_NZ_TYPE, EFS_NZ_VAR, EFS_NZ_DENS, EFS_NZ_SIZE, EFS_NZ_RATE, EFS_NZ_COL, EFS_NZ_TUNE,   /* NOISE engine (Lef 6 dec, efs_noise.h): TYPE.N 12 types, VAR.N 3 variations, DENS, SIZE, RATE, COLOR, TUNE */
     EFS_NZ_FTYP, EFS_NZ_CUT, EFS_NZ_RES, EFS_NZ_MORPH, EFS_NZ_FDRV, EFS_NZ_FENV, EFS_NZ_FMIX,   /* its multimode filter: model (SVF STEINER MS20 WASP POLIVOKS), cutoff, resonance, LP BP HP NOTCH, drive, envelope, mix */
     EFS_NZ_QFRQ, EFS_NZ_QQ, EFS_NZ_QRAD, EFS_NZ_QSHP, EFS_NZ_QIN, EFS_NZ_QENV, EFS_NZ_QMIX,   /* its QPAS-style filter: frequency, Q, RADIATE, shape LP BP HP SMILE, input gain, envelope, mix */
-    EFS_S1_SAW, EFS_S1_PUL, EFS_S1_SUB, EFS_S1_NOI, EFS_S1_PW, EFS_S1_PWM, EFS_S1_PWS, EFS_S1_SUBM,   /* 101 engine: mixer, pulse width and its source, sub mode */
+    EFS_S1_SAW, EFS_S1_PUL, EFS_S1_SUB, EFS_S1_NOI, EFS_S1_PW, EFS_S1_PWM, EFS_S1_PWS, EFS_S1_SUBM,   /* 101 engine (Lef 6 dec, efs_s101.h): mixer, pulse width and its source, sub mode */
     EFS_S1_SUS, EFS_S1_REL, EFS_S1_FENV, EFS_S1_KEYF, EFS_S1_LRT, EFS_S1_LWV, EFS_S1_LPIT, EFS_S1_LFLT,   /* sustain, release, filter envelope, key follow, LFO rate / wave / pitch / filter */
     EFS_S1_ARP, EFS_S1_RATE, EFS_S1_OCT, EFS_S1_HOLD,
-    EFS_HN_FLT,                               /* HANDS noise layer filter: left low-pass, middle off, right high-pass */
-    EFS_M2_BASE, EFS_M2_LAST = EFS_M2_BASE + 29,   /* MS-20 engine: 30 params, M2_* order */
+    EFS_HN_FLT,                               /* HANDS noise layer filter (Lef 6 dec): left low-pass, middle off, right high-pass */
+    EFS_M2_BASE, EFS_M2_LAST = EFS_M2_BASE + 29,   /* MS-20 engine (Lef 9 dec, efs_korg.h): 30 params, M2_* order */
     EFS_K6_BASE, EFS_K6_LAST = EFS_K6_BASE + 22,   /* POLYSIX engine: 23 params, K6_* order */
-    EFS_DENM,                                 /* TRIG.D: a mod destination only. 1 = every step plays; lower = the steps of lower priority (efs_set_prio) drop out, read once per loop */
+    EFS_DENM,                                 /* TRIG.D (Lef 10 dec): a mod destination only. 1 = every step plays; lower = the steps of lower priority (efs_set_prio) drop out, read once per loop */
     EFS_ROTM,                                 /* TRIG.R: a mod destination only. 0.5 = no shift; the pattern is read shifted right (above) or left (below) by up to a whole loop, read once per loop */
-    EFS_ARP, EFS_ARP_RATE, EFS_ARP_OCT, EFS_ARP_GATE, EFS_ARP_VAR, EFS_ARP_SWING, EFS_ARP_HOLD, EFS_ARP_SRC,   /* PITCH 3, every engine but the four with their own ARP: mode (OFF UP DOWN UP/DN RND ORDER), rate (8 steps), octaves (1-4), gate, variation, swing, hold, source (chord or scale / the pitch lane) */
-    EFS_GB_POS, EFS_GB_SIZE, EFS_GB_DENS, EFS_GB_HEADS, EFS_GB_SPREAD, EFS_GB_TEXT, EFS_GB_REV, EFS_GB_PSPR, EFS_GB_JIT, EFS_GB_FRZ,   /* GRAINBRAIN: POS, SIZE, DENS, HEADS 1-4, SPREAD, TEXT (grain window), REVERB, P.SPRD (random pitch per grain), JITTER (position), FREEZE */
-    EFS_SM_RUN,                               /* SAMPLE SLC.M: < 0.5 = SLICE (a hit plays only its slice), >= 0.5 = ENV (the sound runs on past the slice end into the next slices while the envelope lasts; FWD only) */
-    EFS_SH_FILT, EFS_SH_RES, EFS_FB_AMT, EFS_FB_TON,     /* drum engines, ENGINE 3: FILTER (the track filter, 0.5 = open; THUMP), RESO of the track filter (0 = as before, 0.3 Q), FB.AUX (the track output back into itself through a soft clip, 0 = off), FB.TON (tone in that loop, 0.5 = flat) */
-    EFS_UF_ATK, EFS_UF_DEC, EFS_UF_SUS, EFS_UF_REL, EFS_UF_CRV, EFS_UF_AMT,   /* the universal filter envelope on ENV 5-8: attack and decay 4 s x knob squared, sustain, release 4 s x knob squared, CURVE of its own, AMOUNT (0.5 = none, right opens the track FILTER, left closes it); the engines with a filter of their own keep theirs */
+    EFS_ARP, EFS_ARP_RATE, EFS_ARP_OCT, EFS_ARP_GATE, EFS_ARP_VAR, EFS_ARP_SWING, EFS_ARP_HOLD, EFS_ARP_SRC,   /* PITCH 3 (Lef 10 dec), every engine but the four with their own ARP: mode (OFF UP DOWN UP/DN RND ORDER), rate (8 steps), octaves (1-4), gate, variation, swing, hold, source (chord or scale / the pitch lane) */
+    EFS_GB_POS, EFS_GB_SIZE, EFS_GB_DENS, EFS_GB_HEADS, EFS_GB_SPREAD, EFS_GB_TEXT, EFS_GB_REV, EFS_GB_PSPR, EFS_GB_JIT, EFS_GB_FRZ,   /* GRAINBRAIN (Lef 10 dec, efs_grain.h): POS, SIZE, DENS, HEADS 1-4, SPREAD, TEXT (grain window), REVERB, P.SPRD (random pitch per grain), JITTER (position), FREEZE */
+    EFS_SM_RUN,                               /* SAMPLE SLC.M (Lef 15 dec): < 0.5 = SLICE (a hit plays only its slice), >= 0.5 = ENV (the sound runs on past the slice end into the next slices while the envelope lasts; FWD only) */
+    EFS_SH_FILT, EFS_SH_RES, EFS_FB_AMT, EFS_FB_TON,     /* drum engines, ENGINE 3 (Lef 15 dec): FILTER (the track filter, 0.5 = open; THUMP), RESO of the track filter (0 = as before, 0.3 Q), FB.AUX (the track output back into itself through a soft clip, 0 = off), FB.TON (tone in that loop, 0.5 = flat) */
+    EFS_UF_ATK, EFS_UF_DEC, EFS_UF_SUS, EFS_UF_REL, EFS_UF_CRV, EFS_UF_AMT,   /* the universal filter envelope on ENV 5-8 (Lef 17 dec): attack and decay 4 s x knob squared, sustain, release 4 s x knob squared, CURVE of its own, AMOUNT (0.5 = none, right opens the track FILTER, left closes it); the engines with a filter of their own keep theirs */
     EFS_PARAM_COUNT
 };
 
@@ -159,12 +159,13 @@ enum {
     EFS_G_ST_LDEPTH, EFS_G_ST_LSPEED, EFS_G_ST_LDEST, /* the master repeat's STUTTER LFO */
     EFS_G_ST_RISE, EFS_G_ST_SWEEP,            /* TRIGGERS row 3, while a REPEAT pad is held: RISE = fade in from silence over 1/4 1/2 1 2 bars,
                                                  SWEEP = the LFO DEST 0 -> full over 1/2 1 2 4 bars; value * 4 = 0 off, 1..4 */
-    EFS_G_C_MKUP,                             /* COMP MAKE-UP (PERFORM 5/7 knob 7): 0 = AUTO (loudness matched), else 0..+24 dB by hand */
+    EFS_G_C_MKUP,                             /* COMP MAKE-UP (PERFORM 5/7 knob 7): 0 = AUTO (loudness matched), else 0..+24 dB by hand (Lef 18 nov) */
     EFS_G_COUNT
 };
 
 void  efs_init(float sample_rate);
 void  efs_render(int frames);                 /* frames <= EFS_MAX_BLOCK */
+void  efs_prof_set(int on); unsigned long long efs_prof_get(int i), efs_prof_blocks(void), efs_prof_freq(void);   /* MONITOR: time per track and master */
 float *efs_out_l(void);
 float *efs_out_r(void);
 
@@ -249,6 +250,7 @@ void  efs_repeat_track(int t, int pad);   /* REPEAT on one track's stutter: pad 
 void  efs_clear(void);                     /* INIT: silence every effect tail, stutter, send and CAP at once */
 void  efs_master_len(int steps);            /* MASTER LENGTH in 16ths, 0 = off: every track starts again on this grid */
 void  efs_cap(int bars);
+void  efs_cap_evo(int on, int in, int am);   /* EVOLVE on, EVO.IN, EVO.AM: the CAP loop evolves itself */
 int   efs_hits(void);                         /* bit per track that played a sequencer hit since the last call */
 
 float  efs_comp_gr(void);
@@ -257,6 +259,7 @@ float  efs_out_peak(void);                  /* OUT meter: output peak since the 
 /* SAMPLE: the audio input of this block (stereo interleaved int16, before efs_render), REC on / off, recording tracks (bits) */
 void  efs_input(const int16_t *lr, int frames);
 void  efs_sample_rec(int track, int on);
+void  efs_sample_src(int master);   /* SAMPLE record source: 0 = the audio input, 1 = the master (the block before; the recording track is silent meanwhile) */
 int   efs_sample_state(void);
 void  efs_sample_preview(int track, int on);                    /* PLAY: the whole buffer once */
 void  efs_sample_grec(int on);                                   /* the Sample button: the GENERAL buffer, record on / off */

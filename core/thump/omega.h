@@ -80,6 +80,6 @@ struct bohm_instance {
 #define PK_ANA_SUBDEC "ana_subdec"
 #define PK_ANA_SAMPLE "ana_sample"
 
-/* EFOS: LENGTH as Omega's 50..1500 ms exponential map up to 80 % of the knob, then on to 2 s */
+/* EFOS: LENGTH as Omega's 50..1500 ms exponential map up to 80 % of the knob, then on to 2 s (Lef 15 nov, like FM-PERC) */
 #define OMEGA_LEN_MS(v) ((v) <= 0.8f ? 50.0f * powf(30.0f, (v)) : 759.74f * powf(2000.0f / 759.74f, ((v) - 0.8f) * 5.0f))
 #endif

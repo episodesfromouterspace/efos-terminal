@@ -39,7 +39,7 @@ typedef struct {
     int   want, state, rev_pad, rp;      /* rev_pad: master REVERSE plays the last slice backwards; rp: started by a REPEAT pad (SWEEP) */
     int   relq;                          /* let go while playing: the release waits for the next 16th */
     int   held, auto16;                  /* a held pad; 16ths left of an automatic stutter (AUTO) */
-    int   nr, fire;                      /* nr: NOTE REPEAT (a REPEAT pad): the engine is struck again on every repeat and the
+    int   nr, fire;                      /* nr: NOTE REPEAT (a REPEAT pad, Lef 15 nov): the engine is struck again on every repeat and the
                                             live track passes through (FX tails stay); fire: strike now (2 = only if this 16th had no hit) */
     int   left;                          /* samples left of a CHAOS glitch, 0 = none */
     float span;                          /* samples the sweep over the whole stutter takes */
@@ -67,14 +67,14 @@ static inline int st_len_index(float v) { int i = (int)(v * (float)ST_LENS); ret
 static inline int st_dest(float v) { int d = (int)(v * (float)ST_DESTS); return d < 0 ? 0 : (d >= ST_DESTS ? ST_DESTS - 1 : d); }
 static void stut_update(StP *p, const float *k, const float *l, float sr, float bpm) {
     p->edest = st_dest(k[1]); p->ldest = st_dest(l[2]);
-    p->edepth = 0.f; p->ldepth = l[0];   /* the ENV is gone; its depth slot k[2] is now VAR.C */
+    p->edepth = 0.f; p->ldepth = l[0];   /* the ENV is gone; its depth slot k[2] is now VAR.C (Lef 13 nov) */
     p->varc = k[2] * 2.f - 1.f; if (p->varc > -0.02f && p->varc < 0.02f) p->varc = 0.f;   /* 0 in the middle */
     p->pans = (p->edest == ST_PAN && p->edepth > 0.f) || (p->ldest == ST_PAN && p->ldepth > 0.f);
     p->snap = k[4]; p->mix = k[5];
     p->step = sr * 60.f / (bpm * 4.f);
     int r = (int)(l[1] * (float)ST_LFO_RATES); if (r >= ST_LFO_RATES) r = ST_LFO_RATES - 1; if (r < 0) r = 0;
     p->lper = ST_LFO16[r] * p->step;
-    /* RAMP: 0..3 steps, each halving the repeat, spread evenly over the stutter; never faster than 1/64 */
+    /* RAMP: 0..3 steps, each halving the repeat, spread evenly over the stutter; never faster than 1/64 (Lef 13 nov) */
     p->ramp = (int)(k[0] * 3.f + 0.5f); if (p->ramp < 0) p->ramp = 0; if (p->ramp > 3) p->ramp = 3;
     p->glitch = k[3];
     p->fade = 1.f / (0.01f * sr);
@@ -135,7 +135,7 @@ static inline void stut_set(Stut *s, int on) {
 static inline float st_next_len(const Stut *s, const StP *p) {
     if (s->left > 0) { float c = s->len16 * p->step, h = s->span * 0.5f; if (c > h) c = h; return c < 16.f ? 16.f : c; }   /* a CHAOS glitch keeps its fitted length */
     float l = s->len16;
-    if (s->tail > 0.f) { float h = s->span * 0.5f / p->step; while (l > h && l > 0.13f) l *= 0.5f; }   /* AUTO: halved until two repeats fit, then RAMP as well */
+    if (s->tail > 0.f) { float h = s->span * 0.5f / p->step; while (l > h && l > 0.13f) l *= 0.5f; }   /* AUTO: halved until two repeats fit, then RAMP as well (Lef 13 nov) */
     if (p->ramp > 0 && s->span > 0.f) {   /* step h of ramp+1 equal parts; the change waits for a repeat boundary, so it stays on the grid */
         int h = (int)((float)s->el * (float)(p->ramp + 1) / s->span); if (h > p->ramp) h = p->ramp;
         while (h-- > 0 && l > 0.26f) l *= 0.5f;
@@ -145,7 +145,7 @@ static inline float st_next_len(const Stut *s, const StP *p) {
     return n > (float)(ST_BUF - 2) ? (float)(ST_BUF - 2) : (n < 16.f ? 16.f : n);
 }
 
-/* NOTE REPEAT velocity: no swell any more (RISE became SWEEP UP) */
+/* NOTE REPEAT velocity: no swell any more (RISE became SWEEP UP, Lef 6 dec) */
 static inline float st_nr_vel(const Stut *s, const StP *p) { (void)s; (void)p; return 1.f; }
 
 static inline float st_read(const float *b, int start, float o) {
@@ -186,7 +186,7 @@ static inline void stut_tick(Stut *s, const StP *p, float *x, int ch, float sr) 
             s->cur = st_next_len(s, p);
             s->rev = s->rev_pad;
             float r = st_rnd(&s->rng);
-            if (r < p->glitch * 0.55f) s->rev = !s->rev;                    /* BREAK: only reverse and skip; RAMP alone changes the length */
+            if (r < p->glitch * 0.55f) s->rev = !s->rev;                    /* BREAK: only reverse and skip; RAMP alone changes the length (Lef 13 nov) */
             else if (r < p->glitch * 0.9f) s->skip = 1;   /* full: 9 of 10 repeats broken */
             /* VAR.C: now and then this repeat's slot gets another clock. Faster = the slot split in 2 (or 4) repeats;
                slower = this repeat plays and the next 1 (or 3) stay silent. Both fill whole slots: never off the grid */
@@ -213,12 +213,12 @@ static inline void stut_tick(Stut *s, const StP *p, float *x, int ch, float sr) 
     if (p->edepth > 0.f) { mv[p->edest] += p->edepth * ep; on[p->edest] = 1.f; }
     if (p->ldepth > 0.f) { mv[p->ldest] += p->ldepth * lm; on[p->ldest] = 1.f; }
     /* RISE / SWEEP: a held REPEAT over 1/4 .. 4 bars; a PROB stutter over parts of its own length: RISE 1/8 .. 1/2 of it,
-       SWEEP 1/4 .. all of what is left after the RISE */
+       SWEEP 1/4 .. all of what is left after the RISE (Lef 22 nov) */
     int au = !s->rp && s->tail > 0.f && s->left <= 0;
     float rT = s->rp ? p->rise : au && p->rq > 0 ? s->span * 0.125f * (float)p->rq : 0.f;
     float sT = s->rp ? p->sweep : au && p->sq > 0 ? (s->span - rT) * 0.25f * (float)p->sq : 0.f;
     int swon = rT > 0.f || sT > 0.f;
-    if (swon) { float sw;   /* SWEEP UP 0 > open over rT, then SWEEP DOWN open > closed over sT; only DOWN starts open; only UP stays open */
+    if (swon) { float sw;   /* SWEEP UP 0 > open over rT, then SWEEP DOWN open > closed over sT; only DOWN starts open; only UP stays open (Lef 6 dec) */
         if (rT > 0.f && (float)s->swel < rT) sw = (float)s->swel / rT;
         else if (sT > 0.f) { sw = 1.f - ((float)s->swel - rT) / sT; if (sw < 0.f) sw = 0.f; if (sw > 1.f) sw = 1.f; }
         else sw = 1.f;

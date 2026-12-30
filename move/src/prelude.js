@@ -39,7 +39,7 @@ function _store(lazy) {
     flush() { for (const k of dirty) write(k); dirty.clear(); },
   };
 }
-/* PRESETS: one readable file per slot in UserLibrary/EFOS/Presets ("01 NAME.json"), written through a .part file and a rename;
+/* PRESETS (Lef 10 dec): one readable file per slot in UserLibrary/EFOS/Presets ("01 NAME.json"), written through a .part file and a rename;
    what a save replaces or a delete removes goes to Backup/ first. The index (lengths, loop, song) is _index.json. Names come from the slot files,
    so a lost index loses nothing. The old single file in EFOS_DIR is read once, when the folder has no presets yet, and left where it is. */
 const PRE_DIR = '/data/UserData/UserLibrary/EFOS/Presets', PRE_BAK = PRE_DIR + '/Backup', PRE_KEY = 'efs-presets-v1';
@@ -86,7 +86,7 @@ const _preStore = (() => {
   };
   return { load, set };
 })();
-/* RADIO STATIONS: the three station pads, one file in UserLibrary/EFOS/Radio; the file a save replaces goes to stations.bak first */
+/* RADIO STATIONS (Lef 15 dec): the three station pads, one file in UserLibrary/EFOS/Radio; the file a save replaces goes to stations.bak first */
 const RAD_DIR = '/data/UserData/UserLibrary/EFOS/Radio', _RADK = 'efs-radio-v1';
 const _radStore = {
   load() { let s = null; try { s = _std.loadFile(RAD_DIR + '/stations.json'); } catch (e) {} return s || null; },
