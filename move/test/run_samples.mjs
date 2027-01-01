@@ -72,7 +72,7 @@ globalThis.__os = { S_IFMT: 0o170000, S_IFDIR: 0o040000,
   remove(p) { try { fs.unlinkSync(mp(p)); return 0; } catch (e) { return -1; } } };
 const src = fs.readFileSync(path.resolve('move/dist/efos/ui.js'), 'utf8')
   .replace("import * as _std from 'std';", 'const _std = globalThis.__std;').replace("import * as _os from 'os';", 'const _os = globalThis.__os;')
-  + '\nglobalThis.__efos = { dataRec, dataRecTick, engApply, getBpm: () => bpm, dataRecApply, tapTempo, DT_POOL: dtPoolE(), evoEngines, pads, padsOff, dataOnOff, radFindDo, radResIn, radResGo, typeBack, typeStr, radPend, stopStep, stU, liveHit, TQ, trackState, rowPad, capDown: () => capDown(), capUp: () => capUp(), held0, engPad: r => engPad(r), allRandom: () => allRandom(), ROLES, texE, isTex, preSnap, evoTick, wtRndTick, wrnv, glob, smE, gen, setLen, ALGOS, preStore, preRemove, presetInit, SCALES, engRnd, destNow, destAlso, trackState, ALGO_N, sync, hitMark, hitLit, HIT_MS, HIT_GAP, wtFiles: () => wtFiles, wtSlotFor: n => wtSlotFor(n), _wt, WAVE, tracks, ui, _sm, toV, presets, preSnap, nosel: () => _nosel, pageBy, goPage, initAll, SNARE, snareAlgo, knobInfos, cpage, pgVis, jogPress, condName, turn, menuBack, MENU_ITEMS, bufSrcRows: () => bufSrcRows(), SAMPLE, preDirty: () => preDirty(), preTick, lpList, ENGINES, render, trackP, OWN, kSpec, knobTouch: _knobTouch, glob, snA, FXPG, FX_LIB, fxLib, padFx: c => padFx(c), gen: t => gen(t), lisSrc: t => lisSrc(t), statusNow: () => status(), ACID, copyDown: () => copyDown(), copyUp: () => copyUp(), destListAll: t => destListAll(t), fxHead: (t, p) => fxHead(t, p), wwv: t => wwv(t), l3v: t => l3v(t), wtOst: v => wtOst(v), setLen: (t, n) => setLen(t, n), lenV: n => lenV(n), pLen: t => pLen(t), dn: (l, t) => dn(l, t), CATS, DN, ENG_GRP, FX, trackKey: c => trackKey(c), delDown: () => delDown(), delUp: () => delUp(), DEL_ROWS, padDown: (r, c) => padDown(r, c), rowPad: c => rowPad(c), preTick: g => preTick(g), altNow: t => altNow(t), fillNow: t => fillNow(t), muteDown: () => muteDown(), muteUp: () => muteUp(), setShift: v => setShift(v), condOk: () => condOk(), condOpen: () => condOpen(), padUp: (r, c) => padUp(r, c), trackState: t => trackState(t), lastBar: () => lastBar(), PADS, stepClick: i => stepClick(i), toastNow: () => ui.toast, condHint: () => condHint(), tw: s => tw(s), moveBat: () => _moveBat(), migTracks: a => migTracks(a), stepPageBy: d => stepPageBy(d), RPTS, rndLength: () => rndLength(), preRef: () => preRef(), saveState: () => saveState(), loadState: () => loadState(), preDirtyNow: () => { _cmpT = 0; return preDirty(); }, presetNewInit: () => presetNewInit(), nebSound: (t, r) => nebSound(t, r), nebSrc: t => nebSrc(t), toV, saverStart, drawSaver: () => drawSaver(), SAVERS, set, ctlSet, ctlNew, ctlLoad, ctlPrePress, ctlPreRows, ctlMidi, renameDo: n => renameDo(n), CTL_DEV, turn, setSave: () => setSave(), radioSt: () => radioSt, radPadDown, radPadUp, radMenuOpen, radMenuGo, radFindOpen, radFindDo, smRadio, smv, typeStr, smNoIn, fromCore };\n';
+  + '\nglobalThis.__efos = { setPlaying: v => setPlaying(v), m2v, dataRec, dataRecTick, engApply, getBpm: () => bpm, dataRecApply, tapTempo, DT_POOL: dtPoolE(), evoEngines, pads, padsOff, dataOnOff, radFindDo, radResIn, radResGo, typeBack, typeStr, radPend, stopStep, stU, liveHit, TQ, trackState, rowPad, capDown: () => capDown(), capUp: () => capUp(), held0, engPad: r => engPad(r), allRandom: () => allRandom(), ROLES, texE, isTex, preSnap, evoTick, wtRndTick, wrnv, glob, smE, gen, setLen, ALGOS, preStore, preRemove, presetInit, SCALES, engRnd, destNow, destAlso, trackState, ALGO_N, sync, hitMark, hitLit, HIT_MS, HIT_GAP, wtFiles: () => wtFiles, wtSlotFor: n => wtSlotFor(n), _wt, WAVE, tracks, ui, _sm, toV, presets, preSnap, nosel: () => _nosel, pageBy, goPage, initAll, SNARE, snareAlgo, knobInfos, cpage, pgVis, jogPress, condName, turn, menuBack, MENU_ITEMS, bufSrcRows: () => bufSrcRows(), SAMPLE, preDirty: () => preDirty(), preTick, lpList, ENGINES, render, trackP, OWN, kSpec, knobTouch: _knobTouch, glob, snA, FXPG, FX_LIB, fxLib, padFx: c => padFx(c), gen: t => gen(t), lisSrc: t => lisSrc(t), statusNow: () => status(), ACID, copyDown: () => copyDown(), copyUp: () => copyUp(), destListAll: t => destListAll(t), fxHead: (t, p) => fxHead(t, p), wwv: t => wwv(t), l3v: t => l3v(t), wtOst: v => wtOst(v), setLen: (t, n) => setLen(t, n), lenV: n => lenV(n), pLen: t => pLen(t), dn: (l, t) => dn(l, t), CATS, DN, ENG_GRP, FX, trackKey: c => trackKey(c), delDown: () => delDown(), delUp: () => delUp(), DEL_ROWS, padDown: (r, c) => padDown(r, c), rowPad: c => rowPad(c), preTick: g => preTick(g), altNow: t => altNow(t), fillNow: t => fillNow(t), muteDown: () => muteDown(), muteUp: () => muteUp(), setShift: v => setShift(v), condOk: () => condOk(), condOpen: () => condOpen(), padUp: (r, c) => padUp(r, c), trackState: t => trackState(t), lastBar: () => lastBar(), PADS, stepClick: i => stepClick(i), toastNow: () => ui.toast, condHint: () => condHint(), tw: s => tw(s), moveBat: () => _moveBat(), migTracks: a => migTracks(a), stepPageBy: d => stepPageBy(d), RPTS, rndLength: () => rndLength(), preRef: () => preRef(), saveState: () => saveState(), loadState: () => loadState(), preDirtyNow: () => { _cmpT = 0; return preDirty(); }, presetNewInit: () => presetNewInit(), nebSound: (t, r) => nebSound(t, r), nebSrc: t => nebSrc(t), toV, saverStart, drawSaver: () => drawSaver(), SAVERS, set, ctlSet, ctlNew, ctlLoad, ctlPrePress, ctlPreRows, ctlMidi, renameDo: n => renameDo(n), CTL_DEV, turn, setSave: () => setSave(), radioSt: () => radioSt, radPadDown, radPadUp, radMenuOpen, radMenuGo, radFindOpen, radFindDo, smRadio, smv, typeStr, smNoIn, fromCore };\n';
 fs.writeFileSync(path.join(out, 'ui-node.mjs'), src);
 await import(pathToFileURL(path.join(out, 'ui-node.mjs')).href);
 const E = globalThis.__efos, ticks = n => { for (let i = 0; i < n; i++) globalThis.tick(); }, midi = (a, b, c) => globalThis.onMidiMessageInternal([a, b, c]);
@@ -324,7 +324,7 @@ midi(0x90, 3, 0); ticks(3);
   ok(E.tracks.every(t => t.v.pat[7] === E.tracks[0].v.pat[7]), 'SHIFT + CLOCK: all tracks: ' + E.tracks.map(t => t.v.pat[7]).join());
   E.tracks.forEach(t => t.v.pat[7] = 64); E.ui.sel = 4;
   const T = E.tracks[4]; E.goPage(0, 0); T.gen = 4; T.grv = 0; T.dens = 4; T.rot = 0; T.steps = E.gen(T); const before = T.steps.slice(0, T.len).join();
-  E.ui.ownAcc = 0; for (let i = 0; i < 8; i++) midi(0xb0, 74, 1); ticks(1);
+  E.ui.ownAcc = 0; for (let i = 0; i < 3; i++) midi(0xb0, 74, 1); ticks(1);   /* ROTATE: 3 clicks a step (1.0.59) */
   ok(T.rot === 1 && T.steps.slice(0, T.len).join() !== before && T.steps[(T.steps.indexOf(true, 0))] === true, 'ROTATE on ALG.G: steps moved one right');
   T.gen = 6; T.dens = 3; T.rot = 0; T.roln = 4; T.len = 16; T.steps = E.gen(T); const st = T.steps.slice(0, 16);
   ok(st.some(x => x) && /1111/.test(st.map(x => x ? 1 : 0).join('')), 'ROLL: a run of 4 sixteenths: ' + st.map(x => x ? 'x' : '.').join(''));
@@ -333,7 +333,7 @@ midi(0x90, 3, 0); ticks(3);
   T.dens = 3.5; T.rold = 0; T.steps = E.gen(T); ok(T.steps.slice(0, 16).filter(x => x).length === 8, 'ROLL DENS 50 % + DENS.R 0: even base of 8 hits');
   T.dens = 0; T.rold = 8; T.steps = E.gen(T); ok(T.steps.slice(0, 16).filter(x => x).length >= 4, 'ROLL DENS 0 + DENS.R: only rolls');
   E.ui.shift = true; E.render(); const r0 = E.tracks[0].rold; ok(E.knobInfos()[2].lab === 'DENS.R', 'ROLL + SHIFT: knob 3 = DENS.R');
-  E.ui.ownAcc = 0; for (let i = 0; i < 8; i++) midi(0xb0, 73, 1); ticks(1); E.ui.shift = false; E.render();
+  E.ui.ownAcc = 0; for (let i = 0; i < 3; i++) midi(0xb0, 73, 1); ticks(1); E.ui.shift = false; E.render();   /* DENS.R, 17 values: 3 clicks (1.0.59) */
   ok(T.rold === 9 && E.tracks[0].rold === r0 && T.dens === 0, 'SHIFT + DENS on ROLL: DENS.R of this track only: ' + T.rold);
   ok(E.knobInfos()[2].lab === 'DENS', 'without SHIFT knob 3 = DENS');
   { const dl = E.destListAll(T).map(x => x.lab); ok(dl.includes('CLOCK') && !dl.includes('CLK.D'), 'MOD dest: CLOCK in, CLK.D out: ' + dl.join()); }
@@ -346,9 +346,9 @@ midi(0x90, 3, 0); ticks(3);
 { /* CHAOS: all tracks, a held track pad = only that track (Lef 22 nov) */
   E.ui.menu = false; E.ui.shift = false; E.ui.sel = 0; E.goPage(3, 0); E.render(); E.tracks.forEach(t => t.v.chs = [0]);
   for (let i = 0; i < 10; i++) midi(0xb0, 73, 5); ticks(1);
-  ok(E.tracks.every(t => t.v.chs[0] === 50), 'CHAOS turn: all tracks: ' + E.tracks.map(t => t.v.chs[0]).join());
-  midi(0x90, 94, 127); ticks(1); for (let i = 0; i < 10; i++) midi(0xb0, 73, 5); ticks(1); midi(0x80, 94, 0); ticks(1);
-  ok(E.tracks[2].v.chs[0] === 100 && E.tracks.filter((t, i) => i !== 2).every(t => t.v.chs[0] === 50), 'CHAOS + held T3 pad: only T3: ' + E.tracks.map(t => t.v.chs[0]).join());
+  ok(E.tracks.every(t => t.v.chs[0] === 100), 'CHAOS turn: all tracks: ' + E.tracks.map(t => t.v.chs[0]).join());
+  midi(0x90, 94, 127); ticks(1); for (let i = 0; i < 10; i++) midi(0xb0, 73, 123); ticks(1); midi(0x80, 94, 0); ticks(1);
+  ok(E.tracks[2].v.chs[0] === 0 && E.tracks.filter((t, i) => i !== 2).every(t => t.v.chs[0] === 100), 'CHAOS + held T3 pad: only T3: ' + E.tracks.map(t => t.v.chs[0]).join());
   E.tracks.forEach(t => t.v.chs = [0]); E.ui.sel = 0; }
 { /* 0.118.132 (Lef 22 nov): MUTATE shows the new value, PLAY pad on ENGINE, option knob lines, scrollbar */
   E.ui.menu = false; E.ui.shift = false; E.ui.sel = 0; E.goPage(3, 0); E.render();
@@ -413,7 +413,7 @@ midi(0x90, 3, 0); ticks(3);
   const T = E.tracks[0]; E.ui.sel = 0; E.ui.menu = false; E.ui.shift = false; E.ui.stepPage = 0; T.eng = E.WAVE; E.goPage(2, 0); E.render();
   T.steps[6] = true; midi(0x90, 22, 127); wait(400); midi(0x80, 22, 0); ticks(1); ok(T.steps[6] === true, 'held 0.4 s: the step stays on');
   midi(0x90, 22, 127); midi(0x80, 22, 0); ticks(1); ok(T.steps[6] === false, 'a tap: off'); midi(0x90, 22, 127); midi(0x80, 22, 0); ticks(1); ok(T.steps[6] === true, 'a tap: on again');
-  midi(0x90, 22, 127); midi(0xb0, 71, 30); midi(0x80, 22, 0); ticks(1); ok(T.lanes && T.lanes.some(l => l && l.u[6] >= 0), 'P-LOCK on step 7');
+  midi(0x90, 22, 127); midi(0xb0, 71, 15); midi(0x80, 22, 0); ticks(1); ok(T.lanes && T.lanes.some(l => l && l.u[6] >= 0), 'P-LOCK on step 7');
   const lockTxt = E.knobInfos()[0].val; midi(0x90, 22, 127); ticks(1); E.render(); ok(E.ui.slkShow && E.ui.slkShow[0], 'holding step 7 shows its lock at once: ' + JSON.stringify(E.ui.slkShow && E.ui.slkShow[0] && E.ui.slkShow[0].txt));
   wait(400); midi(0x80, 22, 0); ticks(1); midi(0x90, 22, 127); midi(0x80, 22, 0); ticks(1);
   ok(T.steps[6] === false && !(T.lanes || []).some(l => l && l.u[6] >= 0), 'step off: its P-LOCKs are gone'); }
@@ -927,6 +927,12 @@ midi(0x90, 3, 0); ticks(3);
   E.OWN['EVO.ON'].setIdx(E.tracks[0], 1); let T2 = E.tracks[1], L2 = E.tracks[2]; ok(T2.slot[0] === 1 && T2.slot[1] === 1 && L2.slot[0] === 8, 'EVOLVE ON: heavy FX sit out, locked tracks stay: ' + [T2.slot[0], T2.slot[1], L2.slot[0]]);
   E.OWN['EVO.ON'].setIdx(E.tracks[0], 0); T2 = E.tracks[1]; ok(T2.slot[0] === 6 && T2.slot[1] === 23 && T2.v.fx.slice(0, 8).join() === fx0, 'EVOLVE OFF: the effects are back as they were: ' + [T2.slot[0], T2.slot[1]]);
   E.tracks[2].tlock = false; }
+{ /* 1.0.58: ALL RANDOM now and then picks ECHO BBD FREAK reverb or GRAIN */
+  E.tracks.forEach(u => u.tlock = false); const seen = new Set(); for (let k = 0; k < 40; k++) { E.allRandom(); E.tracks.forEach(u => { seen.add(u.slot[0]); seen.add(u.slot[1]); }); }
+  ok([24, 27, 28, 8, 6, 23].filter(x => seen.has(x)).length >= 4 && seen.has(5), 'ALL RANDOM FX: delays, reverb and granular show up: ' + [...seen].sort((a, b) => a - b).join()); }
+{ /* 1.0.57: ALL pad (no SHIFT) on EVOLVE = default on ALL tracks */
+  E.ui.menu = false; E.ui.shift = false; E.tracks.forEach(u => { u.tlock = false; u.v.macros[7] = 5; }); E.ui.sel = 0; E.goPage(3, 2); E.padDown(3, 7);
+  ok(E.tracks.every(u => u.v.macros[7] !== 5), 'EVOLVE page: ALL pad resets all tracks, not only the selected one: ' + E.tracks.map(u => u.v.macros[7]).join()); E.goPage(3, 0); }
 { /* EVOLVE, DATA, DATA REC: the pads below the track row are empty (1.0.18) */
   E.ui.menu = false; E.ui.shift = false; const res = [];
   for (const [n, pg] of [['EVOLVE', 2], ['DATA', 3], ['DATA REC', 4], ['COMP', 5], ['PERFORM', 0]]) { E.goPage(3, pg); E.render();
@@ -959,6 +965,8 @@ midi(0x90, 3, 0); ticks(3);
   ok(a === 3 && b === 2 && R.lab() === 'REC.INT' && L.lab() === 'REC.LEN', 'REC.INT and REC.LEN are never equal, labels REC.INT / REC.LEN: ' + [a, b, R.lab(), L.lab()]); }
 { /* 1.0.37 */ const T=E.tracks[2]; T.tlock=true; E.ui.evoOn=1; E.initAll(); ok(T.tlock===true&&!E.ui.evoOn&&!E.ui.dataOn,'INIT keeps the LOCK and switches EVOLVE and DATA off'); T.tlock=false; }
 { /* 1.0.39 */ E.ui.menu = false; E.ui.delHeld = true; E.jogPress(); E.ui.delHeld = false; const b0 = E.getBpm(); E.tapTempo(); ok(E.ui.tempoLock === true && E.getBpm() === b0, 'DEL + jog press locks the tempo, tap does nothing'); E.ui.delHeld = true; E.jogPress(); E.ui.delHeld = false; ok(!E.ui.tempoLock, 'DEL + jog press again unlocks'); }
+{ const D = E.OWN['DR.DEC']; E.tracks.forEach(u => u.tlock = false); E.ui.sel = 0; E.tracks[0].tlock = true; D.set(null, 0); const dv = D.get(); ok(E.tracks[1].v.macros[1] === 0 && dv === 0 && E.tracks[0].v.macros[1] !== 0 || E.tracks[0].v.macros[1] === 0, 'DEC.ALL shows the first unlocked track when the selected one is locked: ' + dv); E.tracks[0].tlock = false;
+  const T = E.tracks[2]; E.ui.sel = 2; const e0 = T.eng; E.engApply(T, 23); D.set(null, 0); ok(E.m2v(T)[21] === 0, 'DEC.ALL also sets the MS-20 release'); T.eng = e0; }
 { E.ui.menu = false; E.ui.shift = false; E.goPage(3, 3); const l = E.knobInfos().map(k => k.lab); ok(l[0] === 'DATA' && l[1] === 'MODE' && l[7] === 'REC', 'DATA page: DATA on knob 1, REC on knob 8: ' + l.join()); }
 { E.ui.menu = false; E.ui.shift = false; E.goPage(3, 2); const l = E.knobInfos().map(k => k.lab); ok(l[3] === 'PROB' && l[4] === 'EVO.EN' && l[0] === 'EVOLVE', 'EVOLVE knob 1 is ON, knob 4 is PROB: ' + l.join()); }
 { const seen = new Set(); for (let k = 0; k < 80; k++) { E.allRandom(); E.tracks.forEach(t => seen.add(t.v.pat[7])); } const idx = [...seen].map(v => Math.round(v / 127 * 7)); ok(Math.max(...idx) <= 4 && idx.length > 1, 'ALL RANDOM clock never faster than 1: ' + [...seen]); }
@@ -967,5 +975,22 @@ midi(0x90, 3, 0); ticks(3);
 { E.ui.menu = false; E.glob[10] = 127; E.glob[11] = 127; E.glob[12] = 0; E.glob[13] = 127; E.glob[14] = 0; E.ui.evoOn = 1; E.tracks.forEach(u => { u.tlock = false; }); const d0 = E.tracks.map(u => u.v.macros[1] + '/' + u.v.vd[0]).join(); let ch = 0, sw = 0; const e0 = E.tracks.map(u => u.eng).join(); for (let g = 0; g < 16 * 60; g++) { E.evoTick(g); if (g % 16 === 0) { if (E.tracks.map(u => u.v.macros[1] + '/' + u.v.vd[0]).join() !== d0) ch++; if (E.tracks.map(u => u.eng).join() !== e0) sw++; } } E.ui.evoOn = 0; E.glob[13] = 0; ok(ch === 0 && sw > 0, 'EVOLVE engine switches keep DECAY and DEC.VAR (switches seen ' + sw + ', decay changes ' + ch + ')'); }
 { E.ui.playing = false; E.tracks.forEach(u => { u.tlock = false; }); const d0 = E.tracks.map(u => u.v.macros[1] + '/' + u.v.vd[0]).join(), e0 = E.tracks.map(u => u.eng).join(); E.engPad(true); ok(E.tracks.map(u => u.eng).join() !== e0 && E.tracks.map(u => u.v.macros[1] + '/' + u.v.vd[0]).join() === d0, 'ENGINES pad (SHIFT, new engines) keeps DECAY and DEC.VAR'); }
 { E.glob[16] = 127; E.dataOnOff(true); const cl = E.tracks.map(u => Math.round(u.v.pat[7] / 127 * 7)); ok(Math.max(...cl) <= 4, 'DATA clock never faster than 1: ' + cl); E.dataOnOff(false); }
+{ /* 1.0.60: DATA OFF gives every track back as it was when DATA went on */
+  E.ui.playing = false; E.ui.menu = false; E.ui.shift = false; E.initAll(); E.tracks.forEach(u => u.tlock = false);
+  const pick = () => JSON.stringify(E.tracks.map(u => [u.eng, u.gen, u.dens, u.v.macros, u.v.pat, u.v.stu, u.steps.slice(0, 16)])), s0 = pick();
+  E.glob[16] = E.toV(0, 8); E.dataOnOff(true); ok(pick() !== s0, 'DATA ON changes the tracks'); E.dataOnOff(false); ok(pick() === s0 && !E.ui.dataOn, 'DATA OFF brings engines, sound, pattern, CLOCK, VAR.V, stutter back');
+  /* a locked track is left alone */
+  E.dataOnOff(true); E.tracks[3].tlock = true; const l3 = JSON.stringify(E.tracks[3]); E.dataOnOff(false); ok(JSON.stringify(E.tracks[3]) === l3, 'DATA OFF leaves a locked track alone'); E.tracks[3].tlock = false;
+  /* playing: both on the next bar line; off before the bar cancels on, on before the bar cancels off */
+  E.initAll(); const s1 = pick(), bar = () => { const e = E.ui.pendEng; E.ui.pendEng = null; if (e) e.f(); }, on = E.OWN['DT.ON']; E.ui.playing = true;
+  E.dataOnOff(true); ok(!E.ui.dataOn && on.idx() === 1, 'DATA ON waits for the bar, the knob shows ON'); E.dataOnOff(false); bar(); ok(!E.ui.dataOn && pick() === s1, 'DATA OFF before the bar: DATA does not go on');
+  E.dataOnOff(true); bar(); const s2 = pick(); E.dataOnOff(false); ok(E.ui.dataOn && on.idx() === 0 && pick() === s2, 'DATA OFF waits for the bar, the knob shows OFF'); E.dataOnOff(true); bar(); ok(E.ui.dataOn && pick() === s2, 'DATA ON before the bar: DATA stays on');
+  E.dataOnOff(false); bar(); ok(pick() === s1 && !E.ui.dataOn, 'DATA OFF on the bar line: the tracks are back');
+  E.dataOnOff(true); E.setPlaying(false); ok(E.ui.dataOn && !E.ui.pendEng, 'stopped before the bar: DATA goes on at once'); E.dataOnOff(false); ok(pick() === s1, 'and off again'); }
+{ /* 1.0.60: DATA SPEED shows the clock the tracks really have; turning back takes as many clicks as forward */
+  E.ui.playing = false; E.initAll(); E.ui.sel = 0; E.ui.menu = false; E.ui.shift = false; E.glob[16] = E.toV(4, 8); E.dataOnOff(true); E.goPage(3, 3); const seen = [], gaps = []; let last = E.knobInfos()[2].txt, n = 0, bad = 0;
+  const C = ['/8', '/4', '/3', '/2', '1'];
+  for (const dir of [-1, 1]) for (let k = 0, x0 = (n = 0); k < (dir < 0 ? 23 : 25); k++) { E.turn(2, dir); n++; const x = E.knobInfos()[2].txt; if (x !== C[Math.floor(E.tracks[0].v.pat[7] / 128 * 8)]) bad++; if (x !== last) { seen.push(x); gaps.push(n); n = 0; last = x; } }
+  ok(bad === 0 && seen.join() === '/2,/3,/4,/8,/4,/3,/2,1', 'DATA SPEED: screen = real clock: ' + seen.join() + ' ' + bad); ok(gaps.every(g => g === 5), 'DATA SPEED: 5 clicks per value, also the first step back: ' + gaps.join()); E.dataOnOff(false); }
 console.log(fails ? fails + ' FAILED' : 'all ok');
 process.exit(fails ? 1 : 0);

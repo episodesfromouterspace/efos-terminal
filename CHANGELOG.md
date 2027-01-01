@@ -2,6 +2,26 @@
 
 All notable changes to EFOS Terminal are listed here, newest first. The latest build is always in [`latest/`](latest/).
 
+## 1.0.60
+
+DATA off now gives every track back as it was when DATA went on (engine, sound, pitch, pattern, CLOCK, VAR.V, stutter), on the next bar line. Changes made while DATA was on are dropped (UNDO brings them back). A locked track is left alone, and so is the whole set after loading a preset. DATA SPEED shows the speed the tracks really have (it showed X4 for 1). Turning a knob the other way starts counting from zero.
+
+## 1.0.59
+
+All knobs turn by one table of categories (see How the knobs turn). EVOLVE leaves CLOCK and PROB alone. With DATA on, SHIFT + ALL (ALL RANDOM) keeps the CLOCK, so DATA SPEED stays. DATA SPEED, DYN, STUT.L and STUT.E show their own value, also with a locked track selected.
+
+## 1.0.58
+
+ALL RANDOM now and then picks a delay (ECHO, BBD, FREAK), a reverb or a granular effect for an FX slot (about 1 in 4).
+
+## 1.0.57
+
+On the EVOLVE, DATA and DATA REC pages the ALL pad (row 4 pad 8) brings ALL tracks back to default; SHIFT + ALL is still ALL RANDOM.
+
+## 1.0.56
+
+DEC.ALL also sets the MS-20 release, and shows the first unlocked track when the selected track is locked (DEC.VAR too).
+
 ## 1.0.55
 
 DATA page: DATA on/off now on knob 1 (like EVOLVE), REC on knob 8; MODE knob needs 3 clicks per mode; the PLAY button pulses white on every quarter note while playing.

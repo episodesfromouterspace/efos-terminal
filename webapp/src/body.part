@@ -850,28 +850,28 @@ const OWN={
   'C.REL':{glob:1,lab:()=>'REL',long:'RELEASE: HOW FAST THE COMPRESSOR LETS GO',get:()=>glob[8],set:(t,v)=>glob[8]=v,show:(t,v)=>Math.round(10*Math.pow(2,v/127*7.2))+'MS'},
   'WT.RNM':{lab:t=>wtE(t)?'RND.M':'----',long:'RANDOMIZE MODULATION: HOW MUCH OF THE MODULATION (LFO 1-4, ENV 1-2, RND A / B: DESTINATION, DEPTH, SPEED) IS DRAWN NEW EACH TIME, 0 TO 100 %. NEEDS RND.T. PITCH, LEVEL, PAN AND FEEDBACK STAY',get:t=>wrnv(t)[0],set:(t,v)=>wrnv(t)[0]=v,show:(t,v)=>v?pct(v):'OFF',shAll:1},
   'WT.RNT':{lab:t=>wtE(t)?'RND.T':'----',long:'RANDOMIZE MODULATION EVERY: OFF, 1, 2, 4 OR 8 BARS, ON THE BAR LINE',n:t=>wtE(t)?5:0,idx:t=>wrnv(t)[1],setIdx:(t,i)=>wrnv(t)[1]=i,show:t=>WRN_T[wrnv(t)[1]],shAll:1},
-  'DT.MODE':{glob:1,lab:()=>'MODE',long:'DATA MODE: TEST, DPLX, SUPER (ABSTRACT AND LOW), SYNTH (THE OLD SET WITH SYNTHS) (A SET OF ENGINES AND ALGOS; TAKES EFFECT WHEN DATA GOES ON)',get:()=>glob[15],set:(t,v)=>glob[15]=v,n:()=>DT_N.length,idx:()=>fromV(glob[15],DT_N.length),setIdx:(t,i)=>glob[15]=toV(i,DT_N.length),show:(t,v)=>DT_N[fromV(v,DT_N.length)],wm:.5,dmax:1},
-  'DT.SPD':{glob:1,lab:()=>'SPEED',long:'DATA SPEED: THE CLOCK OF EVERY TRACK, FROM /8 UP TO 1, NEVER FASTER',get:()=>ui.dataOn?tracks[ui.sel].v.pat[7]:glob[16],set:(t,v)=>{glob[16]=Math.min(v,toV(4,8));dataLive();},n:()=>5,idx:()=>Math.min(4,fromV(ui.dataOn?tracks[ui.sel].v.pat[7]:glob[16],8)),setIdx:(t,i)=>{glob[16]=toV(Math.min(4,i),8);dataLive();},show:(t,v)=>cdiv(v),wm:2.5,dmax:1},
-  'DT.DYN':{glob:1,lab:()=>'DYN',long:'DATA DYNAMICS: HOW MUCH THE LOUDNESS OF EVERY HIT VARIES (VAR.V OF EVERY TRACK)',get:()=>ui.dataOn?tracks[ui.sel].v.pat[5]:glob[17],set:(t,v)=>{glob[17]=v;dataLive();},show:(t,v)=>pct(v)},
-  'DT.CLK':{glob:1,lab:()=>'CLICK',long:'DATA CLICK: THE NOISE TYPE OF THE NOISE TRACKS (8BIT 4BIT RANDOM, VINYL SPARKS CHAOS, GLITCH DROPS MODEM, ARC CHIRP PLASMA), FAR RIGHT = KICK: THUMP TRACKS GET A HARD, DISTORTED KICK',get:()=>glob[18],set:(t,v)=>{glob[18]=v;dataLive();},n:()=>DT_CLK.length,idx:()=>fromV(glob[18],DT_CLK.length),setIdx:(t,i)=>{glob[18]=toV(i,DT_CLK.length);dataLive();},show:(t,v)=>DT_CLK[fromV(v,DT_CLK.length)][0],dmax:3},
-  'DT.STL':{glob:1,lab:()=>'STUT.L',long:'DATA STUTTER LENGTH (LENGTH OF THE STUTTER OF EVERY TRACK)',get:()=>ui.dataOn?tracks[ui.sel].v.stu[0]:glob[19],set:(t,v)=>{glob[19]=v;dataLive();},show:(t,v)=>stutShow(1,v)},
-  'DT.STE':{glob:1,lab:()=>'STUT.E',long:'DATA STUTTER ENVELOPE: THE SHAPE OF THE STUTTER OF EVERY TRACK',get:()=>ui.dataOn?tracks[ui.sel].v.stu[5]:glob[20],set:(t,v)=>{glob[20]=v;dataLive();},show:(t,v)=>stutShow(4,v)},
-  'DT.REC':{glob:1,lab:()=>'REC',long:'DATA REC ON / OFF: RECORD N STEPS, REST M STEPS, SLICE AND PLAY (SETTINGS ON THE NEXT PAGE)',get:()=>ui.dataRec?127:0,set:(t,v)=>dataRec(v>=64),n:()=>2,idx:()=>ui.dataRec?1:0,setIdx:(t,i)=>dataRec(!!i),show:(t,v)=>v>=64?'ON':'OFF',wm:.2},
-  'DT.ON':{glob:1,lab:()=>'DATA',long:'DATA ON / OFF: ON = THE MODE (A SET OF ENGINES, NO SYNTHS) IS PUT ON ALL TRACKS (ON THE NEXT BAR LINE, UNDO = BACK). NOT SAVED IN A PRESET',get:()=>ui.dataOn?127:0,set:(t,v)=>dataOnOff(v>=64),n:()=>2,idx:()=>ui.dataOn?1:0,setIdx:(t,i)=>dataOnOff(!!i),show:(t,v)=>v>=64?'ON':'OFF',wm:.2},
+  'DT.MODE':{glob:1,lab:()=>'MODE',long:'DATA MODE: TEST, DPLX, SUPER (ABSTRACT AND LOW), SYNTH (THE OLD SET WITH SYNTHS) (A SET OF ENGINES AND ALGOS; TAKES EFFECT WHEN DATA GOES ON)',get:()=>glob[15],set:(t,v)=>glob[15]=v,n:()=>DT_N.length,idx:()=>fromV(glob[15],DT_N.length),setIdx:(t,i)=>glob[15]=toV(i,DT_N.length),show:(t,v)=>DT_N[fromV(v,DT_N.length)]},
+  'DT.SPD':{glob:1,lab:()=>'SPEED',long:'DATA SPEED: THE CLOCK OF EVERY TRACK, FROM /8 UP TO 1, NEVER FASTER',get:()=>glob[16],set:(t,v)=>{glob[16]=Math.min(v,toV(4,8));dataLive();},n:()=>5,idx:()=>Math.min(4,fromV(glob[16],8)),setIdx:(t,i)=>{glob[16]=toV(Math.min(4,i),8);dataLive();},show:()=>cdiv(Math.min(glob[16],toV(4,8)))},
+  'DT.DYN':{glob:1,lab:()=>'DYN',long:'DATA DYNAMICS: HOW MUCH THE LOUDNESS OF EVERY HIT VARIES (VAR.V OF EVERY TRACK)',get:()=>glob[17],set:(t,v)=>{glob[17]=v;dataLive();},show:(t,v)=>pct(v)},
+  'DT.CLK':{glob:1,lab:()=>'CLICK',long:'DATA CLICK: THE NOISE TYPE OF THE NOISE TRACKS (8BIT 4BIT RANDOM, VINYL SPARKS CHAOS, GLITCH DROPS MODEM, ARC CHIRP PLASMA), FAR RIGHT = KICK: THUMP TRACKS GET A HARD, DISTORTED KICK',get:()=>glob[18],set:(t,v)=>{glob[18]=v;dataLive();},n:()=>DT_CLK.length,idx:()=>fromV(glob[18],DT_CLK.length),setIdx:(t,i)=>{glob[18]=toV(i,DT_CLK.length);dataLive();},show:(t,v)=>DT_CLK[fromV(v,DT_CLK.length)][0]},
+  'DT.STL':{glob:1,lab:()=>'STUT.L',long:'DATA STUTTER LENGTH (LENGTH OF THE STUTTER OF EVERY TRACK)',get:()=>glob[19],set:(t,v)=>{glob[19]=v;dataLive();},show:(t,v)=>stutShow(1,v)},
+  'DT.STE':{glob:1,lab:()=>'STUT.E',long:'DATA STUTTER ENVELOPE: THE SHAPE OF THE STUTTER OF EVERY TRACK',get:()=>glob[20],set:(t,v)=>{glob[20]=v;dataLive();},show:(t,v)=>stutShow(4,v)},
+  'DT.REC':{glob:1,lab:()=>'REC',long:'DATA REC ON / OFF: RECORD N STEPS, REST M STEPS, SLICE AND PLAY (SETTINGS ON THE NEXT PAGE)',get:()=>ui.dataRec?127:0,set:(t,v)=>dataRec(v>=64),n:()=>2,idx:()=>ui.dataRec?1:0,setIdx:(t,i)=>dataRec(!!i),show:(t,v)=>v>=64?'ON':'OFF'},
+  'DT.ON':{glob:1,lab:()=>'DATA',long:'DATA ON / OFF: ON = THE MODE (A SET OF ENGINES, NO SYNTHS) IS PUT ON ALL TRACKS. OFF = THE TRACKS COME BACK AS THEY WERE. BOTH ON THE NEXT BAR LINE. NOT SAVED IN A PRESET',get:()=>dataShown()?127:0,set:(t,v)=>dataOnOff(v>=64),n:()=>2,idx:()=>dataShown()?1:0,setIdx:(t,i)=>dataOnOff(!!i),show:(t,v)=>v>=64?'ON':'OFF'},
   'DR.SRC':{glob:1,lab:()=>'SRC',long:'DATA REC SOURCE: MASTER (RESAMPLE, THE TARGET TRACK IS MUTED WHILE IT RECORDS), INPUT (MIC / LINE-IN), RADIO',get:()=>glob[21],set:(t,v)=>glob[21]=v,n:()=>3,idx:()=>fromV(glob[21],3),setIdx:(t,i)=>{glob[21]=toV(i,3);dataRecApply();},show:(t,v)=>DR_SRC[fromV(v,3)]},
   'DR.TRK':{glob:1,lab:()=>'TRACK',long:'DATA REC TARGET TRACK (BECOMES A SAMPLE TRACK; DEFAULT T8)',get:()=>glob[22],set:(t,v)=>glob[22]=v,n:()=>8,idx:()=>fromV(glob[22],8),setIdx:(t,i)=>glob[22]=toV(i,8),show:(t,v)=>'T'+(fromV(v,8)+1)},
-  'DR.N':{glob:1,lab:()=>'REC.LEN',long:'REC LENGTH: HOW LONG ONE RECORDING TAKES (1/16 1/8 1/4 1/2 = PART OF A BAR, THEN BARS). NEVER THE SAME AS REC.INT',get:()=>glob[23],set:(t,v)=>glob[23]=v,n:()=>DR_L.length,idx:()=>fromV(glob[23],DR_L.length),setIdx:(t,i)=>glob[23]=toV(drSkip(i,fromV(glob[23],DR_L.length),fromV(glob[24],DR_L.length),DR_L.length),DR_L.length),show:(t,v)=>DR_L[fromV(v,DR_L.length)][0],wm:1.7,dmax:3},
-  'DR.REST':{glob:1,lab:()=>'REC.INT',long:'REC INTERVAL: THE NUMBER OF BARS AFTER A RECORDING IS DONE BEFORE THE SOURCE IS RECORDED AGAIN (1/16 1/8 1/4 1/2 = PART OF A BAR). NEVER THE SAME AS REC.LEN',get:()=>glob[24],set:(t,v)=>glob[24]=v,n:()=>DR_L.length,idx:()=>fromV(glob[24],DR_L.length),setIdx:(t,i)=>glob[24]=toV(drSkip(i,fromV(glob[24],DR_L.length),fromV(glob[23],DR_L.length),DR_L.length),DR_L.length),show:(t,v)=>DR_L[fromV(v,DR_L.length)][0],wm:1.7,dmax:3},
-  'DR.DEC':{glob:1,lab:()=>'DEC.ALL',long:'DECAY OF ALL TRACKS AT ONCE (THE DECAY KNOB OF EVERY TRACK)',get:()=>tracks[ui.sel].v.macros[1],set:(t,v)=>{tracks.forEach(u=>{if(u.tlock)return;u.v.macros[1]=v;if(u.home)u.home=u.v.macros.slice();});},show:(t,v)=>pct(v)},
-  'DR.VD':{glob:1,lab:()=>'DEC.VAR',long:'VARIATION DECAY (VAR.D) OF ALL TRACKS AT ONCE: LEFT SHORTER, RIGHT LONGER',get:()=>tracks[ui.sel].v.vd[0],set:(t,v)=>{tracks.forEach(u=>{if(!u.tlock)u.v.vd[0]=v;});},show:(t,v)=>v===64?'0':(v<64?'-':'+')+Math.round(Math.abs(v-64)/(v<64?64:63)*100)+'%',bip:[64,64]},
+  'DR.N':{glob:1,lab:()=>'REC.LEN',long:'REC LENGTH: HOW LONG ONE RECORDING TAKES (1/16 1/8 1/4 1/2 = PART OF A BAR, THEN BARS). NEVER THE SAME AS REC.INT',get:()=>glob[23],set:(t,v)=>glob[23]=v,n:()=>DR_L.length,idx:()=>fromV(glob[23],DR_L.length),setIdx:(t,i)=>glob[23]=toV(drSkip(i,fromV(glob[23],DR_L.length),fromV(glob[24],DR_L.length),DR_L.length),DR_L.length),show:(t,v)=>DR_L[fromV(v,DR_L.length)][0]},
+  'DR.REST':{glob:1,lab:()=>'REC.INT',long:'REC INTERVAL: THE NUMBER OF BARS AFTER A RECORDING IS DONE BEFORE THE SOURCE IS RECORDED AGAIN (1/16 1/8 1/4 1/2 = PART OF A BAR). NEVER THE SAME AS REC.LEN',get:()=>glob[24],set:(t,v)=>glob[24]=v,n:()=>DR_L.length,idx:()=>fromV(glob[24],DR_L.length),setIdx:(t,i)=>glob[24]=toV(drSkip(i,fromV(glob[24],DR_L.length),fromV(glob[23],DR_L.length),DR_L.length),DR_L.length),show:(t,v)=>DR_L[fromV(v,DR_L.length)][0]},
+  'DR.DEC':{glob:1,lab:()=>'DEC.ALL',long:'DECAY OF ALL TRACKS AT ONCE (THE DECAY KNOB OF EVERY TRACK; MS-20 ALSO ITS RELEASE)',get:()=>{const u=tracks[ui.sel].tlock?(tracks.find(x=>!x.tlock)||tracks[ui.sel]):tracks[ui.sel];return u.v.macros[1];},set:(t,v)=>{tracks.forEach(u=>{if(u.tlock)return;u.v.macros[1]=v;if(u.eng===MSE)m2v(u)[21]=v;if(u.home)u.home=u.v.macros.slice();});},show:(t,v)=>pct(v)},
+  'DR.VD':{glob:1,lab:()=>'DEC.VAR',long:'VARIATION DECAY (VAR.D) OF ALL TRACKS AT ONCE: LEFT SHORTER, RIGHT LONGER',get:()=>(tracks[ui.sel].tlock?(tracks.find(x=>!x.tlock)||tracks[ui.sel]):tracks[ui.sel]).v.vd[0],set:(t,v)=>{tracks.forEach(u=>{if(!u.tlock)u.v.vd[0]=v;});},show:(t,v)=>v===64?'0':(v<64?'-':'+')+Math.round(Math.abs(v-64)/(v<64?64:63)*100)+'%',bip:[64,64]},
   'DR.SLC':{glob:1,lab:()=>'SLICES',long:'DATA REC SLICES: THE RECORDING IS CUT INTO THIS MANY EQUAL SLICES',get:()=>glob[25],set:(t,v)=>{glob[25]=v;dataRecApply();},cnt:{to:v=>v+1,from:n=>n-1,mx:128},show:(t,v)=>String(Math.min(128,v+1))},
   'DR.RATE':{glob:1,lab:()=>'RATE',long:'DATA REC PLAY RATE: THE CLOCK OF THE TARGET TRACK (THE RHYTHM THE SLICES PLAY IN)',get:()=>glob[26],set:(t,v)=>glob[26]=v,n:()=>8,idx:()=>fromV(glob[26],8),setIdx:(t,i)=>{glob[26]=toV(i,8);dataRecApply();},show:(t,v)=>cdiv(v)},
   'EVO.AM':{glob:1,lab:()=>'EVO.AM',long:'EVOLVE AMOUNT: HOW MUCH OF EVERYTHING MOVES EACH ROUND, 0 TO 100 %',get:()=>glob[10],set:(t,v)=>glob[10]=v,show:(t,v)=>v?pct(v):'OFF'},
   'EVO.IN':{glob:1,lab:()=>'EVO.IN',long:'EVOLVE INTENSITY: LOW = ONLY THE SOUND, THEN FX, TRIGGERS, AT THE TOP ALSO PITCH, AND EVERYTHING FAR',get:()=>glob[11],set:(t,v)=>glob[11]=v,show:(t,v)=>pct(v)},
-  'EVO.ON':{glob:1,lab:()=>'EVOLVE',long:'EVOLVE ON / OFF (STARTS OFF, NOT SAVED IN A PRESET: A PRESET ALWAYS LOADS WITH IT AS IT IS NOW)',get:()=>ui.evoOn?127:0,set:(t,v)=>{ui.evoOn=v>=64?1:0;fxEco();},n:()=>2,idx:()=>ui.evoOn?1:0,setIdx:(t,i)=>{ui.evoOn=i?1:0;fxEco();toast('EVOLVE '+(i?'ON':'OFF'),1500);},show:(t,v)=>v>=64?'ON':'OFF',wm:.2},
+  'EVO.ON':{glob:1,lab:()=>'EVOLVE',long:'EVOLVE ON / OFF (STARTS OFF, NOT SAVED IN A PRESET: A PRESET ALWAYS LOADS WITH IT AS IT IS NOW)',get:()=>ui.evoOn?127:0,set:(t,v)=>{ui.evoOn=v>=64?1:0;fxEco();},n:()=>2,idx:()=>ui.evoOn?1:0,setIdx:(t,i)=>{ui.evoOn=i?1:0;fxEco();toast('EVOLVE '+(i?'ON':'OFF'),1500);},show:(t,v)=>v>=64?'ON':'OFF'},
   'EVO.EN':{glob:1,lab:()=>ui.shift?'LINK':'EVO.EN',long:'EVOLVE ENGINES: CHANCE PER TRACK, EACH ROUND, THAT THE ENGINE SWITCHES (ON THE BAR LINE). SHIFT: LINK, THE CHANCE TIMES EVO.IN',get:()=>glob[13],set:(t,v)=>glob[13]=v,show:(t,v)=>v?pct(v):'OFF'},
-  'EVO.LK':{glob:1,lab:()=>'LINK',long:'EVOLVE ENGINES LINK: THE ENGINE CHANCE IS MULTIPLIED BY EVO.IN',get:()=>glob[14],set:(t,v)=>glob[14]=v>=64?127:0,n:()=>2,idx:()=>glob[14]>=64?1:0,setIdx:(t,i)=>{glob[14]=i?127:0;toast('EVO.EN LINK '+(i?'ON':'OFF'),1500);},show:(t,v)=>v>=64?'ON':'OFF',wm:.2},
-  'EVO.BR':{glob:1,lab:()=>'EVO.BR',long:'EVOLVE LENGTH: TIME TO GLIDE TO THE NEXT ALL RANDOM (ON / OFF IS KNOB 1). 1/16 1/8 1/4 1/2 = PART OF A BAR, THEN 1 2 3 4 6 8 12 16 24 32 48 64 BARS',get:()=>glob[12],set:(t,v)=>glob[12]=v,n:()=>EVO_N.length,idx:()=>fromV(glob[12],EVO_N.length),setIdx:(t,i)=>glob[12]=toV(i,EVO_N.length),show:(t,v)=>EVO_N[fromV(v,EVO_N.length)],lng:1,wm:1.7,dmax:3},
+  'EVO.LK':{glob:1,lab:()=>'LINK',long:'EVOLVE ENGINES LINK: THE ENGINE CHANCE IS MULTIPLIED BY EVO.IN',get:()=>glob[14],set:(t,v)=>glob[14]=v>=64?127:0,n:()=>2,idx:()=>glob[14]>=64?1:0,setIdx:(t,i)=>{glob[14]=i?127:0;toast('EVO.EN LINK '+(i?'ON':'OFF'),1500);},show:(t,v)=>v>=64?'ON':'OFF'},
+  'EVO.BR':{glob:1,lab:()=>'EVO.BR',long:'EVOLVE LENGTH: TIME TO GLIDE TO THE NEXT ALL RANDOM (ON / OFF IS KNOB 1). 1/16 1/8 1/4 1/2 = PART OF A BAR, THEN 1 2 3 4 6 8 12 16 24 32 48 64 BARS',get:()=>glob[12],set:(t,v)=>glob[12]=v,n:()=>EVO_N.length,idx:()=>fromV(glob[12],EVO_N.length),setIdx:(t,i)=>glob[12]=toV(i,EVO_N.length),show:(t,v)=>EVO_N[fromV(v,EVO_N.length)],lng:1},
   'C.MKUP':{glob:1,lab:()=>'MAKEUP',long:'MAKE-UP GAIN: LEFT = AUTO (AS LOUD AS WITHOUT COMP, NEVER CLIPS), THEN 0 TO +12 DB IN 0.1 DB',get:()=>glob[9]||0,set:(t,v)=>glob[9]=v,show:(t,v)=>v<1?'AUTO':'+'+((v-.5)/126.5*12).toFixed(1)+' DB'},
   /* SAMPLE: page 2 and its SHIFT jobs */
   'TK.EXC':tkK(0,'EXCITE','EXCITE: EACH HIT PINGS THE FILTERS (LEFT) OR BURSTS CLOCK NOISE INTO THEM (RIGHT)',(t,v)=>v===0?'PING':v===127?'NOISE':pct(v)),
@@ -918,7 +918,7 @@ const OWN={
   'WT.OTUNE':wwK(12,'TUNE.O','TUNE OF BOTH OSCILLATORS: -36 .. +24 SEMITONES, STEPLESS',(t,v)=>{const s=wtOst(v);return(s>0?'+':s<0?'-':'')+Math.abs(s).toFixed(1)+' ST';},{fine:.5,det:WT_O0,bip:[WT_O0,WT_O0]}),
   'WT.OFINE':wwK(13,'FINE.O','FINE TUNE OF BOTH OSCILLATORS: +-100 CENTS',(t,v)=>{const c=Math.round((v-64)/63*100);return(c>0?'+':'')+c+' CT';},{bip:[64,64]}),
   'WT.SCAN':wtK(13,'SCAN','SCAN: HOW FAST A HIT RUNS THROUGH THE TABLE, 5 MS .. 2 S',(t,v)=>msShow(5*Math.pow(2,v/127*8.64))),
-  'SM.ALGO':smD(0,'ALGO','ALGO: THE SOURCE: MIC (THE MOVE\'S INPUT), RADIO (WI-FI), FILE (A WAV, LOAD PAD) OR BUFFER (THE SAMPLE BUTTON\'S NEWEST TAKE)',SM_ALGO,{wm:1.5,idx:t=>SM_SHOW.indexOf(fromV(smv(t)[0],4)),show:t=>drOwns(t)?'DATA REC':SM_ALGO[fromV(smv(t)[0],4)],setIdx:(t,k)=>{if(drOwns(t)){toast('DATA REC SETS THE SOURCE (SRC)',1500);return;}const a=SM_SHOW[k];smv(t)[0]=toV(a,4);if(a===3)toast((ui.sg||0)&2?'BUFFER: THE SAMPLE BUTTON TAKE':'BUFFER EMPTY: RECORD WITH THE SAMPLE BUTTON',1500);}}),
+  'SM.ALGO':smD(0,'ALGO','ALGO: THE SOURCE: MIC (THE MOVE\'S INPUT), RADIO (WI-FI), FILE (A WAV, LOAD PAD) OR BUFFER (THE SAMPLE BUTTON\'S NEWEST TAKE)',SM_ALGO,{idx:t=>SM_SHOW.indexOf(fromV(smv(t)[0],4)),show:t=>drOwns(t)?'DATA REC':SM_ALGO[fromV(smv(t)[0],4)],setIdx:(t,k)=>{if(drOwns(t)){toast('DATA REC SETS THE SOURCE (SRC)',1500);return;}const a=SM_SHOW[k];smv(t)[0]=toV(a,4);if(a===3)toast((ui.sg||0)&2?'BUFFER: THE SAMPLE BUTTON TAKE':'BUFFER EMPTY: RECORD WITH THE SAMPLE BUTTON',1500);}}),
   'SM.START':smK(1,'START','START OF THE PART THAT PLAYS (SLICES 1)',(t,v)=>pctF(v),{lab:t=>t.eng===SAMPLE&&smN(t)<2?'START':'----',shFine:.125,shOwn:1,shAll:0}),   /* SHIFT + turn = FINE, 1/8 of a click, this track only (Lef 5 dec) */
   'SM.END':smK(2,'LENGTH','LENGTH OF THE PART FROM START (1 MS .. ALL), MOVES WITH START (SLICES 1)',(t,v)=>{if(v>=127)return'ALL';const P=smPart(t);return P?msShow(P.len):pct(v);},{lab:t=>t.eng===SAMPLE&&smN(t)<2?'LENGTH':'----',shFine:.125,shOwn:1,shAll:0}),
   'SM.SLICE':smK(3,'SLICES','SLICES: 1 = THE PART FROM START; 2 .. 128 = THE WHOLE SAMPLE IN EQUAL SLICES (START, LENGTH OFF)',(t,v)=>String(Math.min(128,v+1)),{stat:'SLICES',cnt:{to:v=>v+1,from:n=>n-1,mx:128}}),   /* Lef 26 nov */
@@ -1115,20 +1115,104 @@ const ownVal=(o,t)=>ownStep(o,t)?(o.n(t)>1?Math.round(o.idx(t)/(o.n(t)-1)*127):0
 /* a turn of an own knob: steps move one per notch of about 8, values like any knob; SHIFT = all tracks where allowed */
 /* semitone knobs (Core Principle, Lef 4 dec): one semitone per click, 0 +-3 +-5 +-7 +-12 +-24 hold for 3 clicks */
 const SEMI_DET=[0,3,5,7,12,24];
-function semiStep(st0,d,r){if(!d)return st0;const dir=Math.sign(d);
+function semiStep(st0,d,r){for(let i=Math.abs(dkc(d));i>0;i--)st0=semiOne(st0,Math.sign(d),r);return st0;}   /* every tick counts (1.0.59) */
+function semiOne(st0,dir,r){
   if(SEMI_DET.includes(Math.abs(st0))){if(ui.semAt!==st0||ui.semDir!==dir){ui.semAt=st0;ui.semDir=dir;ui.semAcc=0;}if(++ui.semAcc<3)return st0;}
   ui.semAt=null;ui.semAcc=0;return Math.max(-r,Math.min(r,st0+dir));}
 const semiV=(st,r)=>Math.round(64+st/r*63),semiOf=(v,r)=>Math.round((v-64)/63*r);
 /* choice knobs count every tick the knob sends (a fast turn is one message of several ticks), without speed-up (Lef 9 dec) */
 const dkc=d=>Math.max(-16,Math.min(16,d));
+const accAdd=(acc,d)=>((acc||0)*d<0?0:acc||0)+d;   /* turning the other way starts counting from zero (1.0.60) */
+const ownCount=(id,d,W)=>{const k=id+'/'+ui.sel;if(ui.ownId!==k){ui.ownId=k;ui.ownAcc=0;}ui.ownAcc=accAdd(ui.ownAcc,d);const q=Math.trunc(ui.ownAcc/W);if(ui.slkIn)ui.ownAcc=0;ui.ownAcc-=ui.slkIn?0:q*W;return q;};
+/* ---------- ONE TABLE FOR EVERY KNOB (Core Principle, Lef 1 jan 2027) ----------
+   Every knob has a category; the turn behaviour follows from the category and the number of values the knob has. A new knob only needs a line in KNOB_CAT
+   (move/test/knobs.mjs fails the build without it). Id: an own knob = its name in OWN (name^ = its SHIFT face), else page key:label.
+     sw  switch, 2 values            8 clicks
+     ch  choice                      clicks by the number of values: 2-3 = 8, 4 = 6, 5 = 5, 6-7 = 4, 8 and more = 3
+     ll  long list (> 32 names)      3 clicks
+     cnt count                       1 value per step, with the count stops (lenStep, cntStep)
+     bi  two-sided                   every value, holds on the middle (semitones: on 0, 7, 12)
+     rng range                       every value, faster on a fast turn, a slow turn holds on 0 32 64 96 127 (5 clicks) and 16 48 80 112 (2 clicks)
+   Choice knobs never speed up and count every tick. KNOB_W = the few knobs Lef set differently. */
+/*KNOB_CAT*/const KNOB_CAT={};
+for(const[c,l]of Object.entries({
+  sw:['AR.HLD AR.SRC DT.ON DT.REC EVO.LK EVO.ON GB.FRZ K6.AHLD K6.VCA LIST.M M2.AHLD M2.E1S PLOCK.H S1.HOLD SID.CHIP SID.HOLD SM.FIT SM.RUN T.LOCK fx:SYNC',
+      'macros:MODE pitch:MODE'].join(' '),
+  ch:['ALGO AR.OCT AR.ON AR.RATE DR.N DR.RATE DR.REST DR.SRC DR.TRK DT.CLK DT.MODE DT.SPD DT.STL EVO.BR GB.HEADS HN.TYPE J6.HPF J6.WAVE K6.AOCT K6.ARP K6.ENS',
+      'K6.HPF K6.OCT K6.RATE K6.VOICE K6.WAVE KA.VOIC L.TRIG LFO.D LFO.S LFO1.S LFO1.W LFO2.S LFO2.W LFO3.S LFO3.W LFO4.S LFO4.W M2.ARP M2.MGW M2.OCT M2.RATE',
+      'M2.V1O M2.V1W M2.V2O M2.V2W NZ.FTYP NZ.TYPE NZ.VAR OTO.CELL OTO.COL OTO.RND OTO.ROW RNDA.S RNDB.S ROOT RPT.T S1.ARP S1.LWV S1.OCT S1.PWS S1.RATE',
+      'S1.SUBM SC.SRC SCHOR SID.ARP SID.FM SID.OCT SID.RATE SID.REL SID.SUB SID.SUS SM.ALGO SM.BITS SM.DIR SM.RATE SM.SYNC SM.TIME SN.ALGO TEX.MODE TK.VOICES',
+      'TYPE.B TYPE.F TYPE.S TYPE.W VAR.D^ WT.RNT WT.TA WT.TB WT.VOIC fx:ALGO fx:CARR fx:MODE fx:OCT fx:TIME@24 fx:TYPE glob:TYPE macros:ALGO macros:CHORD',
+      'macros:CHORUS macros:SOURCE macros:TYPE.N macros:VOICE@J60 macros:WAVE@NEBULA macros:WAVE@SID macros:WAVE@THUMP pat:CLOCK pitch:HARM pitch:LIST.N',
+      'pitch:OCTAVE stut:LENGTH stut:RAMP'].join(' '),
+  ll:['ENV.D ENV2.D LFO1.D LFO2.D LFO3.D LFO4.D RNDA.D RNDB.D SCALE glob:SCALE pitch:RANGE'].join(' '),
+  cnt:['DR.SLC ROTATE SM.INDEX SM.SLICE macros:HANDS pat:LENGTH pitch:LENGTH'].join(' '),
+  bi:['EQ.H EQ.L EQ.M WT.TUNE WT.TUNEA fx:EQ.G fx:TRANSP macros:PAN macros:PITCH'].join(' '),
+  rng:['AMT.A AR.GATE AR.SWG AR.VAR BAL C.MKUP C.REL CHOR.A COL.W COMP CRUSH CURVE DEC.B DEC.M DEC.N DEC.P DEC.R DEC.W DENS DR.DEC DR.VD DT.DYN DT.STE ENV.A',
+      'ENV.AT ENV.DC ENV2.A ENV2.AT ENV2.DC EQ.F EVO.AM EVO.EN EVO.IN FB.AUX FB.TON FILT.S GB.DENS GB.JIT GB.POS GB.PSPR GB.REV GB.SIZE GB.SPREAD GB.TEXT',
+      'GDRV HN.ATK HN.DEC HN.FLT HN.MIX HOLD INDEX J6.DRFT J6.FKEY J6.NOIS J6.VIB J6.VIBD J6.VIBR K2 K6.DETN K6.ENSM K6.FENV K6.KEYF K6.LDCO K6.LDLY K6.LRT',
+      'K6.LVCF K6.PW K6.PWM K6.REL K6.SUB K6.SUS LFO1.A LFO2.A LFO3.A LFO4.A M2.E1A M2.E1D M2.E1R M2.FEG M2.HLD M2.HPC M2.HPK M2.KEYF M2.M1 M2.M2 M2.MGF',
+      'M2.MGP M2.MGR M2.MN M2.PEG M2.PW M2.PWM M2.REL M2.SUS M2.V2T MIX.R MONO.B MONO.F NFILT NOISE.8 NZ.COL NZ.CUT NZ.DENS NZ.FDRV NZ.FENV NZ.FMIX NZ.MORPH',
+      'NZ.QENV NZ.QFRQ NZ.QIN NZ.QMIX NZ.QQ NZ.QRAD NZ.QSHP NZ.RATE NZ.RES NZ.SIZE NZ.TUNE PLOCK.G RESO.W RNDA.A RNDA.SM RNDB.A RNDB.SM S1.FENV S1.KEYF',
+      'S1.LFLT S1.LPIT S1.LRT S1.NOI S1.PUL S1.PW S1.PWM S1.REL S1.SAW S1.SUB S1.SUS SAT SC.TIME SH.FILT SH.RES SID.PWM SIDECH SM.END SM.ING SM.MON SM.RGN',
+      'SM.START SM.STRETCH SM.TUNE SM.VARI SNAP TATK TIME.S TK.AM TK.CORR TK.DET TK.ENV TK.EXC TK.FB TK.FBHZ TK.FM TK.GRIT TK.HARM TK.MODE TK.PAR TK.RES1',
+      'TK.RES2 TUNE TUNE.R UF.AMT UF.ATK UF.CRV UF.DEC UF.REL UF.SUS VAR.D VAR.P WT.ASYA WT.ASYB WT.BNDA WT.BNDB WT.DET WT.FBA WT.FBB WT.FINE WT.FLDA WT.FLDB',
+      'WT.FM WT.FRMA WT.FRMB WT.MIX WT.OFINE WT.OTUNE WT.PA WT.PB WT.POSM WT.RING WT.RNM WT.SCAN WT.SYNA WT.SYNB WT.XFB fx:AMOUNT fx:BITS fx:BOOST fx:CEIL',
+      'fx:CHAOS fx:DECAY fx:DENS fx:DEPTH fx:DRIVE fx:ENV fx:EQ.F fx:FDBK fx:FILTER fx:FLUTR fx:FOLD fx:FORMNT fx:FRACT fx:FREQ fx:GRIT fx:HARM fx:HPF',
+      'fx:HUGE fx:INPUT fx:JITTER fx:LFO.D fx:LOW.C fx:MEWI fx:MIX fx:MOD fx:NASTY fx:OUT fx:PITCH fx:POS fx:PRES fx:PRESS fx:RATE fx:RESO fx:REVERB fx:SAT',
+      'fx:SHAPE fx:SIZE fx:SPEED fx:TEX fx:THRESH fx:TILT fx:TIME fx:TONE fx:TUBE fx:UP fx:WIDTH fx:WOW glob:ATK glob:MIX glob:RATIO glob:ROOT glob:SAT',
+      'glob:THRESH macros:AMT.F macros:ATK.F macros:ATTACK macros:BITS macros:BREAK macros:CHAOS macros:CHAR macros:CLICK macros:COLOR macros:CRACK',
+      'macros:CUTOFF macros:DEC.C macros:DEC.P macros:DECAY macros:DENS macros:DETUNE macros:DRIFT macros:DRIVE macros:DROP macros:ENV.F macros:ENV.P',
+      'macros:F.DEC macros:FDBK macros:FILTER macros:FOLD macros:GAP macros:GATE macros:INDEX macros:LAYER macros:LEVEL macros:METAL macros:MIX.W',
+      'macros:MORPH macros:NOISE macros:PERC macros:POS macros:PW macros:PWM macros:RAT macros:RATIO macros:RESO macros:ROOM macros:RUMBLE macros:SCRAPE',
+      'macros:SIZE macros:SPREAD macros:SUB macros:SUB.L macros:SUSTN macros:TEX macros:TONE.C macros:VOICE macros:WARP macros:WAVE macros:X.MOD macros:XMOD',
+      'pat:PROB pat:VAR.P pat:VAR.S pat:VAR.T pat:VAR.V perf:CHAOS perf:COMP perf:DELAY perf:DENS perf:FILTER perf:PROB perf:SWING perf:WASH pitch:ACCENT',
+      'pitch:PORTA pitch:SLIDE pitch:TURING stut:BREAK stut:LFO stut:MIX stut:PROB stut:SHAPE stut:VAR.C'].join(' '),
+}))l.split(' ').forEach(id=>KNOB_CAT[id]=c);
+KNOB_CAT['macros:ATTACK@SID']=KNOB_CAT['macros:DECAY@SID']='ch';   /* SID: 16 hardware steps *//*END_KNOB_CAT*/
+const KNOB_W={'RANGE':2,'LIST.N':1,'DR.N':5,'DR.REST':5,'EVO.BR':5,'SM.ALGO':9,'EVO.ON':2,'EVO.LK':2,'DT.ON':2,'DT.REC':2},THUMP_ALGO_W=5;
+const isChoice=c=>c==='sw'||c==='ch'||c==='ll';
+/* one id can be a choice on one engine or effect and a range on another: id@ENGINE or id@<fx type> overrides */
+const catCtx=id=>{if(id.startsWith('fx:'))return null;return ENGINES[tracks[ui.sel].eng];};
+const catOf=id=>{if(id==null)return undefined;let c=catCtx(id);return(c&&KNOB_CAT[id+'@'+c])||KNOB_CAT[id];};
+const knobClicks=(id,n)=>{const name=id.slice(id.indexOf(':')+1);if(KNOB_W[name]!=null)return KNOB_W[name];if(id==='macros:ALGO'&&tracks[ui.sel].eng===THUMP)return THUMP_ALGO_W;
+  return catOf(id)==='ll'||n>32?3:n<=3?8:n===4?6:n===5?5:n<=7?4:3;};
+const ownKey=nm=>ui.shift&&KNOB_CAT[nm+'^']?nm+'^':nm;
+/* the label and value text of source knob j, as the page itself shows it (call inside the knob's own layer) */
+function srcCell(j){const c=capt;capt=[];try{pageCells(tracks[ui.sel],page(),'');return capt[j]||{lab:'----',txt:''};}finally{capt=c;}}
+const srcKey=j=>{const l=srcCell(j).lab;return l==='----'?null:page().key+':'+l;};
+/* the id of knob k on the shown page (null = no knob there) */
+function knobKey(k){const s=kSpec(k),t=tracks[ui.sel];if(!s||s.off&&s.off(t))return null;
+  if(s.own)return OWN[s.own].lab(t)==='----'?null:ownKey(s.own);
+  return withCtx(ctxOf(s),()=>srcKey(s.src[2]));}
+/* the choices of a knob that has no index of its own: the runs of raw values that show the same text */
+function textRuns(text){const R=[];let last=null;for(let v=0;v<128;v++){const s=String(text(v));if(s!==last){R.push([v,v]);last=s;}else R[R.length-1][1]=v;}return R;}
+const runAt=(R,v)=>Math.max(0,R.findIndex(r=>v>=r[0]&&v<r[1]+1));
+const runVal=(R,i)=>i<=0?R[0][0]:i>=R.length-1?R[R.length-1][1]:Math.round((R[i][0]+R[i][1])/2);
+/* range and two-sided knobs: one place for the speed-up and the holds */
+const RNG_MAIN=[0,32,64,96,127],RNG_SUB=[16,48,80,112];
+function rangeStep(v0,d,cat,key){if(ui.slkIn||!d)return Math.max(0,Math.min(127,v0+d));
+  const slow=Math.abs(d)===1;if(Math.abs(d)>=3)d*=2;
+  const main=cat==='bi'?[64]:RNG_MAIN,sub=cat==='bi'?[]:RNG_SUB,id=key+'/'+ui.sel+'/'+ui.shift,hold=main.includes(v0)?5:sub.includes(v0)?2:0;
+  if(slow&&hold){if(ui.rgId!==id||ui.rgV!==v0){ui.rgId=id;ui.rgV=v0;ui.rgN=0;}if(++ui.rgN<hold)return v0;}
+  ui.rgId=null;const v=Math.max(0,Math.min(127,v0+d));
+  if(slow){const x=main.concat(sub).find(q=>d>0?q>v0&&q<=v:q<v0&&q>=v);if(x!=null)return x;}
+  return v;}
 function ownTurn(nm,k,d){const o=OWN[nm],t=tracks[ui.sel];if(o.lab(t)==='----')return;pushUndo('own'+nm+ui.sel);
   if(ui.slkIn)ui.ownAcc=0;   /* P-LOCK: the whole turn so far is replayed from the step's start value, so nothing may carry over (Lef 22 nov) */
   const list=ui.shift&&!(typeof o.shOwn==='function'?o.shOwn(t):o.shOwn)?tracks.filter(u=>o.lab(u)!=='----'):[t];   /* SHIFT: every track that has this knob (not when SHIFT has its own job) */
-  if(ownStep(o,t)){const N=o.n(t),few=(N<15||o.lng)&&!ui.slkIn,W=o.lng&&!ui.slkIn?Math.round(SCL_W*(o.wm||1)):few?Math.round(Math.max(3,Math.min(8,Math.round(24/N)))*(o.wm||1)):o.W?o.W(t):8;if(few)d=o.dmax?Math.max(-o.dmax,Math.min(o.dmax,d)):dkc(d);   /* under 15 choices (Lef 26 nov, Core Principle): no speed-up and each choice holds longer, in proportion: 2-3 choices 8 clicks, 4 six, 5 five, 8 three */
-    ui.ownAcc=(ui.ownAcc||0)+d;const q=Math.trunc(ui.ownAcc/W);if(ui.slkIn)ui.ownAcc=0;if(!q)return;ui.ownAcc-=q*W;
+  const id=ownKey(nm),cat=catOf(id);
+  if(ownStep(o,t)){const N=o.n(t),ch=isChoice(cat),W=ch?knobClicks(id,N):o.W?o.W(t):N>32?1:3;   /* ch: KNOB_CAT; else a count knob (ROTATE, SLC.I) */
+    if(!ui.slkIn)d=dkc(d);
+    const q=ownCount(id,d,W);if(!q)return;
     const i=Math.max(0,Math.min(o.n(t)-1,o.idx(t)+q));list.forEach(u=>{if(ownStep(o,u))o.setIdx(u,Math.min(i,o.n(u)-1));});}
+  else if(isChoice(cat)&&textRuns(v=>o.show(t,v)).length>1){const R=textRuns(v=>o.show(t,v)),W=knobClicks(id,R.length);   /* a choice without an index: its texts */
+    if(!ui.slkIn)d=dkc(d);
+    const q=ownCount(id,d,W);if(!q)return;
+    const o0=o.get(t),v=runVal(R,Math.max(0,Math.min(R.length-1,runAt(R,o0)+q)));if(v!==o0)list.forEach(u=>o.set(u,v));}
   else{let dd=d;if(o.fine)dd=d*o.fine;else if(o.shFine&&ui.shift)dd=d*o.shFine;else if(o.slow){ui.ownAcc=(ui.ownAcc||0)+d;dd=Math.trunc(ui.ownAcc/2);ui.ownAcc-=dd*2;if(!dd)return;}   /* slow: half as sensitive */
     const o0=o.get(t);
+    if((cat==='rng'||cat==='bi')&&!o.fine&&!o.shFine&&!o.slow&&!o.stops&&!o.cnt&&!o.semi&&o.det==null){const v=rangeStep(o0,d,cat,id);if(v!==o0)list.forEach(u=>o.set(u,v));return;}
     if(o.stops&&!ui.slkIn){const v=stopStep(o0,dd,o.stops,o.stopHold||5);if(v!==o0)list.forEach(u=>o.set(u,v));return;}   /* STOPS knob */
     if(o.cnt&&!ui.slkIn){const n1=cntStep(o.cnt.to(o0),d,o.cnt.mx,CNT_S,CNT_L),v=o.cnt.from(n1);if(v!==o0)list.forEach(u=>o.set(u,v));return;}   /* count knob: stops (Lef 16 dec) */
     if(o.semi&&!ui.slkIn){const v=semiV(semiStep(semiOf(o0,o.semi),d,o.semi),o.semi);list.forEach(u=>o.set(u,v));return;}
@@ -1323,7 +1407,8 @@ async function restoreSaved(c,i,sh,sel){const st=await preGet(i).catch(()=>null)
 function mutRhythm(){each(t=>{t.dens=rint(1,6);t.v.pat[4]=Math.round(t.dens/7*127);if(t.gen===0)t.rot=rint(0,Math.max(0,t.len-1));if(t.gen===4)t.grv=rint(0,GROOVES.length-1);if(t.gen===6)t.roln=rint(2,6);t.steps=gen(t);});}
 const MUT_LENS=[4,8,12,16,24,32,48,64,96,128];   /* musical lengths only (Lef 13 nov) */
 function mutLength(){each(t=>{setLen(t,MUT_LENS[rint(0,MUT_LENS.length-1)]);t.v.pat[6]=lenV(t.len);});ui.stepPage=0;}
-function mutFx(){const types=[0,1,2,3,4,5,SPRING];each(t=>{for(let r=0;r<2;r++){const c=types[rint(0,types.length-1)];t.slot[r]=c;FX_RANGE[c].forEach(([lo,hi],j)=>t.v.fx[r*4+j]=rint(lo,hi));t.v.gx[r*2]=64;t.v.gx[r*2+1]=0;t.v.gx[4+r*2]=0;t.v.gx[5+r*2]=0;t.v.eq[r]=c===2?0:64;}});}
+const FX_RARE=[ECHOFX,BBDFX,FRKFX,SPRING,GRAIN,NEBFX];   /* 1.0.58 (Lef 31 dec): ALL RANDOM now and then picks a delay (ECHO BBD FREAK), a reverb or a granular effect */
+function mutFx(rare){const types=[0,1,2,3,4,5,SPRING];each(t=>{for(let r=0;r<2;r++){const c=rare&&rnd()<.25?FX_RARE[rint(0,FX_RARE.length-1)]:types[rint(0,types.length-1)];t.slot[r]=c;FX_RANGE[c].forEach(([lo,hi],j)=>t.v.fx[r*4+j]=rint(lo,hi));t.v.gx[r*2]=64;t.v.gx[r*2+1]=0;t.v.gx[4+r*2]=0;t.v.gx[5+r*2]=0;t.v.eq[r]=c===2?0:64;}});}
 /* ALL RANDOM (Lef 24 nov): SHIFT + PERFORM row 4 pad 8, every track, everything new; lengths only 4 8 16 32 64.
    The one place where random also moves ATTACK, DECAY, CURVE, LEVEL, PAN and PITCH (Lef: "helemaal crazy"); the engines stay */
 /* ENGINES pad (Lef 17 dec): PERFORM 1 and 2, row 3 pad 8. SHIFT: every track a different engine, T1-4 from DRUMS, T5-8 from BASS, SYNTH, TEXTURE and FX (TANK, NEBULA);
@@ -1335,11 +1420,12 @@ function engPad(rand){const pool=i=>dtPool()&&rand?dtPoolE():(i<4?ENG_GRP.slice(
     else{const e=ROLES[i][0][0];if(texE(t.eng)!==texE(e)||t.eng===SAMPLE||t.eng===GBE)engApply(t,e);}});
     sync();render();toast(rand?'NEW ENGINES: ALL TRACKS (UNDO = BACK)':'INIT ENGINES: ALL TRACKS (UNDO = BACK)',2500);};
   if(!ui.playing){f();return;}ui.pendEng={f};toast('NEXT BAR: '+(rand?'NEW ENGINES':'INIT ENGINES'),2500);}
-function allRandom(){only=null;
+function allRandom(){only=null;const clk=tracks.map(t=>t.v.pat[7]);
   tracks.forEach(t=>{if(t.tlock)return;setLen(t,pick([4,8,16,32,64,128]));t.gen=pick(ALGOS.filter(g=>g!==8));});ui.stepPage=0;
-  mutRhythm();rndMelody();rndSound();rndPitch();mutFx();mutChance();mutChaos();
+  mutRhythm();rndMelody();rndSound();rndPitch();mutFx(true);mutChance();mutChaos();
   tracks.forEach(t=>{if(t.tlock)return;t.v.att=[rint(0,70)];t.v.crv=[rint(0,127)];   /* DECAY stays (DEC.ALL / DEC.VAR knobs, Lef 24 dec) */
-    const r=rnd();t.v.pat[7]=toV(r<.6?4:r<.8?3:r<.9?2:1,8);});}   /* the CLOCK may change too, but never faster than 1: mostly 1, else /2, /3, /4 (Lef 24 dec) */
+    const r=rnd();t.v.pat[7]=toV(r<.6?4:r<.8?3:r<.9?2:1,8);});
+  if(ui.dataOn)tracks.forEach((t,i)=>{if(!t.tlock)t.v.pat[7]=clk[i];});}   /* DATA on: SPEED stays (Lef 1 jan) */   /* the CLOCK may change too, but never faster than 1: mostly 1, else /2, /3, /4 (Lef 24 dec) */
 /* EVOLVE (Lef 15 dec): the ALL RANDOM draw, but slowly. Every EVO.BR bars a new ALL RANDOM is drawn as a target and the sound glides there over those bars.
    EVO.IN: the sound always, FX from 25 %, triggers from 50 %, pitch from 75 % (as a chance per track that grows to 100 %); EVO.AM: the share of the values that take part.
    Triggers and pitch jump on the bar the round starts; the rest glides. A knob you turn yourself is left alone for the rest of the round. Master FX and COMP are not touched. */
@@ -1357,6 +1443,7 @@ const DT_N=['TEST','DPLX','SUPER','SYNTH'],
   DT_LOW=[6,8,12,17,19];   /* in DPLX, SUPER and TEST these engines get a very low PITCH and a long DECAY: hums, ambient textures, low wavetables that crackle */
 const dtPoolE=()=>[...new Set(DT_TPL.flatMap(T=>T.e))].filter(e=>![7,11,22,23,24,GBE,SAMPLE].includes(e));   /* EVOLVE and the ENGINES pad while DATA is on: never synths, never SNARE */
 const dtSet=()=>DT_TPL[fromV(glob[15],DT_N.length)],DT_POOL_ALL=[...new Set(DT_TPL.flatMap(T=>T.e))];
+const dataShown=()=>dtPending('on')||!!ui.dataOn&&!dtPending('off');   /* the knob shows what you chose, also while it waits for the bar */
 function dataLive(){if(!ui.dataOn)return;tracks.forEach(t=>{if(t.tlock)return;t.v.pat[7]=Math.min(glob[16],toV(4,8));t.v.pat[5]=glob[17];t.v.stu[0]=glob[19];t.v.stu[5]=glob[20];
     const c=DT_CLK[fromV(glob[18],DT_CLK.length)];   /* CLICK: raw is fine here, glitches are part of DATA */
     if(t.eng===NZE&&c[1]>=0){const a=nzv(t);a[0]=toV(c[1],12);a[1]=toV(c[2],3);}
@@ -1369,13 +1456,29 @@ function fxEco(){const want=ui.evoOn;
     if(want){if(t.tlock)return;for(let r=0;r<2;r++)if(FX_HEAVY.includes(t.slot[r])&&!(ECO[i]&&ECO[i].t===t&&ECO[i][r])){(ECO[i]=ECO[i]&&ECO[i].t===t?ECO[i]:{t:t})[r]={ty:t.slot[r],fx:t.v.fx.slice(r*4,r*4+4),gx:[t.v.gx[r*2],t.v.gx[r*2+1],t.v.gx[4+r*2],t.v.gx[5+r*2]]};fxSet(t,r,1);}}
     else if(ECO[i]){for(const r of [0,1]){const E=ECO[i].t===t?ECO[i][r]:null;if(!E||t.slot[r]!==1)continue;t.slot[r]=E.ty;E.fx.forEach((v,j)=>t.v.fx[r*4+j]=v);t.v.gx[r*2]=E.gx[0];t.v.gx[r*2+1]=E.gx[1];t.v.gx[4+r*2]=E.gx[2];t.v.gx[5+r*2]=E.gx[3];}delete ECO[i];}});
   sync();render();}
-function dataOnOff(on){if(on&&(ui.dataOn||ui.dataPend))return;if(!on){if(ui.dataOn){ui.dataOn=0;toast('DATA OFF (UNDO = BACK)',2500);}return;}
-  const f=()=>{pushUndo('data');const T=dtSet();
+/* DATA OFF (1.0.60, Lef 1 jan): every track goes back to how it was when DATA went on, on the next bar line. A locked track is left alone.
+   SAMPLE, GRAINBRAIN and a track that was locked then only got CLOCK, VAR.V and stutter from DATA, so only those go back (no sample reload). */
+const dtPending=v=>!!(ui.pendEng&&ui.pendEng.dt===v);
+function dtTake(){return tracks.map((t,i)=>{const c=evoCl(t),E=ECO[i]&&ECO[i].t===t?ECO[i]:null;   /* keep the effects EVOLVE has put aside, not the DRIVE that stands in */
+  if(E)for(const r of [0,1])if(E[r]&&c.slot[r]===1){c.slot[r]=E[r].ty;E[r].fx.forEach((v,j)=>c.v.fx[r*4+j]=v);c.v.gx[r*2]=E[r].gx[0];c.v.gx[r*2+1]=E[r].gx[1];c.v.gx[4+r*2]=E[r].gx[2];c.v.gx[5+r*2]=E[r].gx[3];}
+  return c;});}
+function dataBack(){const K=ui.dtKeep;ui.dataOn=0;ui.dtKeep=null;ui.dtSet=null;if(!K){toast('DATA OFF',1500);return;}
+  pushUndo('dataoff');ev=null;
+  tracks.forEach((t,i)=>{const k=K[i];if(!k||t.tlock||drOwns(t))return;
+    if(k.tlock||k.eng===SAMPLE||k.eng===GBE){t.v.pat[7]=k.v.pat[7];t.v.pat[5]=k.v.pat[5];t.v.stu[0]=k.v.stu[0];t.v.stu[5]=k.v.stu[5];return;}
+    const mute=t.mute,solo=t.solo;Object.assign(t,evoCl(k));t.mute=mute;t.solo=solo;t.tlock=false;delete ECO[i];});
+  ui.stepPage=Math.min(ui.stepPage,Math.ceil(tracks[ui.sel].len/16)-1);fxEco();sync();render();toast('DATA OFF: TRACKS ARE BACK (UNDO = DATA)',2500);}
+function dataOnOff(on){
+  if(!on){if(dtPending('on')){ui.pendEng=null;toast('DATA OFF',1500);return;}if(!ui.dataOn||dtPending('off'))return;
+    if(!ui.playing){dataBack();return;}ui.pendEng={dt:'off',f:dataBack};toast('NEXT BAR: DATA OFF',2500);return;}
+  if(dtPending('off')){ui.pendEng=null;toast('DATA STAYS ON',1500);return;}
+  if(ui.dataOn||dtPending('on'))return;
+  const f=()=>{pushUndo('data');const T=dtSet();ui.dtKeep=dtTake();
     tracks.forEach((t,i)=>{if(t.tlock||t.eng===SAMPLE||t.eng===GBE)return;const e=T.e[i%T.e.length];if(texE(t.eng)!==texE(e))engKeep(t,e);
       const a=T.a[i%T.a.length];if(glob[15]<toV(3,DT_N.length)&&DT_LOW.includes(t.eng)){t.v.macros[0]=18;if(t.home)t.home=t.v.macros.slice();}   /* very low PITCH only; the DECAY stays as it is (Lef 24 dec) */
       t.dens=rint(3,6);t.v.pat[4]=Math.round(t.dens/7*127);if(a!==t.gen){pickGen(t,a);if(a===8){otoField();otoFor(i);}}else t.steps=gen(t);});
     ui.dataOn=1;ui.dtSet=dtSet().e.slice();dataLive();toast('DATA ON: '+DT_N[fromV(glob[15],DT_N.length)]+' (UNDO = BACK)',2500);};
-  if(!ui.playing){f();return;}ui.dataPend=1;ui.pendEng={f:()=>{ui.dataPend=0;f();}};toast('NEXT BAR: DATA '+DT_N[fromV(glob[15],DT_N.length)],2500);}
+  if(!ui.playing){f();return;}ui.pendEng={dt:'on',f};toast('NEXT BAR: DATA '+DT_N[fromV(glob[15],DT_N.length)],2500);}
 /* DATA REC: every REC.N + REST steps the target track records REC.N steps (SRC), then it is cut into SLICES; the track's CLOCK = RATE.
    Runs on the step clock of the screen (the SAMPLE track itself records in the core; MASTER = the core's own output of the block before) */
 const drOwns=t=>!!ui.dataRec&&tracks[ui.drT]===t&&!t.tlock;   /* a LOCKED target keeps its own source (RADIO stays RADIO) and is still recorded (Lef 23 dec) */   /* 1.0.31 (Lef 23 dec): while DATA REC runs it owns the source of its target track: the ALGO knob says so instead of being overwritten behind your back */
@@ -1416,7 +1519,7 @@ function evoStart(g,nb){evoEngines(g,(glob[11]||0)/127);const c0=tracks.map(t=>J
   B.forEach((b,i)=>{if(b.sm&&A[i].sm)b.sm[0]=A[i].sm[0];if(b.macros&&A[i].macros)b.macros[1]=A[i].macros[1];if(b.vd&&A[i].vd)b.vd[0]=A[i].vd[0];});   /* DECAY and DEC.VAR (the DEC.ALL / DEC.VAR knobs) are never moved by EVOLVE (Lef 24 dec) */   /* the SAMPLE source (MIC, RADIO, FILE, BUFFER) stays: every change reloads a source and costs CPU (Lef 23 dec) */
   const pTrig=ramp(.5,1),pPit=ramp(.75,1),pk=[];
   tracks.forEach((t,i)=>{const b=c1[i];
-    if(rnd()<pTrig){EVO_TRIG.forEach(k=>{if(k in b)t[k]=evoCl(b[k]);});t.v.pat=evoCl(b.v.pat);}
+    if(rnd()<pTrig){EVO_TRIG.forEach(k=>{if(k in b)t[k]=evoCl(b[k]);});const p=evoCl(b.v.pat);p[3]=t.v.pat[3];p[7]=t.v.pat[7];t.v.pat=p;}   /* EVOLVE leaves PROB (3) and CLOCK (7) alone: DATA SPEED, DATA REC RATE (Lef 1 jan) */
     const take=rnd()<pPit;pk[i]=take;if(take){EVO_PIT.forEach(k=>{if(k in b)t[k]=evoCl(b[k]);});t.v.pitch=evoCl(b.v.pitch);}
     else PITCH_M(t).forEach(j=>{B[i].macros[j]=A[i].macros[j];});});
   ev={nb,g0:nb<16?g-g%nb:g-g%16,A,B,S:.35+.65*I,F:I<.25?0:ramp(.25,.75),am:(glob[10]||0)/127,seed:String(g)+':',W:new Map(),skip:new Set()};}
@@ -2203,7 +2306,7 @@ function preIdxSave(){if(presets.db)preWrite(()=>preIndex().set(preIdx()));else 
 async function preGet(i){if(presets.cache[i])return presets.cache[i];if(!presets.db||!presets.names[i])return null;
   const s=await preSlot(i).get();return s.exists?(presets.cache[i]=s.data().state):null;}
 /* apply a stored state: ALL, or only the patterns or only the sounds of the 8 tracks */
-function preApply(mode,str,noUndo){ev=null;const d=typeof str==='string'?JSON.parse(str):str;   /* 1.0.3: a load waiting for the bar is parsed when it is queued */
+function preApply(mode,str,noUndo){ev=null;ui.dtKeep=null;   /* a loaded preset is not overwritten by DATA OFF (1.0.60) */const d=typeof str==='string'?JSON.parse(str):str;   /* 1.0.3: a load waiting for the bar is parsed when it is queued */
   if(!d||!Array.isArray(d.tracks))return;stutMig(d);migTracks(d.tracks);
   if(!noUndo)pushUndo();
   d.tracks.forEach((x,k)=>{const t=tracks[k];if(!t||!x)return;
@@ -2388,7 +2491,7 @@ function nudge(d){const t=tracks[ui.sel],n=t.len;pushUndo('nudge');
 /* SHIFT + DEL = INIT: back to the start, silent: no steps, the kit sounds, FX and sends neutral, no modulation,
    no mutes or solo, PERFORM knobs home. Tempo, GLOBAL and the volume stay. One UNDO brings it all back */
 const PERF_START=perf.slice();
-function initAll(){pushUndo();ui.evoOn=0;ui.dataOn=0;ui.dataPend=0;fxEco();   /* INIT: EVOLVE and DATA go off too (Lef 24 dec); a track LOCK stays */
+function initAll(){pushUndo();ui.evoOn=0;ui.dataOn=0;ui.dtKeep=null;if(ui.pendEng&&ui.pendEng.dt)ui.pendEng=null;fxEco();   /* INIT: EVOLVE and DATA go off too (Lef 24 dec); a track LOCK stays */
   
   tracks.forEach((t,i)=>{const f=freshTrack(i);for(const k in f)if(k!=='slR'&&k!=='acR'&&k!=='tlock')t[k]=f[k];t.altT=0;t.fillT=0;t.rpt=0;audio.ready&&audio.send({rpt:[i,0]});t.pdeg=Array(128).fill(0);t.pcent=Array(128).fill(0);t.home=null;});   /* every knob back to its start value, then the defaults below */
   fxLib=FXLIB0();defSound();defFx();defGlitch();defChance();defLength();tracks.forEach(t=>t.pkey=null);   /* no melody: every track one pitch, RANGE 0 (Lef 13 nov) */
@@ -2478,6 +2581,7 @@ function togglePlay(){setPlaying(!ui.playing,true);}   /* with a MIDI clock: sta
 /* PLAY on / off; from an external MIDI clock the core has already started or stopped (send = false) */
 function setPlaying(on,send){ui.playing=on;rptAllOff();startAudio();if(send&&audio.ready)audio.send({play:ui.playing?1:0});ui.cap=0;
   ui.tpos.fill(-1);ui.loops.fill(0);if(ui.playing){ui.pos=0;last=performance.now();acc=0;}
+  else if(ui.pendEng&&ui.pendEng.dt){const e=ui.pendEng;ui.pendEng=null;e.f();}   /* stopped before the bar line: DATA on / off happens now */
   if(ui.altOn.some(Boolean)||ui.fillOn.some(Boolean)){ui.altOn.fill(false);ui.fillOn.fill(false);sync();}   /* V1.INT / V2.INT: bar 1 plays as written */render();}
 function selectTrack(c){ui.sel=c;ui.stepPage=0;}
 function toggleMute(c){tracks[c].mute=!tracks[c].mute;}
@@ -2846,7 +2950,9 @@ function padDown(r,c){const t=tracks[ui.sel];
     else if(r===2&&c<MUT_BTN.length){pushUndo();onTracks(()=>MUT_BTN[c][1]());flash(r,c);toast(catNow(c),2500);}
     else if(r===3&&c===7&&ui.shift){pushUndo();allRandom();sync();flash(r,c);toast('ALL RANDOM: ALL TRACKS (UNDO = BACK)',2500);}   /* SHIFT + ALL = ALL RANDOM (Lef 24 nov) */
     else if(r===3&&c<DEF_BTN.length){pushUndo();
-      if(hasSaved()){flash(r,c);restoreSaved(c,ui.act,ui.shift,ui.sel);return;}
+      const evoPg=ui.cat===3&&['EVOLVE','DATA','DATA REC'].includes(cpage().name)&&c===7;   /* 1.0.57 (Lef 31 dec): on EVOLVE / DATA / DATA REC the ALL pad = everything back to default on ALL tracks (SHIFT = ALL RANDOM) */
+      if(hasSaved()){flash(r,c);restoreSaved(c,ui.act,ui.shift||evoPg,ui.sel);return;}
+      if(evoPg){only=null;DEF_BTN[c][1]();sync();flash(r,c);toast('ALL DEFAULT: ALL TRACKS (UNDO = BACK)',2500);return;}
       onTracks(()=>DEF_BTN[c][1]());flash(r,c);toast(catNow(c),2500);}}
   render();}
 /* MUTATE / DEFAULT pads: the new value of the selected track on the bottom line, ALL in front with SHIFT (Lef 22 nov) */
@@ -3105,27 +3211,27 @@ function turn(k,d){if(stepLockOn(k)){stepLock(k,d);return;}
     ownTurn(s.own,k,d);if(rec)recDiff(k,before,kid,ownVal(o,tracks[ui.sel]));}
   else withCtx(ctxOf(s),()=>{turnOld(s.src[2],d);if(s.all&&sh&&ui.layer==='track')applyAll(s.src[2],s.eng);});   /* a knob without a SHIFT job: SHIFT sets every track (ENGINE: whatever its engine, Lef 13 nov; ENGINE 2: the same engine only) */
   ui.touched=k;touchT=performance.now();render();}
-/* option knobs (Core Principle, Lef 26 nov): a knob whose value shows fewer than 15 different texts (CHORUS, VOICE, NOISE TYPE ..) moves one choice
-   at a time, no speed-up, each choice holds 3-8 clicks (24 / choices); PITCH RANGE (37 values): no speed-up, 2 clicks per value (Lef 26 nov) */
-function optRuns(k){const t=tracks[ui.sel],pk=page().key,[a,i]=encRef(k),v0=a[i],R=[];let last=null;
-  try{for(let v=0;v<128;v++){a[i]=v;const s=String(knobTxt(t,k,v,pk));if(s!==last){R.push([v,v]);last=s;}else R[R.length-1][1]=v;}}finally{a[i]=v0;}return R;}
-function optStep(k,d){const pr=page().key==='pitch'&&k===2&&!ui.shift;let R;
-  if(pr){const c=ui.optC,now=performance.now(),eng=tracks[ui.sel].eng;   /* LIST.N: the 9 choices are worked out once per touch, not by 128 texts on every click (slow on the Move) */
-    if(!c||c.sel!==ui.sel||c.eng!==eng||now-c.t>1500)ui.optC={sel:ui.sel,eng,t:now,R:optRuns(k)};ui.optC.t=now;R=ui.optC.R;}
-  else R=optRuns(k);
-  const N=R.length;if(!pr&&(N<2||N>=15))return;
-  const W=pr?2:tracks[ui.sel].eng===THUMP&&!ui.shift&&encLabels()[k]==='ALGO'?5:Math.max(3,Math.min(8,Math.round(24/N))),id=page().key+k+ui.shift+ui.sel;if(ui.optId!==id){ui.optId=id;ui.optAcc=0;}
-  ui.optAcc+=dkc(d);const q=Math.trunc(ui.optAcc/W);if(!q)return null;ui.optAcc-=q*W;
-  const v=encGet(k),c=Math.max(0,R.findIndex(r=>v>=r[0]&&v<=r[1])),n=Math.max(0,Math.min(N-1,c+q)),T=R[n];
-  return(n===0?T[0]:n===N-1?T[1]:Math.round((T[0]+T[1])/2))-v;}
+/* source knobs (no own entry in OWN): KNOB_CAT decides. Returns the raw step for a choice knob (null = not there yet), or for a range / two-sided knob its step with speed-up and holds;
+   undefined = leave the turn as it is (count knobs, unknown) */
+function srcStep(k,d){if(ui.layer==='param'||ui.layer==='glob'&&k===0&&!ui.slkIn&&!ui.shift)return undefined;   /* MAIN SCALE has its own 3 clicks below */
+  if(ui.layer==='track'&&!ui.shift&&smE(tracks[ui.sel])){const sp=kSpec(k);if(sp&&sp.src&&sp.src[0]==='track'&&sp.src[1]===0&&sp.src[2]===0)return undefined;}   /* SAMPLE PITCH: its semitone stops below */
+const id=srcKey(k),cat=catOf(id);
+  if(cat==='rng'||cat==='bi'){const v0=encGet(k);return rangeStep(v0,d,cat,id)-v0||null;}
+  if(!isChoice(cat))return undefined;
+  const t=tracks[ui.sel],now=performance.now(),key=id+'/'+ui.sel+'/'+t.eng+'/'+ui.shift;let C=ui.optC;   /* the choices are worked out once per touch, not on every click (slow on the Move) */
+  if(!C||C.key!==key||now-C.t>1500){const[a,i]=encRef(k),v0=a[i];let R;try{R=textRuns(v=>{a[i]=v;return srcCell(k).txt;});if(R.length<2){const pk=page().key;R=textRuns(v=>knobTxt(t,k,v,pk));}}finally{a[i]=v0;}C=ui.optC={key,R,acc:0};}
+  C.t=now;const R=C.R,N=R.length;if(N<2)return undefined;
+  const W=knobClicks(id,N);if(!ui.slkIn)d=dkc(d);C.acc=accAdd(C.acc,d);const q=Math.trunc(C.acc/W);if(ui.slkIn)C.acc=0;if(!q)return null;C.acc-=q*W;
+  const v=encGet(k);return runVal(R,Math.max(0,Math.min(N-1,runAt(R,v)+q)))-v||null;}
 function turnOld(k,d){ui.toast=null;
   if(ui.delHeld&&typeof k==='number'){ui.delUsed=true;const s=cpage().src?{src:[ui.layer,ui.enc[ui.layer],k]}:kSpec(k);if(!s)return;
     if(s.own){const kid=ownKid(s.own);if(ui.delKid!==kid){ui.delKid=kid;ownClear(s.own);}return;}   /* own knobs too (Lef 22 nov) */
     withCtx(ctxOf(s),()=>{const kk=s.src[2];if(ui.delKid!==recKid(kk)){ui.delKid=recKid(kk);recClearKnob(kk);}});return;}
   const rec=ui.rec&&ui.playing&&typeof k==='number'&&!NOREC.has(recKid(k)),before=rec?probe():null;
-  if(k===0&&ui.layer==='glob'&&!ui.slkIn&&!ui.shift){const n=SCALES.length+1;ui.gAcc=(ui.gAcc||0)+dkc(d);const q=Math.trunc(ui.gAcc/SCL_W);   /* MAIN SCALE: OFF + 40 choices, 3 clicks each (Lef 9 dec) */
+  if(k===0&&ui.layer==='glob'&&!ui.slkIn&&!ui.shift){const n=SCALES.length+1;ui.gAcc=accAdd(ui.gAcc,dkc(d));const q=Math.trunc(ui.gAcc/SCL_W);   /* MAIN SCALE: OFF + 40 choices, 3 clicks each (Lef 9 dec) */
     if(!q){ui.touched=k;touchT=performance.now();render();return;}ui.gAcc-=q*SCL_W;d=toV(Math.max(0,Math.min(n-1,fromV(glob[0],n)+q)),n)-glob[0];if(!d){ui.touched=k;touchT=performance.now();render();return;}}
-  if(typeof k==='number'&&ui.layer==='track'){const q=optStep(k,d);if(q===null){ui.touched=k;touchT=performance.now();render();return;}if(q!==undefined)d=q;
+  if(typeof k==='number'){const q=srcStep(k,d);if(q===null){ui.touched=k;touchT=performance.now();render();return;}if(q!==undefined)d=q;}
+  if(typeof k==='number'&&ui.layer==='track'){
     {const sp=kSpec(k),t=tracks[ui.sel];if(sp&&sp.src&&sp.src[0]==='track'&&sp.src[1]===0&&sp.src[2]===0&&!ui.shift&&!ui.slkIn&&smE(t)){const v0=encGet(k);d=semiV(semiStep(semiOf(v0,24),d,24),24)-v0;if(!d){ui.touched=k;touchT=performance.now();render();return;}}}}   /* SAMPLE PITCH: semitones with stops (Lef 4 dec) */   /* option knobs: no speed-up, each choice holds (Core Principle, Lef 26 nov) */
   if(k==='jog'&&ui.capHeld&&!ui.menu)capOpen();
   if(k==='jog'&&ui.menu){menuMove(Math.sign(d));return;}
