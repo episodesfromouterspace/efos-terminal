@@ -65,7 +65,13 @@ def main():
     for f in os.listdir(os.path.join(D, 'web')):   # the mirror page and its keep-awake video, served by Schwung at module-assets/efos/
         shutil.copy(os.path.join(D, 'web', f), OUT)
     dsp_so(os.path.join(OUT, 'dsp.so'))
+    # every knob has a category and turns the way KNOB_CAT says (Core Principle, Lef 1 jan 2027): no package otherwise
     tgz = os.path.join(D, 'dist', 'efos-module.tar.gz')
+    if os.path.exists(tgz):
+        os.remove(tgz)
+    if subprocess.run(['node', os.path.join(D, 'test', 'knobs.mjs'), os.path.join(D, 'dist', 'knobtest'), os.path.join(OUT, 'ui.js')]).returncode:
+        sys.exit('build: knob test failed')
+    shutil.rmtree(os.path.join(D, 'dist', 'knobtest'), ignore_errors=True)
     with tarfile.open(tgz, 'w:gz') as t:
         t.add(OUT, arcname='efos')
     print('built', tgz, os.path.getsize(tgz), 'bytes')
