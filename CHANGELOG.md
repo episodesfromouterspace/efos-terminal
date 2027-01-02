@@ -2,6 +2,10 @@
 
 All notable changes to EFOS Terminal are listed here, newest first. The latest build is always in [`latest/`](latest/).
 
+## 1.0.65
+
+New layout of the PERF pages. PERFORM: PROB, COMP, CHAOS, FILTER, DELAY, WASH, DEC.VAR, DEC.ALL. PERFORM 2: EVO.ON, EVO.AM, EVO.IN, DATA, MODE, SPEED, DENS, GEN. New page KEY: SCL.M, ROOT.M, SWING. DEC.VAR is on knob 7 and DEC.ALL on knob 8 on EVOLVE and DATA REC too.
+
 ## 1.0.64
 
 EVOLVE no longer changes PROB, not per track and not the main PROB. The PROB values of GEN are set by ALL RANDOM only.

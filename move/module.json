@@ -2,7 +2,7 @@
   "id": "efos",
   "name": "EFOS Terminal",
   "abbrev": "EFOS",
-  "version": "1.0.64",
+  "version": "1.0.65",
   "description": "EFOS Terminal: 8-track percussion synth with its own sequencer, sends and performance pages",
   "author": "screechpowers",
   "ui": "ui.js",

@@ -621,7 +621,7 @@ midi(0x90, 3, 0); ticks(3);
   E.goPage(E.CATS.findIndex(c => c.name === 'PITCH'), 1); E.render(); E.ui.ownAcc = 0; const was = E.OWN.SCALE.idx(T);
   for (let i = 0; i < 2; i++) E.turn(0, 1); const i2 = E.OWN.SCALE.idx(T); E.turn(0, 1); const i3 = E.OWN.SCALE.idx(T); for (let i = 0; i < 12; i++) E.turn(0, 1); const i4 = E.OWN.SCALE.idx(T);
   ok(i2 === was && i3 === was + 1 && i4 === was + 5, 'SCALE: 3 clicks per scale, no speed-up: ' + [was, i2, i3, i4]);
-  { E.goPage(E.CATS.findIndex(c => c.name === 'PERF'), 1); E.render(); E.ui.ownAcc = 0; E.ui.gAcc = 0; const g0 = Math.floor(E.glob[0] / 128 * 41); for (let i = 0; i < 2; i++) E.turn(1, 1); const g2 = Math.floor(E.glob[0] / 128 * 41); E.turn(1, 1); const g3 = Math.floor(E.glob[0] / 128 * 41); for (let i = 0; i < 12; i++) E.turn(1, 1); const g4 = Math.floor(E.glob[0] / 128 * 41);
+  { E.goPage(E.CATS.findIndex(c => c.name === 'PERF'), 5); E.render(); E.ui.ownAcc = 0; E.ui.gAcc = 0; const g0 = Math.floor(E.glob[0] / 128 * 41); for (let i = 0; i < 2; i++) E.turn(0, 1); const g2 = Math.floor(E.glob[0] / 128 * 41); E.turn(0, 1); const g3 = Math.floor(E.glob[0] / 128 * 41); for (let i = 0; i < 12; i++) E.turn(0, 1); const g4 = Math.floor(E.glob[0] / 128 * 41);
     ok(g2 === g0 && g3 === g0 + 1 && g4 === g0 + 5, 'MAIN SCALE: 3 clicks per scale: ' + [g0, g2, g3, g4]); } }
 { /* ROM player (Lef 9 dec): an .sfz in the sample list loads its region, loop and transpose */
   const D = LIB + '/ROMtest/jv'; wav(D + '/AHH1 Samples/AHH2.wav', 44100, 1, 16, 2, t => Math.sin(2 * Math.PI * 220 * t) * 0.5);
@@ -801,7 +801,11 @@ midi(0x90, 3, 0); ticks(3);
 { /* EVOLVE on PERFORM 2 (Lef 15 dec) */
   E.ui.sel = 0; E.ui.menu = false; E.ui.shift = false; E.goPage(3, 1); E.render();
   const labs = E.knobInfos().map(k => k.lab).join(' ');
-  ok(/^\S+ SCL\.M ROOT\.M /.test(labs), 'PERFORM 2 knobs (1.0.20): ' + labs);
+  ok(labs === 'EVOLVE EVO.AM EVO.IN DATA MODE SPEED DENS GEN', 'PERFORM 2 knobs (1.0.65): ' + labs);
+  const at = pg => { E.goPage(3, pg); E.render(); return E.knobInfos().map(k => k.lab).join(' '); };
+  ok(at(0) === 'PROB COMP CHAOS FILTER DELAY WASH DEC.VAR DEC.ALL', 'PERFORM knobs (1.0.65): ' + at(0));
+  ok(/DEC\.VAR DEC\.ALL$/.test(at(2)) && /DEC\.VAR DEC\.ALL$/.test(at(4)), 'DEC.VAR, DEC.ALL on 7, 8 on EVOLVE and DATA REC: ' + at(2) + ' / ' + at(4));
+  ok(/^MAIN\.S MAIN\.R ----|^SCL\.M ROOT\.M /.test(at(5)) && /SWING$/.test(at(5)) && E.cpage().name === 'KEY', 'KEY page: ' + at(5));
   const snap = () => JSON.stringify(E.tracks.map(t => [t.v.macros, t.v.fx, t.v.pat, t.len, t.gen]));
   E.ui.evoOn = 1; E.glob[10] = 127; E.glob[11] = 60; E.glob[12] = E.toV(9, 16);   /* AMOUNT 100 %, INTENS about 50 %, EVERY 8 bars */
   const a = snap(); E.evoTick(0); const b = snap(); E.evoTick(64); const c = snap(); E.evoTick(127); const d = snap(); E.evoTick(128);
@@ -935,7 +939,7 @@ midi(0x90, 3, 0); ticks(3);
   ok(E.tracks.every(u => u.v.macros[7] !== 5), 'EVOLVE page: ALL pad resets all tracks, not only the selected one: ' + E.tracks.map(u => u.v.macros[7]).join()); E.goPage(3, 0); }
 { /* EVOLVE, DATA, DATA REC: the pads below the track row are empty (1.0.18) */
   E.ui.menu = false; E.ui.shift = false; const res = [];
-  for (const [n, pg] of [['EVOLVE', 2], ['DATA', 3], ['DATA REC', 4], ['COMP', 5], ['PERFORM', 0]]) { E.goPage(3, pg); E.render();
+  for (const [n, pg] of [['EVOLVE', 2], ['DATA', 3], ['DATA REC', 4], ['COMP', 6], ['PERFORM', 0]]) { E.goPage(3, pg); E.render();
     let lit = 0, keep = 0; for (let r = 1; r < 4; r++) for (let c = 0; c < 8; c++) if (E.pads[r][c].style.background && E.pads[r][c].style.background !== 'var(--raised)') { if (c === 7 && r >= 2) keep++; else lit++; } res.push(n + ':' + lit + ':' + keep + ':' + E.padsOff(1, 3)); }
   ok(res.slice(0, 3).every(x => /:0:2:true$/.test(x)) && /COMP:0:0:true/.test(res[3]) && /PERFORM:[1-9]/.test(res[4]), 'EVOLVE / DATA / DATA REC: only ENGINES and ALL pads lit, COMP none, PERFORM all: ' + res.join(' ')); }
 { /* TAP TEMPO: taps 500 ms apart give 120 BPM (1.0.28) */
