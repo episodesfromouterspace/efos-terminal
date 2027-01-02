@@ -992,5 +992,17 @@ midi(0x90, 3, 0); ticks(3);
   const C = ['/8', '/4', '/3', '/2', '1'];
   for (const dir of [-1, 1]) for (let k = 0, x0 = (n = 0); k < (dir < 0 ? 23 : 25); k++) { E.turn(2, dir); n++; const x = E.knobInfos()[2].txt; if (x !== C[Math.floor(E.tracks[0].v.pat[7] / 128 * 8)]) bad++; if (x !== last) { seen.push(x); gaps.push(n); n = 0; last = x; } }
   ok(bad === 0 && seen.join() === '/2,/3,/4,/8,/4,/3,/2,1', 'DATA SPEED: screen = real clock: ' + seen.join() + ' ' + bad); ok(gaps.every(g => g === 5), 'DATA SPEED: 5 clicks per value, also the first step back: ' + gaps.join()); E.dataOnOff(false); }
+{ /* 1.0.61: ALL RANDOM: PROB spread per track, no DATA algo, no short repeat; EVOLVE brings the PROB with new triggers */
+  E.ui.menu = false; E.ui.shift = false; E.ui.playing = false; E.ui.dataOn = 0; E.ui.evoOn = 0; E.initAll(); E.tracks.forEach(u => u.tlock = false);
+  let bad = 0, dat = 0; const seen = new Set(), second = new Set();
+  for (let k = 0; k < 300; k++) { E.allRandom(); const p = E.tracks.map(u => u.v.pat[3]); const hi = p.filter(x => x >= 102).length, mid = p.filter(x => x >= 45 && x <= 76).length, lo = p.filter(x => x >= 13 && x <= 38).length;
+    if (p[0] < 102 || hi !== 2 || mid !== 3 || lo !== 3) bad++; second.add(p.findIndex((x, i) => i && x >= 102)); dat += E.tracks.filter(u => u.gen === 20).length;
+    seen.add(JSON.stringify(E.tracks.map(u => [u.gen, u.len, u.steps.slice(0, u.len), u.v.pat[3], u.v.pat[7]]))); }
+  ok(bad === 0 && second.size === 7, 'ALL RANDOM PROB: T1 + 1 other 80-100 %, 3 at 35-60, 3 at 10-30: ' + bad + ' ' + second.size);
+  ok(dat === 0, 'ALL RANDOM never picks ALGO DATA: ' + dat); ok(seen.size === 300, 'ALL RANDOM: 300 different results out of 300: ' + seen.size);
+  E.tracks[4].tlock = true; E.tracks[4].v.pat[3] = 99; E.allRandom(); ok(E.tracks[4].v.pat[3] === 99, 'a locked track keeps its PROB'); E.tracks[4].tlock = false;
+  const run = inten => { E.initAll(); E.glob[10] = 127; E.glob[11] = inten; E.glob[12] = E.toV(1, 16); E.glob[13] = 0; E.ui.evoOn = 1; for (let g = 0; g < 16 * 40; g++) E.evoTick(g); E.ui.evoOn = 0; return E.tracks.map(u => u.v.pat[3]); };
+  const hiP = run(127), loP = run(60);
+  ok(hiP.some(x => x < 102), 'EVOLVE with EVO.IN above 50 % brings a new PROB: ' + hiP.join()); ok(loP.every(x => x === 127), 'EVOLVE with EVO.IN below 50 % leaves PROB: ' + loP.join()); }
 console.log(fails ? fails + ' FAILED' : 'all ok');
 process.exit(fails ? 1 : 0);

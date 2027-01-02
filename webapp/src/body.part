@@ -1241,7 +1241,7 @@ const DN={'ENV.P':'P.ENV','DEC.P':'P.DEC','ATK.F':'F.ATK','AMT.F':'F.AMT','TIME.
   'LFO.S':'SPEED','LFO.D':'DEST','PHASE.1':'LFO1.P','PHASE.2':'LFO2.P','PHASE.3':'LFO3.P','PHASE.4':'LFO4.P','LEN.R':'ROLL.L','DENS.R':'ROLL.D','SCL.M':'MAIN.S','ROOT.M':'MAIN.R'};
 const dn=(l,t=tracks[ui.sel])=>l==='ENV.F'?(t&&(t.eng===ACID||t.eng===TANK)?'F.ENV':'F.DEC'):DN[l]||l;   /* ENV.F: ACID, TANK the envelope amount, the synths its decay */
 const rnd2=(l,t)=>dn(rn(l,t),t);   /* v106 label > the name on the screen */
-let seed=(Date.now()&0x7fffffff)||1234567; /* a different start every time */const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;};
+let seed=(Date.now()&0x7fffffff)||1234567; /* a different start every time */const rnd=()=>{seed=(Math.imul(seed,1103515245)+12345)&0x7fffffff;   /* Math.imul: a plain * loses the low bits and the sequence repeated after 10466 numbers (1.0.61) */return seed/0x7fffffff;};
 /* the euclidean generator runs in the C core; the JS line is the same formula, used only until the core has loaded */
 function euclid(k,n,rot){
   const a=[];for(let i=0;i<n;i++)a.push(((i+rot)*k)%n<k);return a;}
@@ -1407,8 +1407,12 @@ async function restoreSaved(c,i,sh,sel){const st=await preGet(i).catch(()=>null)
 function mutRhythm(){each(t=>{t.dens=rint(1,6);t.v.pat[4]=Math.round(t.dens/7*127);if(t.gen===0)t.rot=rint(0,Math.max(0,t.len-1));if(t.gen===4)t.grv=rint(0,GROOVES.length-1);if(t.gen===6)t.roln=rint(2,6);t.steps=gen(t);});}
 const MUT_LENS=[4,8,12,16,24,32,48,64,96,128];   /* musical lengths only (Lef 13 nov) */
 function mutLength(){each(t=>{setLen(t,MUT_LENS[rint(0,MUT_LENS.length-1)]);t.v.pat[6]=lenV(t.len);});ui.stepPage=0;}
-const FX_RARE=[ECHOFX,BBDFX,FRKFX,SPRING,GRAIN,NEBFX];   /* 1.0.58 (Lef 31 dec): ALL RANDOM now and then picks a delay (ECHO BBD FREAK), a reverb or a granular effect */
-function mutFx(rare){const types=[0,1,2,3,4,5,SPRING];each(t=>{for(let r=0;r<2;r++){const c=rare&&rnd()<.25?FX_RARE[rint(0,FX_RARE.length-1)]:types[rint(0,types.length-1)];t.slot[r]=c;FX_RANGE[c].forEach(([lo,hi],j)=>t.v.fx[r*4+j]=rint(lo,hi));t.v.gx[r*2]=64;t.v.gx[r*2+1]=0;t.v.gx[4+r*2]=0;t.v.gx[5+r*2]=0;t.v.eq[r]=c===2?0:64;}});}
+const FX_RARE=[ECHOFX,BBDFX,FRKFX,SPRING,GRAIN,NEBFX];   /* 1.0.58 (Lef 31 dec): ALL RANDOM now and then picks a delay (ECHO BBD FREAK), a reverb or a granular effect; 1.0.61: 1 slot in 10 */
+function mutFx(rare){const types=[0,1,2,3,4,5,SPRING];each(t=>{for(let r=0;r<2;r++){const c=rare&&rnd()<.1?FX_RARE[rint(0,FX_RARE.length-1)]:types[rint(0,types.length-1)];t.slot[r]=c;FX_RANGE[c].forEach(([lo,hi],j)=>t.v.fx[r*4+j]=rint(lo,hi));t.v.gx[r*2]=64;t.v.gx[r*2+1]=0;t.v.gx[4+r*2]=0;t.v.gx[5+r*2]=0;t.v.eq[r]=c===2?0:64;}});}
+/* PROB of ALL RANDOM (1.0.61, Lef 2 jan): not every track on all the time. T1 and one other track 80-100 %, three 35-60 %, three 10-30 %, dealt anew each time.
+   A locked track keeps its PROB. The PROB pad on PERFORM stays 10-100 %. */
+function spreadChance(){const o=[1,2,3,4,5,6,7];for(let i=o.length-1;i>0;i--){const j=rint(0,i),x=o[i];o[i]=o[j];o[j]=x;}
+  [0,...o].forEach((i,k)=>{const t=tracks[i];if(!t.tlock)t.v.pat[3]=k<2?rint(102,127):k<5?rint(45,76):rint(13,38);});}
 /* ALL RANDOM (Lef 24 nov): SHIFT + PERFORM row 4 pad 8, every track, everything new; lengths only 4 8 16 32 64.
    The one place where random also moves ATTACK, DECAY, CURVE, LEVEL, PAN and PITCH (Lef: "helemaal crazy"); the engines stay */
 /* ENGINES pad (Lef 17 dec): PERFORM 1 and 2, row 3 pad 8. SHIFT: every track a different engine, T1-4 from DRUMS, T5-8 from BASS, SYNTH, TEXTURE and FX (TANK, NEBULA);
@@ -1421,11 +1425,11 @@ function engPad(rand){const pool=i=>dtPool()&&rand?dtPoolE():(i<4?ENG_GRP.slice(
     sync();render();toast(rand?'NEW ENGINES: ALL TRACKS (UNDO = BACK)':'INIT ENGINES: ALL TRACKS (UNDO = BACK)',2500);};
   if(!ui.playing){f();return;}ui.pendEng={f};toast('NEXT BAR: '+(rand?'NEW ENGINES':'INIT ENGINES'),2500);}
 function allRandom(){only=null;const clk=tracks.map(t=>t.v.pat[7]);
-  tracks.forEach(t=>{if(t.tlock)return;setLen(t,pick([4,8,16,32,64,128]));t.gen=pick(ALGOS.filter(g=>g!==8));});ui.stepPage=0;
-  mutRhythm();rndMelody();rndSound();rndPitch();mutFx(true);mutChance();mutChaos();
+  tracks.forEach(t=>{if(t.tlock)return;setLen(t,pick([4,8,16,32,64,128]));t.gen=pick(ALGOS.filter(g=>g!==8&&g!==20));});ui.stepPage=0;
+  mutRhythm();rndMelody();rndSound();rndPitch();mutFx(true);spreadChance();mutChaos();
   tracks.forEach(t=>{if(t.tlock)return;t.v.att=[rint(0,70)];t.v.crv=[rint(0,127)];   /* DECAY stays (DEC.ALL / DEC.VAR knobs, Lef 24 dec) */
-    const r=rnd();t.v.pat[7]=toV(r<.6?4:r<.8?3:r<.9?2:1,8);});
-  if(ui.dataOn)tracks.forEach((t,i)=>{if(!t.tlock)t.v.pat[7]=clk[i];});}   /* DATA on: SPEED stays (Lef 1 jan) */   /* the CLOCK may change too, but never faster than 1: mostly 1, else /2, /3, /4 (Lef 24 dec) */
+    const r=rnd();t.v.pat[7]=toV(r<.85?4:r<.925?3:r<.9625?2:1,8);});
+  if(ui.dataOn)tracks.forEach((t,i)=>{if(!t.tlock)t.v.pat[7]=clk[i];});}   /* DATA on: SPEED stays (Lef 1 jan) */   /* the CLOCK may change too, but never faster than 1: 85 % 1, else /2, /3, /4 (1.0.61; Lef 24 dec) */
 /* EVOLVE (Lef 15 dec): the ALL RANDOM draw, but slowly. Every EVO.BR bars a new ALL RANDOM is drawn as a target and the sound glides there over those bars.
    EVO.IN: the sound always, FX from 25 %, triggers from 50 %, pitch from 75 % (as a chance per track that grows to 100 %); EVO.AM: the share of the values that take part.
    Triggers and pitch jump on the bar the round starts; the rest glides. A knob you turn yourself is left alone for the rest of the round. Master FX and COMP are not touched. */
@@ -1519,7 +1523,7 @@ function evoStart(g,nb){evoEngines(g,(glob[11]||0)/127);const c0=tracks.map(t=>J
   B.forEach((b,i)=>{if(b.sm&&A[i].sm)b.sm[0]=A[i].sm[0];if(b.macros&&A[i].macros)b.macros[1]=A[i].macros[1];if(b.vd&&A[i].vd)b.vd[0]=A[i].vd[0];});   /* DECAY and DEC.VAR (the DEC.ALL / DEC.VAR knobs) are never moved by EVOLVE (Lef 24 dec) */   /* the SAMPLE source (MIC, RADIO, FILE, BUFFER) stays: every change reloads a source and costs CPU (Lef 23 dec) */
   const pTrig=ramp(.5,1),pPit=ramp(.75,1),pk=[];
   tracks.forEach((t,i)=>{const b=c1[i];
-    if(rnd()<pTrig){EVO_TRIG.forEach(k=>{if(k in b)t[k]=evoCl(b[k]);});const p=evoCl(b.v.pat);p[3]=t.v.pat[3];p[7]=t.v.pat[7];t.v.pat=p;}   /* EVOLVE leaves PROB (3) and CLOCK (7) alone: DATA SPEED, DATA REC RATE (Lef 1 jan) */
+    if(rnd()<pTrig){EVO_TRIG.forEach(k=>{if(k in b)t[k]=evoCl(b[k]);});const p=evoCl(b.v.pat);p[7]=t.v.pat[7];t.v.pat=p;}   /* new triggers bring their PROB (1.0.61, Lef 2 jan); CLOCK (7) stays: DATA SPEED, DATA REC RATE (Lef 1 jan) */
     const take=rnd()<pPit;pk[i]=take;if(take){EVO_PIT.forEach(k=>{if(k in b)t[k]=evoCl(b[k]);});t.v.pitch=evoCl(b.v.pitch);}
     else PITCH_M(t).forEach(j=>{B[i].macros[j]=A[i].macros[j];});});
   ev={nb,g0:nb<16?g-g%nb:g-g%16,A,B,S:.35+.65*I,F:I<.25?0:ramp(.25,.75),am:(glob[10]||0)/127,seed:String(g)+':',W:new Map(),skip:new Set()};}

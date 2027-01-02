@@ -2,6 +2,10 @@
 
 All notable changes to EFOS Terminal are listed here, newest first. The latest build is always in [`latest/`](latest/).
 
+## 1.0.61
+
+ALL RANDOM gives more varied rhythms. The random generator no longer repeats itself after a short while. PROB is spread over the tracks: T1 and one other track at 80 to 100 %, three at 35 to 60 %, three at 10 to 30 %. The ALGO DATA is no longer picked. The CLOCK is 1 in 85 % of cases, else slower. The special delay, reverb and granular effects come up 1 time in 10 instead of 1 in 4. EVOLVE gives a track a new PROB when it gives it new triggers (EVO.IN above 50 %).
+
 ## 1.0.60
 
 DATA off now gives every track back as it was when DATA went on (engine, sound, pitch, pattern, CLOCK, VAR.V, stutter), on the next bar line. Changes made while DATA was on are dropped (UNDO brings them back). A locked track is left alone, and so is the whole set after loading a preset. DATA SPEED shows the speed the tracks really have (it showed X4 for 1). Turning a knob the other way starts counting from zero.
