@@ -2,7 +2,7 @@
 
 A generative drum, bass and synth instrument for the Ableton Move, as a module for [Schwung](https://github.com/charlesvestal/schwung). Eight tracks write their own rhythms, melodies and sounds; you steer, mutate, record and perform them. EFOS Terminal takes over the whole Move (screen, pads, knobs and buttons).
 
-**Version 1.0.61** (2 January 2027).
+**Version 1.0.62** (2 January 2027).
 
 ## Highlights
 
@@ -18,15 +18,15 @@ A generative drum, bass and synth instrument for the Ableton Move, as a module f
 
 1. Install Schwung on your Move.
 2. Open the Schwung Manager in a browser on the same network: <http://move.local:7700>.
-3. **Install Custom Module > From Tarball** and pick `efos-module-1.0.61.tar.gz` from the [`latest/`](latest/) folder.
+3. **Install Custom Module > From Tarball** and pick `efos-module-1.0.62.tar.gz` from the [`latest/`](latest/) folder.
 4. Start **EFOS Terminal** from Schwung's overtake modules.
 
 Installing a newer tarball later updates EFOS; your presets and settings stay.
 
 ## Documents
 
-- [`latest/EFOS-Terminal-Quickstart-1.0.61.pdf`](latest/EFOS-Terminal-Quickstart-1.0.61.pdf): two pages, enough to start playing.
-- [`latest/EFOS-Terminal-Manual-1.0.61.pdf`](latest/EFOS-Terminal-Manual-1.0.61.pdf): the full manual.
+- [`latest/EFOS-Terminal-Quickstart-1.0.62.pdf`](latest/EFOS-Terminal-Quickstart-1.0.62.pdf): two pages, enough to start playing.
+- [`latest/EFOS-Terminal-Manual-1.0.62.pdf`](latest/EFOS-Terminal-Manual-1.0.62.pdf): the full manual.
 - [`latest/EFOS-Terminal-Arsenal-1.0.2.pdf`](latest/EFOS-Terminal-Arsenal-1.0.2.pdf) and [`latest/EFOS-Terminal-All-Engines-1.0.2.pdf`](latest/EFOS-Terminal-All-Engines-1.0.2.pdf): showcase sheets.
 
 ## Audio files

@@ -2,6 +2,10 @@
 
 All notable changes to EFOS Terminal are listed here, newest first. The latest build is always in [`latest/`](latest/).
 
+## 1.0.62
+
+R.MODE is now GEN, on PERFORM 2 knob 8, with three values. ALL RANDOM sets: ABSTR (default) main PROB 5 to 30 %, track PROB 15 to 75 %, WASH 90 to 110; RHYTHM main PROB 75 %, two tracks at 60 to 75 %, three at 35 to 55 %, three at 10 to 30 %, WASH 5; LEGACY the old random generator (it repeats itself), main PROB 50 %, track PROB 15 to 75 %, WASH 5. In all three: 9 of 10 tracks get CURVE up to 32 and NOISE up to 32 % (on SOPHIE: METAL), DRIVE gets FOLD 0 against long noise sweeps, and DATA stays on with its ALGOs. EVOLVE never changes CHAOS; in ABSTR it also moves WASH (70 to 115) and the main PROB (5 to 30 %).
+
 ## 1.0.61
 
 New knob R.MODE (PERFORM 2, knob 4) for ALL RANDOM, EVOLVE and DATA. ABSTRACT (default) draws as before. RHYTHM spreads PROB over the tracks (T1 and one other track at 80 to 100 %, three at 35 to 60 %, three at 10 to 30 %), keeps the CLOCK at 1 in 85 % of cases, sets CHAOS to 0, never picks the ALGO DATA and picks the special delay, reverb and granular effects 1 time in 10. With RHYTHM, EVOLVE also gives a track a new PROB when it gives it new triggers (EVO.IN above 50 %). In both modes the random generator no longer repeats itself after a short while.
