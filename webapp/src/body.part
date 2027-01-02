@@ -396,7 +396,7 @@ const SCL_GRP=[['BASIC',['CHROM','FREE']],['CONVENTIONAL',['MAJOR','MINOR','DORI
 {const old=SCALES.slice();SCALES.length=0;SCL_GRP.forEach(g=>g[1].forEach(n=>{const x=old.find(y=>y[0]===n);x.push(g[0]);SCALES.push(x);}));}
 const scIx=n=>SCALES.findIndex(x=>x[0]===n),SCL_W=3;   /* 40 choices: 3 clicks each, no speed-up (Core Principle, Lef 9 dec) */
 /* GLOBAL page (PERF layer, page 2): knob 1 SCALE = OFF (each track its own scale) or one scale for all tracks, knob 2 its ROOT */
-const glob=[0,0,21,64,41,25,19,127,38,0,64,64,60,0,0,0,72,64,0,44,89,21,120,48,48,15,72],GLOB_START=glob.slice(); /* SCALE ROOT, compressor TYPE THRESH RATIO ATK SAT MIX, [8] = REL, [9] = MAKE-UP (0 = AUTO), [10..12] = EVOLVE AMOUNT, INTENS, EVERY, [13] EVO.EN, [14] EVO.EN LINK, [15..20] DATA: MODE SPEED DYN (CLICK unused) STUT.L STUT.E, [21..26] DATA REC: SRC TRACK REC.N REST SLICES RATE */
+const glob=[0,0,21,64,41,25,19,127,38,0,64,64,60,0,0,0,72,64,0,44,89,21,120,48,48,15,72,0],GLOB_START=glob.slice(); /* SCALE ROOT, compressor TYPE THRESH RATIO ATK SAT MIX, [8] = REL, [9] = MAKE-UP (0 = AUTO), [10..12] = EVOLVE AMOUNT, INTENS, EVERY, [13] EVO.EN, [14] EVO.EN LINK, [15..20] DATA: MODE SPEED DYN (CLICK unused) STUT.L STUT.E, [21..26] DATA REC: SRC TRACK REC.N REST SLICES RATE, [27] R.MODE (ABSTRACT / RHYTHM) */
 const gScale=()=>Math.max(0,fromV(glob[0],SCALES.length+1)-1),mainOn=()=>fromV(glob[0],SCALES.length+1)>0;   /* MAIN SCALE OFF: each track plays its own SCALE / ROOT (Lef 15 nov) */
 const KEY0=()=>[toV(gScale(),SCALES.length),glob[1]];  /* a track's own SCALE / ROOT starts at the MAIN key; tracks with RANGE 0 are free */
 const NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
@@ -602,7 +602,7 @@ const CATS=[
     {name:'CHANNEL',base:['track',0],knobs:[{own:'EQ.L'},{own:'EQ.M'},{own:'EQ.F'},{own:'EQ.H'},null,{own:'MONO.B',sh:{own:'MONO.F'}},{own:'SAT',sh:{own:'TYPE.S'}},{own:'COMP'}]}]},   /* CHANNEL STRIP per track, the same for every engine (Lef 17 nov) */
   {name:'PERF',pages:[
     {name:'PERFORM',base:['perf',0],knobs:[kF(1,{shift:0}),kF(1,{shift:1}),kF(0,{all:1}),kF(2),kF(4),kF(6),kF(5),{own:'C.MKUP'}]},   /* knob 8 = master MAKE-UP, with COMP on 7 (Lef 19 nov) */
-    {name:'PERFORM 2',base:['perf',0],knobs:[kF(3,{shift:0}),kG(0,{shift:0,lab:'SCL.M'}),kG(1,{shift:0,lab:'ROOT.M'}),null,null,null,null,null]},   /* 1.0.20: SWING and the main SCALE / ROOT only; the EVO knobs live on EVOLVE */   /* MAIN SCALE / ROOT: over every track, far left = OFF (Lef 15 nov) */
+    {name:'PERFORM 2',base:['perf',0],knobs:[kF(3,{shift:0}),kG(0,{shift:0,lab:'SCL.M'}),kG(1,{shift:0,lab:'ROOT.M'}),{own:'R.MODE'},null,null,null,null]},   /* 1.0.20: SWING and the main SCALE / ROOT only; the EVO knobs live on EVOLVE */   /* MAIN SCALE / ROOT: over every track, far left = OFF (Lef 15 nov) */
     {name:'EVOLVE',base:['perf',0],knobs:[{own:'EVO.ON'},{own:'EVO.AM'},{own:'EVO.IN'},kF(1,{shift:1}),{own:'EVO.EN',sh:{own:'EVO.LK'}},{own:'EVO.BR'},{own:'DR.DEC'},{own:'DR.VD'}]},   /* 1.0.11: the same values as PERFORM 2, plus engine switching (EVO.EN) */
     {name:'DATA',base:['perf',0],knobs:[{own:'DT.ON'},{own:'DT.MODE'},{own:'DT.SPD'},{own:'DT.DYN'},{own:'DT.CLK'},{own:'DT.STL'},{own:'DT.STE'},{own:'DT.REC'}]},
     {name:'DATA REC',base:['perf',0],knobs:[{own:'DR.SRC'},{own:'DR.TRK'},{own:'DR.N'},{own:'DR.REST'},{own:'DR.SLC'},{own:'DR.RATE'},{own:'DR.DEC'},{own:'DR.VD'}]},
@@ -866,6 +866,7 @@ const OWN={
   'DR.VD':{glob:1,lab:()=>'DEC.VAR',long:'VARIATION DECAY (VAR.D) OF ALL TRACKS AT ONCE: LEFT SHORTER, RIGHT LONGER',get:()=>(tracks[ui.sel].tlock?(tracks.find(x=>!x.tlock)||tracks[ui.sel]):tracks[ui.sel]).v.vd[0],set:(t,v)=>{tracks.forEach(u=>{if(!u.tlock)u.v.vd[0]=v;});},show:(t,v)=>v===64?'0':(v<64?'-':'+')+Math.round(Math.abs(v-64)/(v<64?64:63)*100)+'%',bip:[64,64]},
   'DR.SLC':{glob:1,lab:()=>'SLICES',long:'DATA REC SLICES: THE RECORDING IS CUT INTO THIS MANY EQUAL SLICES',get:()=>glob[25],set:(t,v)=>{glob[25]=v;dataRecApply();},cnt:{to:v=>v+1,from:n=>n-1,mx:128},show:(t,v)=>String(Math.min(128,v+1))},
   'DR.RATE':{glob:1,lab:()=>'RATE',long:'DATA REC PLAY RATE: THE CLOCK OF THE TARGET TRACK (THE RHYTHM THE SLICES PLAY IN)',get:()=>glob[26],set:(t,v)=>glob[26]=v,n:()=>8,idx:()=>fromV(glob[26],8),setIdx:(t,i)=>{glob[26]=toV(i,8);dataRecApply();},show:(t,v)=>cdiv(v)},
+  'R.MODE':{glob:1,lab:()=>'R.MODE',long:'RANDOM MODE FOR ALL RANDOM, EVOLVE AND DATA: ABSTRACT = EVERYTHING FREE. RHYTHM = PROB SPREAD OVER THE TRACKS, CLOCK MOSTLY 1, FEWER HEAVY FX, NO ALGO DATA',get:()=>glob[27],set:(t,v)=>glob[27]=v,n:()=>2,idx:()=>fromV(glob[27],2),setIdx:(t,i)=>glob[27]=toV(i,2),show:(t,v)=>['ABSTRACT','RHYTHM'][fromV(v,2)]},
   'EVO.AM':{glob:1,lab:()=>'EVO.AM',long:'EVOLVE AMOUNT: HOW MUCH OF EVERYTHING MOVES EACH ROUND, 0 TO 100 %',get:()=>glob[10],set:(t,v)=>glob[10]=v,show:(t,v)=>v?pct(v):'OFF'},
   'EVO.IN':{glob:1,lab:()=>'EVO.IN',long:'EVOLVE INTENSITY: LOW = ONLY THE SOUND, THEN FX, TRIGGERS, AT THE TOP ALSO PITCH, AND EVERYTHING FAR',get:()=>glob[11],set:(t,v)=>glob[11]=v,show:(t,v)=>pct(v)},
   'EVO.ON':{glob:1,lab:()=>'EVOLVE',long:'EVOLVE ON / OFF (STARTS OFF, NOT SAVED IN A PRESET: A PRESET ALWAYS LOADS WITH IT AS IT IS NOW)',get:()=>ui.evoOn?127:0,set:(t,v)=>{ui.evoOn=v>=64?1:0;fxEco();},n:()=>2,idx:()=>ui.evoOn?1:0,setIdx:(t,i)=>{ui.evoOn=i?1:0;fxEco();toast('EVOLVE '+(i?'ON':'OFF'),1500);},show:(t,v)=>v>=64?'ON':'OFF'},
@@ -1138,7 +1139,7 @@ const ownCount=(id,d,W)=>{const k=id+'/'+ui.sel;if(ui.ownId!==k){ui.ownId=k;ui.o
 for(const[c,l]of Object.entries({
   sw:['AR.HLD AR.SRC DT.ON DT.REC EVO.LK EVO.ON GB.FRZ K6.AHLD K6.VCA LIST.M M2.AHLD M2.E1S PLOCK.H S1.HOLD SID.CHIP SID.HOLD SM.FIT SM.RUN T.LOCK fx:SYNC',
       'macros:MODE pitch:MODE'].join(' '),
-  ch:['ALGO AR.OCT AR.ON AR.RATE DR.N DR.RATE DR.REST DR.SRC DR.TRK DT.CLK DT.MODE DT.SPD DT.STL EVO.BR GB.HEADS HN.TYPE J6.HPF J6.WAVE K6.AOCT K6.ARP K6.ENS',
+  ch:['ALGO R.MODE AR.OCT AR.ON AR.RATE DR.N DR.RATE DR.REST DR.SRC DR.TRK DT.CLK DT.MODE DT.SPD DT.STL EVO.BR GB.HEADS HN.TYPE J6.HPF J6.WAVE K6.AOCT K6.ARP K6.ENS',
       'K6.HPF K6.OCT K6.RATE K6.VOICE K6.WAVE KA.VOIC L.TRIG LFO.D LFO.S LFO1.S LFO1.W LFO2.S LFO2.W LFO3.S LFO3.W LFO4.S LFO4.W M2.ARP M2.MGW M2.OCT M2.RATE',
       'M2.V1O M2.V1W M2.V2O M2.V2W NZ.FTYP NZ.TYPE NZ.VAR OTO.CELL OTO.COL OTO.RND OTO.ROW RNDA.S RNDB.S ROOT RPT.T S1.ARP S1.LWV S1.OCT S1.PWS S1.RATE',
       'S1.SUBM SC.SRC SCHOR SID.ARP SID.FM SID.OCT SID.RATE SID.REL SID.SUB SID.SUS SM.ALGO SM.BITS SM.DIR SM.RATE SM.SYNC SM.TIME SN.ALGO TEX.MODE TK.VOICES',
@@ -1407,12 +1408,13 @@ async function restoreSaved(c,i,sh,sel){const st=await preGet(i).catch(()=>null)
 function mutRhythm(){each(t=>{t.dens=rint(1,6);t.v.pat[4]=Math.round(t.dens/7*127);if(t.gen===0)t.rot=rint(0,Math.max(0,t.len-1));if(t.gen===4)t.grv=rint(0,GROOVES.length-1);if(t.gen===6)t.roln=rint(2,6);t.steps=gen(t);});}
 const MUT_LENS=[4,8,12,16,24,32,48,64,96,128];   /* musical lengths only (Lef 13 nov) */
 function mutLength(){each(t=>{setLen(t,MUT_LENS[rint(0,MUT_LENS.length-1)]);t.v.pat[6]=lenV(t.len);});ui.stepPage=0;}
-const FX_RARE=[ECHOFX,BBDFX,FRKFX,SPRING,GRAIN,NEBFX];   /* 1.0.58 (Lef 31 dec): ALL RANDOM now and then picks a delay (ECHO BBD FREAK), a reverb or a granular effect; 1.0.61: 1 slot in 10 */
-function mutFx(rare){const types=[0,1,2,3,4,5,SPRING];each(t=>{for(let r=0;r<2;r++){const c=rare&&rnd()<.1?FX_RARE[rint(0,FX_RARE.length-1)]:types[rint(0,types.length-1)];t.slot[r]=c;FX_RANGE[c].forEach(([lo,hi],j)=>t.v.fx[r*4+j]=rint(lo,hi));t.v.gx[r*2]=64;t.v.gx[r*2+1]=0;t.v.gx[4+r*2]=0;t.v.gx[5+r*2]=0;t.v.eq[r]=c===2?0:64;}});}
-/* PROB of ALL RANDOM (1.0.61, Lef 2 jan): not every track on all the time. T1 and one other track 80-100 %, three 35-60 %, three 10-30 %, dealt anew each time.
+const FX_RARE=[ECHOFX,BBDFX,FRKFX,SPRING,GRAIN,NEBFX];   /* 1.0.58 (Lef 31 dec): ALL RANDOM now and then picks a delay (ECHO BBD FREAK), a reverb or a granular effect; 1 slot in 4, in R.MODE RHYTHM 1 in 10 */
+function mutFx(rare){const types=[0,1,2,3,4,5,SPRING];each(t=>{for(let r=0;r<2;r++){const c=rare&&rnd()<(rhythm()?.1:.25)?FX_RARE[rint(0,FX_RARE.length-1)]:types[rint(0,types.length-1)];t.slot[r]=c;FX_RANGE[c].forEach(([lo,hi],j)=>t.v.fx[r*4+j]=rint(lo,hi));t.v.gx[r*2]=64;t.v.gx[r*2+1]=0;t.v.gx[4+r*2]=0;t.v.gx[5+r*2]=0;t.v.eq[r]=c===2?0:64;}});}
+/* PROB in R.MODE RHYTHM (1.0.61, Lef 2 jan): not every track on all the time. T1 and one other track 80-100 %, three 35-60 %, three 10-30 %, dealt anew each time.
    A locked track keeps its PROB. The PROB pad on PERFORM stays 10-100 %. */
-function spreadChance(){const o=[1,2,3,4,5,6,7];for(let i=o.length-1;i>0;i--){const j=rint(0,i),x=o[i];o[i]=o[j];o[j]=x;}
-  [0,...o].forEach((i,k)=>{const t=tracks[i];if(!t.tlock)t.v.pat[3]=k<2?rint(102,127):k<5?rint(45,76):rint(13,38);});}
+const rhythm=()=>fromV(glob[27],2)===1;   /* R.MODE (1.0.61, Lef 2 jan): ABSTRACT = the rules of 1.0.60, RHYTHM = the ones below */
+function spreadChance(ok=t=>!t.tlock){const o=[1,2,3,4,5,6,7];for(let i=o.length-1;i>0;i--){const j=rint(0,i),x=o[i];o[i]=o[j];o[j]=x;}
+  [0,...o].forEach((i,k)=>{const t=tracks[i];if(ok(t))t.v.pat[3]=k<2?rint(102,127):k<5?rint(45,76):rint(13,38);});}
 /* ALL RANDOM (Lef 24 nov): SHIFT + PERFORM row 4 pad 8, every track, everything new; lengths only 4 8 16 32 64.
    The one place where random also moves ATTACK, DECAY, CURVE, LEVEL, PAN and PITCH (Lef: "helemaal crazy"); the engines stay */
 /* ENGINES pad (Lef 17 dec): PERFORM 1 and 2, row 3 pad 8. SHIFT: every track a different engine, T1-4 from DRUMS, T5-8 from BASS, SYNTH, TEXTURE and FX (TANK, NEBULA);
@@ -1425,11 +1427,11 @@ function engPad(rand){const pool=i=>dtPool()&&rand?dtPoolE():(i<4?ENG_GRP.slice(
     sync();render();toast(rand?'NEW ENGINES: ALL TRACKS (UNDO = BACK)':'INIT ENGINES: ALL TRACKS (UNDO = BACK)',2500);};
   if(!ui.playing){f();return;}ui.pendEng={f};toast('NEXT BAR: '+(rand?'NEW ENGINES':'INIT ENGINES'),2500);}
 function allRandom(){only=null;const clk=tracks.map(t=>t.v.pat[7]);
-  tracks.forEach(t=>{if(t.tlock)return;setLen(t,pick([4,8,16,32,64,128]));t.gen=pick(ALGOS.filter(g=>g!==8&&g!==20));});ui.stepPage=0;
-  mutRhythm();rndMelody();rndSound();rndPitch();mutFx(true);spreadChance();mutChaos();
+  tracks.forEach(t=>{if(t.tlock)return;setLen(t,pick([4,8,16,32,64,128]));t.gen=pick(ALGOS.filter(g=>g!==8&&!(g===20&&rhythm())));});ui.stepPage=0;
+  mutRhythm();rndMelody();rndSound();rndPitch();mutFx(true);if(rhythm())spreadChance();else mutChance();mutChaos();
   tracks.forEach(t=>{if(t.tlock)return;t.v.att=[rint(0,70)];t.v.crv=[rint(0,127)];   /* DECAY stays (DEC.ALL / DEC.VAR knobs, Lef 24 dec) */
-    const r=rnd();t.v.pat[7]=toV(r<.85?4:r<.925?3:r<.9625?2:1,8);});
-  if(ui.dataOn)tracks.forEach((t,i)=>{if(!t.tlock)t.v.pat[7]=clk[i];});}   /* DATA on: SPEED stays (Lef 1 jan) */   /* the CLOCK may change too, but never faster than 1: 85 % 1, else /2, /3, /4 (1.0.61; Lef 24 dec) */
+    const r=rnd();t.v.pat[7]=toV(rhythm()?(r<.85?4:r<.925?3:r<.9625?2:1):(r<.6?4:r<.8?3:r<.9?2:1),8);});
+  if(ui.dataOn)tracks.forEach((t,i)=>{if(!t.tlock)t.v.pat[7]=clk[i];});}   /* DATA on: SPEED stays (Lef 1 jan) */   /* the CLOCK may change too, but never faster than 1: mostly 1 (60 %, in R.MODE RHYTHM 85 %), else /2, /3, /4 (Lef 24 dec) */
 /* EVOLVE (Lef 15 dec): the ALL RANDOM draw, but slowly. Every EVO.BR bars a new ALL RANDOM is drawn as a target and the sound glides there over those bars.
    EVO.IN: the sound always, FX from 25 %, triggers from 50 %, pitch from 75 % (as a chance per track that grows to 100 %); EVO.AM: the share of the values that take part.
    Triggers and pitch jump on the bar the round starts; the rest glides. A knob you turn yourself is left alone for the rest of the round. Master FX and COMP are not touched. */
@@ -1479,8 +1481,9 @@ function dataOnOff(on){
   if(ui.dataOn||dtPending('on'))return;
   const f=()=>{pushUndo('data');const T=dtSet();ui.dtKeep=dtTake();
     tracks.forEach((t,i)=>{if(t.tlock||t.eng===SAMPLE||t.eng===GBE)return;const e=T.e[i%T.e.length];if(texE(t.eng)!==texE(e))engKeep(t,e);
-      const a=T.a[i%T.a.length];if(glob[15]<toV(3,DT_N.length)&&DT_LOW.includes(t.eng)){t.v.macros[0]=18;if(t.home)t.home=t.v.macros.slice();}   /* very low PITCH only; the DECAY stays as it is (Lef 24 dec) */
+      let a=T.a[i%T.a.length];if(a===20&&rhythm())a=0;if(glob[15]<toV(3,DT_N.length)&&DT_LOW.includes(t.eng)){t.v.macros[0]=18;if(t.home)t.home=t.v.macros.slice();}   /* very low PITCH only; the DECAY stays as it is (Lef 24 dec) */
       t.dens=rint(3,6);t.v.pat[4]=Math.round(t.dens/7*127);if(a!==t.gen){pickGen(t,a);if(a===8){otoField();otoFor(i);}}else t.steps=gen(t);});
+    if(rhythm())spreadChance(t=>!t.tlock&&t.eng!==SAMPLE&&t.eng!==GBE);   /* DATA OFF brings the PROB back */
     ui.dataOn=1;ui.dtSet=dtSet().e.slice();dataLive();toast('DATA ON: '+DT_N[fromV(glob[15],DT_N.length)]+' (UNDO = BACK)',2500);};
   if(!ui.playing){f();return;}ui.pendEng={dt:'on',f};toast('NEXT BAR: DATA '+DT_N[fromV(glob[15],DT_N.length)],2500);}
 /* DATA REC: every REC.N + REST steps the target track records REC.N steps (SRC), then it is cut into SLICES; the track's CLOCK = RATE.
@@ -1523,7 +1526,7 @@ function evoStart(g,nb){evoEngines(g,(glob[11]||0)/127);const c0=tracks.map(t=>J
   B.forEach((b,i)=>{if(b.sm&&A[i].sm)b.sm[0]=A[i].sm[0];if(b.macros&&A[i].macros)b.macros[1]=A[i].macros[1];if(b.vd&&A[i].vd)b.vd[0]=A[i].vd[0];});   /* DECAY and DEC.VAR (the DEC.ALL / DEC.VAR knobs) are never moved by EVOLVE (Lef 24 dec) */   /* the SAMPLE source (MIC, RADIO, FILE, BUFFER) stays: every change reloads a source and costs CPU (Lef 23 dec) */
   const pTrig=ramp(.5,1),pPit=ramp(.75,1),pk=[];
   tracks.forEach((t,i)=>{const b=c1[i];
-    if(rnd()<pTrig){EVO_TRIG.forEach(k=>{if(k in b)t[k]=evoCl(b[k]);});const p=evoCl(b.v.pat);p[7]=t.v.pat[7];t.v.pat=p;}   /* new triggers bring their PROB (1.0.61, Lef 2 jan); CLOCK (7) stays: DATA SPEED, DATA REC RATE (Lef 1 jan) */
+    if(rnd()<pTrig){EVO_TRIG.forEach(k=>{if(k in b)t[k]=evoCl(b[k]);});const p=evoCl(b.v.pat);if(!rhythm())p[3]=t.v.pat[3];p[7]=t.v.pat[7];t.v.pat=p;}   /* EVOLVE leaves CLOCK (7) alone: DATA SPEED, DATA REC RATE (Lef 1 jan), and PROB (3) too, except in R.MODE RHYTHM: new triggers bring their PROB (1.0.61) */
     const take=rnd()<pPit;pk[i]=take;if(take){EVO_PIT.forEach(k=>{if(k in b)t[k]=evoCl(b[k]);});t.v.pitch=evoCl(b.v.pitch);}
     else PITCH_M(t).forEach(j=>{B[i].macros[j]=A[i].macros[j];});});
   ev={nb,g0:nb<16?g-g%nb:g-g%16,A,B,S:.35+.65*I,F:I<.25?0:ramp(.25,.75),am:(glob[10]||0)/127,seed:String(g)+':',W:new Map(),skip:new Set()};}
@@ -3749,7 +3752,7 @@ var HELP={
     ['#TP.DLY (TAPE DELAY)','TIME ON THE CLOCK,','FDBK, FILTER (LP < OPEN > HP,','IN THE FEEDBACK), MIX','SHIFT + FDBK = WOW,','SHIFT + FILTER = SAT'],['#BBD (DIRTY DELAY)','TIME 15-500 MS: A SLOWER CLOCK','IS ALSO DULLER, FDBK, GRIT','(NOISE, DRIVE, CLOCK TRACE), MIX','SHIFT + FDBK = LFO.D (CLOCK WOBBLE)','FDBK AT THE TOP RUNS AWAY'],['#FREAK (EXPERIMENTAL DELAY)','TIME FREE 25 MS-1 S OR SYNCED,','FDBK, CHAOS (A CHAOTIC LFO ON','TIME AND RESONATORS), MIX','SHIFT: TIME = SYNC, FDBK = MOD,','CHAOS = RESO (THE RESONATORS)'],['#GRAIN (CLOUDS)','SIZE, DENS, PITCH, MIX','PITCH: LEFT HALF -12 TO +12 ST,','RIGHT HALF: EACH GRAIN A RANDOM','PITCH, UP TO +-12 ST FULLY RIGHT','DENS: LEFT = EVEN GRAINS,','MIDDLE = NONE, RIGHT = RANDOM','SHIFT: SIZE = POSITION,','DENS = TEXTURE (SHAPE, DIFFUSE),','PITCH = REVERB, MIX = FDBK,','RIGHT END = FREEZE','HIGH CPU: A WARNING, STILL PLACED'],['#SPRING','SPRING REVERB: SIZE, DECAY,','TONE, MIX; SHIFT + MIX = FDBK','(LONGER, LOUDER TAIL; FULLY OPEN','IT RINGS BY ITSELF, MUTE OR STOP','SILENCES IT); HIVE STARTS WITH IT','IN SLOT 1']],
   'PERF/PERFORM':['PERFORM',['#KNOBS','DENS: BREAK / FILL, MIDDLE = OFF','PROB: MASTER PROB, EVERY HIT OF','EVERY TRACK, 100% = ALL PLAY','CHAOS: VELOCITY, ROLLS (32NDS,','64THS), GLITCHES; PITCH ONLY A','FEW CENTS; ALL TRACKS, HOLD A','TRACK PAD = ONLY THAT TRACK','FILTER: LOW < OFF > HIGH','DELAY','WASH: OPEN AND PUSH SEND A','COMP: PUSH THE MASTER COMPRESSOR','MAKEUP: MASTER MAKE-UP GAIN,','LEFT = AUTO, WORKS WITH COMP','CPU: LOAD ON THE SCREEN'],
     PRF_PADS,['#STEPS','THE SEQUENCER OF THE SELECTED','TRACK, AS ON EVERY PAGE'],['#MASTER LENGTH','SHIFT + < > (OR SHIFT + ARROWS):','OFF 1/16 1/8 1/4 1/2, 1 2 4 8 16','BARS: ALL TRACKS RESTART TOGETHER']],
-  'PERF/PERFORM 2':['PERFORM 2',['#KNOBS','SWING: EVERY SECOND 16TH LATER,','OFF (50%) TO 75%, ALL TRACKS','EVOLVE: SEE THE EVOLVE PAGE','SCL.M, ROOT.M (KNOB 2, 3): MAIN KEY','OVER ALL TRACKS, LEFT = OFF: EACH','TRACK ITS OWN SCALE / ROOT (PITCH 2)'],
+  'PERF/PERFORM 2':['PERFORM 2',['#KNOBS','SWING: EVERY SECOND 16TH LATER,','OFF (50%) TO 75%, ALL TRACKS','EVOLVE: SEE THE EVOLVE PAGE','R.MODE (KNOB 4): ABSTRACT OR RHYTHM','FOR ALL RANDOM, EVOLVE AND DATA','SCL.M, ROOT.M (KNOB 2, 3): MAIN KEY','OVER ALL TRACKS, LEFT = OFF: EACH','TRACK ITS OWN SCALE / ROOT (PITCH 2)'],
     PRF_PADS,['#STEPS','THE SEQUENCER, AS ON EVERY PAGE']],
   'PERF/EVOLVE':['EVOLVE',['#KNOBS','EVOLVE: ALL RANDOM, SLOWLY','EVO.AM: AMOUNT, EVO.IN: INTENSITY','EVO.EN: CHANCE PER TRACK PER ROUND','THAT THE ENGINE SWITCHES (BAR','LINE); SHIFT = LINK (x EVO.IN)','EVO.BR (KNOB 6): LENGTH 1/16 STEP TO 64 BARS','EVO.ON (KNOB 1): ON / OFF','PROB (4): CHANCE OF ALL TRACKS','DEC.ALL, DEC.VAR (7, 8): DECAY OF ALL TRACKS'],PRF_PADS,['#STEPS','THE SEQUENCER, AS ON EVERY PAGE']],
   'PERF/DATA':['DATA',['#KNOBS','DATA (KNOB 1): ON = THE MODE ON ALL','TRACKS, NEXT BAR, UNDO = BACK','MODE: TEST, DPLX, SUPER, SYNTH','SPEED: CLOCK OF EVERY TRACK','DYN: LOUDNESS VARIATION','CLICK: NOISE TYPE, RIGHT = KICK','STUT.L, STUT.E: STUTTER LENGTH,','ENVELOPE (SHAPE)','REC (KNOB 8): DATA REC ON / OFF'],PRF_PADS,['#STEPS','THE SEQUENCER, AS ON EVERY PAGE']],
