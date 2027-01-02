@@ -1012,11 +1012,10 @@ midi(0x90, 3, 0); ticks(3);
   ok(Y.kits.size < 200 && A.kits.size === 300, 'LEGACY repeats (short loop), ABSTR does not: ' + Y.kits.size + ' ' + A.kits.size);
   /* EVOLVE */
   const evo = (g, inten) => { E.initAll(); gen(g); E.tracks.forEach(u => u.v.chs[0] = 100); E.perf[6] = 0; E.perf[7] = 127; E.glob[10] = 127; E.glob[11] = inten; E.glob[12] = E.toV(3, 16); E.glob[13] = 0; E.ui.evoOn = 1; const o = { ch: 0, out: 0, w: new Set() };
-    for (let g2 = 0; g2 < 16 * 40; g2++) { E.evoTick(g2); if (ch().some(x => x !== 100)) o.ch++; if (g === 0) { if (E.perf[6] < 70 || E.perf[6] > 115 || E.perf[7] < 6 || E.perf[7] > 38) o.out++; o.w.add(E.perf[6]); } } E.ui.evoOn = 0; E.evoTick(0); return o; };
+    for (let g2 = 0; g2 < 16 * 40; g2++) { E.evoTick(g2); if (ch().some(x => x !== 100)) o.ch++; if (g === 0) { if (E.perf[6] < 70 || E.perf[6] > 115 || E.perf[7] !== 127) o.out++; o.w.add(E.perf[6]); } } E.ui.evoOn = 0; E.evoTick(0); return o; };
   for (const g of [0, 1, 2]) { const o = evo(g, 127); ok(o.ch === 0, 'EVOLVE never changes CHAOS, GEN ' + g + ': ' + o.ch);
-    ok(pr().some(x => x < 127) && within(pr(), 10, 127), 'EVOLVE with EVO.IN above 50 % brings the track PROB, GEN ' + g + ': ' + pr());
-    if (g === 0) ok(o.out === 0 && o.w.size > 5, 'ABSTR: EVOLVE moves WASH 70-115 and main PROB 5-30 %: ' + o.out + ' ' + o.w.size); else ok(E.perf[6] === 0 && E.perf[7] === 127, 'EVOLVE leaves WASH and main PROB, GEN ' + g); }
-  evo(0, 60); ok(pr().every(x => x === 127), 'EVOLVE with EVO.IN below 50 % leaves the track PROB: ' + pr());
+    ok(pr().every(x => x === 127) && E.perf[7] === 127, 'EVOLVE leaves the track PROB and the main PROB, GEN ' + g + ': ' + pr() + ' ' + E.perf[7]);
+    if (g === 0) ok(o.out === 0 && o.w.size > 5, 'ABSTR: EVOLVE moves WASH 70-115: ' + o.out + ' ' + o.w.size); else ok(E.perf[6] === 0, 'EVOLVE leaves WASH, GEN ' + g); }
   { E.initAll(); gen(0); E.glob[10] = 127; E.glob[11] = 127; E.glob[12] = E.toV(7, 16); E.glob[13] = 0; E.ui.evoOn = 1; for (let g = 0; g < 8; g++) E.evoTick(g); E.perf[6] = 3; for (let g = 8; g < 15; g++) E.evoTick(g); ok(E.perf[6] === 3, 'a WASH you turn is left alone for the round: ' + E.perf[6]); E.ui.evoOn = 0; E.evoTick(0); }
   /* ALL RANDOM keeps DATA and EVOLVE as they are, and DATA keeps its ALGOs */
   for (const g of [0, 1, 2]) { E.initAll(); gen(g); E.glob[16] = E.toV(2, 8); E.dataOnOff(true); E.ui.evoOn = 1; const gens = E.tracks.map(u => u.gen).join(), eng = E.tracks.map(u => u.eng).join(), clk = E.tracks.map(u => u.v.pat[7]).join(), stu = E.tracks.map(u => u.v.stu[0]).join();

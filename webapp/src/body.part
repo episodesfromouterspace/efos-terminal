@@ -1544,11 +1544,11 @@ function evoStart(g,nb){evoEngines(g,(glob[11]||0)/127);const c0=tracks.map(t=>J
   B.forEach((b,i)=>{if(b.sm&&A[i].sm)b.sm[0]=A[i].sm[0];if(b.macros&&A[i].macros)b.macros[1]=A[i].macros[1];if(b.vd&&A[i].vd)b.vd[0]=A[i].vd[0];});   /* DECAY and DEC.VAR (the DEC.ALL / DEC.VAR knobs) are never moved by EVOLVE (Lef 24 dec) */   /* the SAMPLE source (MIC, RADIO, FILE, BUFFER) stays: every change reloads a source and costs CPU (Lef 23 dec) */
   const pTrig=ramp(.5,1),pPit=ramp(.75,1),pk=[];
   tracks.forEach((t,i)=>{const b=c1[i];
-    if(rnd()<pTrig){EVO_TRIG.forEach(k=>{if(k in b)t[k]=evoCl(b[k]);});const p=evoCl(b.v.pat);p[7]=t.v.pat[7];t.v.pat=p;}   /* EVOLVE leaves CLOCK (7) alone: DATA SPEED, DATA REC RATE (Lef 1 jan), new triggers bring their PROB (1.0.62, Lef 2 jan). CHAOS is never touched */
+    if(rnd()<pTrig){EVO_TRIG.forEach(k=>{if(k in b)t[k]=evoCl(b[k]);});const p=evoCl(b.v.pat);p[3]=t.v.pat[3];p[7]=t.v.pat[7];t.v.pat=p;}   /* EVOLVE leaves CLOCK (7) alone: DATA SPEED, DATA REC RATE (Lef 1 jan), and PROB (3), also in GEN: the PROB rules are for ALL RANDOM only (1.0.64, Lef 2 jan). CHAOS is never touched */
     const take=rnd()<pPit;pk[i]=take;if(take){EVO_PIT.forEach(k=>{if(k in b)t[k]=evoCl(b[k]);});t.v.pitch=evoCl(b.v.pitch);}
     else PITCH_M(t).forEach(j=>{B[i].macros[j]=A[i].macros[j];});});
-  /* GEN ABSTR: WASH (70-115) and main PROB (5-30 %) glide too (1.0.62, Lef 2 jan) */
-  const G=genMode()===0&&(glob[10]||0)>0?[[6,70,115],[7,6,38]].map(([k,lo,hi])=>({k,a:Math.max(lo,Math.min(hi,perf[k])),b:mr(lo,hi),w:null})):[];
+  /* GEN ABSTR: WASH (70-115) glides too (1.0.62, Lef 2 jan); never PROB, not the main one either (1.0.64) */
+  const G=genMode()===0&&(glob[10]||0)>0?[[6,70,115]].map(([k,lo,hi])=>({k,a:Math.max(lo,Math.min(hi,perf[k])),b:mr(lo,hi),w:null})):[];
   ev={G,nb,g0:nb<16?g-g%nb:g-g%16,A,B,S:.35+.65*I,F:I<.25?0:ramp(.25,.75),am:(glob[10]||0)/127,seed:String(g)+':',W:new Map(),skip:new Set()};}
 function evoLeaf(live,a,b,S,p,path){for(const k of Object.keys(a)){const x=a[k],y=b[k],L=live[k];
   if(typeof x==='number'&&typeof y==='number'&&typeof L==='number'){const pa=path+'/'+k;if(ev.skip.has(pa))continue;

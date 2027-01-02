@@ -2,6 +2,10 @@
 
 All notable changes to EFOS Terminal are listed here, newest first. The latest build is always in [`latest/`](latest/).
 
+## 1.0.64
+
+EVOLVE no longer changes PROB, not per track and not the main PROB. The PROB values of GEN are set by ALL RANDOM only.
+
 ## 1.0.63
 
 A new melody now also gets a new RANGE from 1 to 12: the PITCH pad, RND.M, ALL RANDOM and EVOLVE (EVOLVE from EVO.IN above 75 %). Locked tracks keep theirs when all tracks are done (before, they got a new melody). With SHIFT the randomize and default pads say ALL NEW ... or ALL DEFAULT ..., without a track name.
