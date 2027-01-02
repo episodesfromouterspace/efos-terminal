@@ -4,7 +4,7 @@ All notable changes to EFOS Terminal are listed here, newest first. The latest b
 
 ## 1.0.61
 
-New knob R.MODE (PERFORM 2, knob 4) for ALL RANDOM, EVOLVE and DATA. ABSTRACT (default) draws as before. RHYTHM spreads PROB over the tracks (T1 and one other track at 80 to 100 %, three at 35 to 60 %, three at 10 to 30 %), keeps the CLOCK at 1 in 85 % of cases, never picks the ALGO DATA and picks the special delay, reverb and granular effects 1 time in 10. With RHYTHM, EVOLVE also gives a track a new PROB when it gives it new triggers (EVO.IN above 50 %). In both modes the random generator no longer repeats itself after a short while.
+New knob R.MODE (PERFORM 2, knob 4) for ALL RANDOM, EVOLVE and DATA. ABSTRACT (default) draws as before. RHYTHM spreads PROB over the tracks (T1 and one other track at 80 to 100 %, three at 35 to 60 %, three at 10 to 30 %), keeps the CLOCK at 1 in 85 % of cases, sets CHAOS to 0, never picks the ALGO DATA and picks the special delay, reverb and granular effects 1 time in 10. With RHYTHM, EVOLVE also gives a track a new PROB when it gives it new triggers (EVO.IN above 50 %). In both modes the random generator no longer repeats itself after a short while.
 
 ## 1.0.60
 

@@ -1001,6 +1001,12 @@ midi(0x90, 3, 0); ticks(3);
   { E.initAll(); E.glob[10] = 127; E.glob[11] = 127; E.glob[12] = E.toV(1, 16); E.glob[13] = 0; E.ui.evoOn = 1; for (let g = 0; g < 16 * 40; g++) E.evoTick(g); E.ui.evoOn = 0; ok(E.tracks.every(u => u.v.pat[3] === 127), 'ABSTRACT: EVOLVE leaves PROB'); }
   E.initAll(); M.setIdx(E.tracks[0], 1); ok(M.show(null, E.glob[27]) === 'RHYTHM', 'R.MODE to RHYTHM');
   { const p0 = E.tracks.map(u => u.v.pat[3]).join(); E.dataOnOff(true); const p1 = E.tracks.map(u => u.v.pat[3]).join(), d = E.tracks.filter(u => u.gen === 20).length; E.dataOnOff(false); ok(p1 !== p0 && d === 0 && E.tracks.map(u => u.v.pat[3]).join() === p0, 'RHYTHM: DATA ON spreads PROB without ALGO DATA, DATA OFF brings PROB back'); }
+
+  { const ch = () => E.tracks.map(u => u.v.chs[0]); let nz = 0; for (let k = 0; k < 40; k++) { E.allRandom(); if (ch().some(x => x)) nz++; } ok(nz === 0, 'RHYTHM: ALL RANDOM sets CHAOS to 0: ' + nz);
+    E.tracks[4].tlock = true; E.tracks[4].v.chs[0] = 90; E.allRandom(); ok(E.tracks[4].v.chs[0] === 90, 'a locked track keeps its CHAOS'); E.tracks[4].tlock = false;
+    E.initAll(); M.setIdx(E.tracks[0], 1); E.tracks.forEach(u => u.v.chs[0] = 100); E.glob[10] = 0; E.glob[11] = 0; E.glob[12] = E.toV(1, 16); E.glob[13] = 0; E.ui.evoOn = 1; E.evoTick(0); ok(ch().every(x => !x), 'RHYTHM: EVOLVE sets CHAOS to 0 at once, also at EVO.AM 0: ' + ch()); E.ui.evoOn = 0; E.evoTick(1);
+    E.tracks.forEach(u => u.v.chs[0] = 80); E.dataOnOff(true); const on = ch(); E.dataOnOff(false); ok(on.every(x => !x) && ch().every(x => x === 80), 'RHYTHM: DATA ON sets CHAOS to 0, DATA OFF brings it back: ' + on);
+    M.setIdx(E.tracks[0], 0); let any = 0; for (let k = 0; k < 5; k++) { E.allRandom(); if (ch().some(x => x)) any++; } ok(any > 0, 'ABSTRACT: ALL RANDOM still sets CHAOS'); M.setIdx(E.tracks[0], 1); }
   let bad = 0, dat = 0; const seen = new Set(), second = new Set();
   for (let k = 0; k < 300; k++) { E.allRandom(); const p = E.tracks.map(u => u.v.pat[3]); const hi = p.filter(x => x >= 102).length, mid = p.filter(x => x >= 45 && x <= 76).length, lo = p.filter(x => x >= 13 && x <= 38).length;
     if (p[0] < 102 || hi !== 2 || mid !== 3 || lo !== 3) bad++; second.add(p.findIndex((x, i) => i && x >= 102)); dat += E.tracks.filter(u => u.gen === 20).length;

@@ -866,7 +866,7 @@ const OWN={
   'DR.VD':{glob:1,lab:()=>'DEC.VAR',long:'VARIATION DECAY (VAR.D) OF ALL TRACKS AT ONCE: LEFT SHORTER, RIGHT LONGER',get:()=>(tracks[ui.sel].tlock?(tracks.find(x=>!x.tlock)||tracks[ui.sel]):tracks[ui.sel]).v.vd[0],set:(t,v)=>{tracks.forEach(u=>{if(!u.tlock)u.v.vd[0]=v;});},show:(t,v)=>v===64?'0':(v<64?'-':'+')+Math.round(Math.abs(v-64)/(v<64?64:63)*100)+'%',bip:[64,64]},
   'DR.SLC':{glob:1,lab:()=>'SLICES',long:'DATA REC SLICES: THE RECORDING IS CUT INTO THIS MANY EQUAL SLICES',get:()=>glob[25],set:(t,v)=>{glob[25]=v;dataRecApply();},cnt:{to:v=>v+1,from:n=>n-1,mx:128},show:(t,v)=>String(Math.min(128,v+1))},
   'DR.RATE':{glob:1,lab:()=>'RATE',long:'DATA REC PLAY RATE: THE CLOCK OF THE TARGET TRACK (THE RHYTHM THE SLICES PLAY IN)',get:()=>glob[26],set:(t,v)=>glob[26]=v,n:()=>8,idx:()=>fromV(glob[26],8),setIdx:(t,i)=>{glob[26]=toV(i,8);dataRecApply();},show:(t,v)=>cdiv(v)},
-  'R.MODE':{glob:1,lab:()=>'R.MODE',long:'RANDOM MODE FOR ALL RANDOM, EVOLVE AND DATA: ABSTRACT = EVERYTHING FREE. RHYTHM = PROB SPREAD OVER THE TRACKS, CLOCK MOSTLY 1, FEWER HEAVY FX, NO ALGO DATA',get:()=>glob[27],set:(t,v)=>glob[27]=v,n:()=>2,idx:()=>fromV(glob[27],2),setIdx:(t,i)=>glob[27]=toV(i,2),show:(t,v)=>['ABSTRACT','RHYTHM'][fromV(v,2)]},
+  'R.MODE':{glob:1,lab:()=>'R.MODE',long:'RANDOM MODE FOR ALL RANDOM, EVOLVE AND DATA: ABSTRACT = EVERYTHING FREE. RHYTHM = PROB SPREAD OVER THE TRACKS, NO CHAOS, CLOCK MOSTLY 1, FEWER HEAVY FX, NO ALGO DATA',get:()=>glob[27],set:(t,v)=>glob[27]=v,n:()=>2,idx:()=>fromV(glob[27],2),setIdx:(t,i)=>glob[27]=toV(i,2),show:(t,v)=>['ABSTRACT','RHYTHM'][fromV(v,2)]},
   'EVO.AM':{glob:1,lab:()=>'EVO.AM',long:'EVOLVE AMOUNT: HOW MUCH OF EVERYTHING MOVES EACH ROUND, 0 TO 100 %',get:()=>glob[10],set:(t,v)=>glob[10]=v,show:(t,v)=>v?pct(v):'OFF'},
   'EVO.IN':{glob:1,lab:()=>'EVO.IN',long:'EVOLVE INTENSITY: LOW = ONLY THE SOUND, THEN FX, TRIGGERS, AT THE TOP ALSO PITCH, AND EVERYTHING FAR',get:()=>glob[11],set:(t,v)=>glob[11]=v,show:(t,v)=>pct(v)},
   'EVO.ON':{glob:1,lab:()=>'EVOLVE',long:'EVOLVE ON / OFF (STARTS OFF, NOT SAVED IN A PRESET: A PRESET ALWAYS LOADS WITH IT AS IT IS NOW)',get:()=>ui.evoOn?127:0,set:(t,v)=>{ui.evoOn=v>=64?1:0;fxEco();},n:()=>2,idx:()=>ui.evoOn?1:0,setIdx:(t,i)=>{ui.evoOn=i?1:0;fxEco();toast('EVOLVE '+(i?'ON':'OFF'),1500);},show:(t,v)=>v>=64?'ON':'OFF'},
@@ -1410,6 +1410,8 @@ const MUT_LENS=[4,8,12,16,24,32,48,64,96,128];   /* musical lengths only (Lef 13
 function mutLength(){each(t=>{setLen(t,MUT_LENS[rint(0,MUT_LENS.length-1)]);t.v.pat[6]=lenV(t.len);});ui.stepPage=0;}
 const FX_RARE=[ECHOFX,BBDFX,FRKFX,SPRING,GRAIN,NEBFX];   /* 1.0.58 (Lef 31 dec): ALL RANDOM now and then picks a delay (ECHO BBD FREAK), a reverb or a granular effect; 1 slot in 4, in R.MODE RHYTHM 1 in 10 */
 function mutFx(rare){const types=[0,1,2,3,4,5,SPRING];each(t=>{for(let r=0;r<2;r++){const c=rare&&rnd()<(rhythm()?.1:.25)?FX_RARE[rint(0,FX_RARE.length-1)]:types[rint(0,types.length-1)];t.slot[r]=c;FX_RANGE[c].forEach(([lo,hi],j)=>t.v.fx[r*4+j]=rint(lo,hi));t.v.gx[r*2]=64;t.v.gx[r*2+1]=0;t.v.gx[4+r*2]=0;t.v.gx[5+r*2]=0;t.v.eq[r]=c===2?0:64;}});}
+/* R.MODE RHYTHM has no CHAOS: its rolls and velocity jumps are thrown anew on every hit (1.0.61, Lef 2 jan). A locked track keeps its own. */
+function noChaos(ok=t=>!t.tlock){tracks.forEach(t=>{if(ok(t))t.v.chs[0]=0;});}
 /* PROB in R.MODE RHYTHM (1.0.61, Lef 2 jan): not every track on all the time. T1 and one other track 80-100 %, three 35-60 %, three 10-30 %, dealt anew each time.
    A locked track keeps its PROB. The PROB pad on PERFORM stays 10-100 %. */
 const rhythm=()=>fromV(glob[27],2)===1;   /* R.MODE (1.0.61, Lef 2 jan): ABSTRACT = the rules of 1.0.60, RHYTHM = the ones below */
@@ -1428,7 +1430,7 @@ function engPad(rand){const pool=i=>dtPool()&&rand?dtPoolE():(i<4?ENG_GRP.slice(
   if(!ui.playing){f();return;}ui.pendEng={f};toast('NEXT BAR: '+(rand?'NEW ENGINES':'INIT ENGINES'),2500);}
 function allRandom(){only=null;const clk=tracks.map(t=>t.v.pat[7]);
   tracks.forEach(t=>{if(t.tlock)return;setLen(t,pick([4,8,16,32,64,128]));t.gen=pick(ALGOS.filter(g=>g!==8&&!(g===20&&rhythm())));});ui.stepPage=0;
-  mutRhythm();rndMelody();rndSound();rndPitch();mutFx(true);if(rhythm())spreadChance();else mutChance();mutChaos();
+  mutRhythm();rndMelody();rndSound();rndPitch();mutFx(true);if(rhythm()){spreadChance();noChaos();}else{mutChance();mutChaos();}
   tracks.forEach(t=>{if(t.tlock)return;t.v.att=[rint(0,70)];t.v.crv=[rint(0,127)];   /* DECAY stays (DEC.ALL / DEC.VAR knobs, Lef 24 dec) */
     const r=rnd();t.v.pat[7]=toV(rhythm()?(r<.85?4:r<.925?3:r<.9625?2:1):(r<.6?4:r<.8?3:r<.9?2:1),8);});
   if(ui.dataOn)tracks.forEach((t,i)=>{if(!t.tlock)t.v.pat[7]=clk[i];});}   /* DATA on: SPEED stays (Lef 1 jan) */   /* the CLOCK may change too, but never faster than 1: mostly 1 (60 %, in R.MODE RHYTHM 85 %), else /2, /3, /4 (Lef 24 dec) */
@@ -1483,7 +1485,7 @@ function dataOnOff(on){
     tracks.forEach((t,i)=>{if(t.tlock||t.eng===SAMPLE||t.eng===GBE)return;const e=T.e[i%T.e.length];if(texE(t.eng)!==texE(e))engKeep(t,e);
       let a=T.a[i%T.a.length];if(a===20&&rhythm())a=0;if(glob[15]<toV(3,DT_N.length)&&DT_LOW.includes(t.eng)){t.v.macros[0]=18;if(t.home)t.home=t.v.macros.slice();}   /* very low PITCH only; the DECAY stays as it is (Lef 24 dec) */
       t.dens=rint(3,6);t.v.pat[4]=Math.round(t.dens/7*127);if(a!==t.gen){pickGen(t,a);if(a===8){otoField();otoFor(i);}}else t.steps=gen(t);});
-    if(rhythm())spreadChance(t=>!t.tlock&&t.eng!==SAMPLE&&t.eng!==GBE);   /* DATA OFF brings the PROB back */
+    if(rhythm()){const ok=t=>!t.tlock&&t.eng!==SAMPLE&&t.eng!==GBE;spreadChance(ok);noChaos(ok);}   /* DATA OFF brings PROB and CHAOS back */
     ui.dataOn=1;ui.dtSet=dtSet().e.slice();dataLive();toast('DATA ON: '+DT_N[fromV(glob[15],DT_N.length)]+' (UNDO = BACK)',2500);};
   if(!ui.playing){f();return;}ui.pendEng={dt:'on',f};toast('NEXT BAR: DATA '+DT_N[fromV(glob[15],DT_N.length)],2500);}
 /* DATA REC: every REC.N + REST steps the target track records REC.N steps (SRC), then it is cut into SLICES; the track's CLOCK = RATE.
@@ -1522,6 +1524,7 @@ function evoEngines(g,I){const en=(glob[13]||0)/127,p=en*(glob[14]>=64?I:1);if(p
   if(did)sync();}
 function evoStart(g,nb){evoEngines(g,(glob[11]||0)/127);const c0=tracks.map(t=>JSON.stringify(t));allRandom();const c1=tracks.map(t=>JSON.parse(JSON.stringify(t)));
   tracks.forEach((t,i)=>{const m=t.mute,so=t.solo;Object.assign(t,JSON.parse(c0[i]));t.mute=m;t.solo=so;});
+  if(rhythm())noChaos();   /* at once at the start of the round, not glided: EVO.AM and EVO.IN do not hold it back */
   const I=(glob[11]||0)/127,ramp=(a,b)=>Math.max(0,Math.min(1,(I-a)/(b-a))),A=tracks.map(t=>evoCl(t.v)),B=c1.map(x=>x.v);
   B.forEach((b,i)=>{if(b.sm&&A[i].sm)b.sm[0]=A[i].sm[0];if(b.macros&&A[i].macros)b.macros[1]=A[i].macros[1];if(b.vd&&A[i].vd)b.vd[0]=A[i].vd[0];});   /* DECAY and DEC.VAR (the DEC.ALL / DEC.VAR knobs) are never moved by EVOLVE (Lef 24 dec) */   /* the SAMPLE source (MIC, RADIO, FILE, BUFFER) stays: every change reloads a source and costs CPU (Lef 23 dec) */
   const pTrig=ramp(.5,1),pPit=ramp(.75,1),pk=[];
