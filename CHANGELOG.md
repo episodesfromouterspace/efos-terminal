@@ -2,6 +2,10 @@
 
 All notable changes to EFOS Terminal are listed here, newest first. The latest build is always in [`latest/`](latest/).
 
+## 1.0.63
+
+A new melody now also gets a new RANGE from 1 to 12: the PITCH pad, RND.M, ALL RANDOM and EVOLVE (EVOLVE from EVO.IN above 75 %). Locked tracks keep theirs when all tracks are done (before, they got a new melody). With SHIFT the randomize and default pads say ALL NEW ... or ALL DEFAULT ..., without a track name.
+
 ## 1.0.62
 
 R.MODE is now GEN, on PERFORM 2 knob 8, with three values. ALL RANDOM sets: ABSTR (default) main PROB 5 to 30 %, track PROB 15 to 75 %, WASH 90 to 110; RHYTHM main PROB 75 %, two tracks at 60 to 75 %, three at 35 to 55 %, three at 10 to 30 %, WASH 5; LEGACY the old random generator (it repeats itself), main PROB 50 %, track PROB 15 to 75 %, WASH 5. In all three: 9 of 10 tracks get CURVE up to 32 and NOISE up to 32 % (on SOPHIE: METAL), DRIVE gets FOLD 0 against long noise sweeps, and DATA stays on with its ALGOs. EVOLVE never changes CHAOS; in ABSTR it also moves WASH (70 to 115) and the main PROB (5 to 30 %).

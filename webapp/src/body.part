@@ -1327,8 +1327,8 @@ function engRnd(t){if(t.eng===ACID)acidSound(t);else if(t.eng===SHARK)sharkSound
 function roleSound(i){const t=tracks[i],[engs,mac,att,cols]=ROLES[i];t.eng=engs[0];   /* the start-up kit = the INIT kit (Lef 19 nov) */
   const[m,c]=roleMacros(i);t.v.macros=m;t.v.col=[c];if(!isSyn(t))t.v.att=[rint(att[0],att[1])];engRnd(t);t.noise=pick(cols);if(t.home)t.home=t.v.macros.slice();}
 /* tracks 5-8 get a melody (RANGE open, MODE B: the lane moves on each hit); 8 runs at clock /2 */
-function roleMelody(i){if(i<4)return;const t=tracks[i];
-  t.v.pitch[2]=rangeV(i<=5?rint(4,8):i===6?rint(7,14):rint(5,10));t.v.pitch[3]=127;t.v.pitch[4]=lenV(rint(i===7?4:8,16));
+function roleMelody(i,range){if(i<4)return;const t=tracks[i];
+  const own=rangeV(i<=5?rint(4,8):i===6?rint(7,14):rint(5,10));t.v.pitch[2]=range!=null?range:own;t.v.pitch[3]=127;t.v.pitch[4]=lenV(rint(i===7?4:8,16));
   t.v.pitch[5]=0;t.v.pitch[6]=i===7?rint(20,50):0;pitchGen(t);
   if(i===7)t.v.pat[7]=toV(3,8);}
 /* start-up: every track its role sound, one random master scale and root for all tracks, no triggers */
@@ -1346,11 +1346,12 @@ function vcaBack(t,k){t.v.macros[0]=k.p;t.v.macros[1]=k.d;t.v.macros[7]=k.l;if(k
 function keepEngSound(i){const t=tracks[i],e=t.eng,src=t.v.macros[6],kp=vcaKeep(t);roleSound(i);
   if(t.eng!==e){t.eng=e;newSound(i,false);}if(e===NEBULA)t.v.macros[6]=src;vcaBack(t,kp);if(t.home)t.home=t.v.macros.slice();}
 function rndSound(){each((_,i)=>keepEngSound(i));}
-/* new melodies on the tracks that have one (RANGE > 0); with none, tracks 6-8 get their role melody */
-function rndMelody(){if(only!=null){const t=tracks[only];if(!pRange(t)){if(only>=4)roleMelody(only);else{t.v.pitch[2]=rangeV(7);pitchGen(t);}return;}}
-  const mel=tracks.filter((t,i)=>pRange(t)>0&&(only==null||only===i));
-  if(!mel.length){[4,5,6,7].forEach(roleMelody);return;}
-  mel.forEach(t=>{t.pkey=String(pRange(t));pitchGen(t);});}
+/* a new RANGE (1..12) and a new melody (1.0.63, Lef 2 jan): the selected track, or every unlocked track that has a melody (RANGE > 0); with none, tracks 5-8 get their role melody.
+   The PITCH pad, RND.M, ALL RANDOM and EVOLVE all come through here */
+function rndMelody(){const R=()=>rangeV(mr(1,12)),put=t=>{t.v.pitch[2]=R();t.pkey=String(pRange(t));pitchGen(t);};
+  if(only!=null){if(!pRange(tracks[only])&&only>=4)roleMelody(only,R());else put(tracks[only]);return;}
+  if(!tracks.some(t=>pRange(t)>0)){[4,5,6,7].forEach(i=>{if(!tracks[i].tlock)roleMelody(i,R());});return;}
+  tracks.forEach(t=>{if(!t.tlock&&pRange(t)>0)put(t);});}
 /* the safe range of each slot type's knobs: a new effect starts from the middle */
 const FX_RANGE=[[[30,110],[0,90],[0,127],[60,127]],[[10,90],[0,60],[20,110],[50,110]],[[64,64],[40,110],[30,110],[0,0]],
   [[0,127],[0,127],[0,0],[30,90]],[[20,110],[0,80],[0,127],[30,90]],[[0,127],[0,70],[0,127],[20,70]],[[40,110],[90,127],[32,32],[30,80]],[[0,0],[0,0],[0,0],[0,0]],[[30,100],[40,100],[30,100],[30,80]],
@@ -2965,7 +2966,7 @@ function padDown(r,c){const t=tracks[ui.sel];
     if(r===1){ui.param=c;toast('ALL '+rnd2(page().labels[c],tracks[ui.sel]));}
     else if(r===3&&c===1&&page().key==='macros'){ui.param=ALL_VD;toast('ALL VAR.D');}
     else if(r===2){pushUndo();const p=page(),list=ui.shift?tracks.map((_,k)=>k).filter(k=>!tracks[k].tlock):[c];
-      list.forEach(k=>{if(allVD(p))tracks[k].v.vd[0]=Math.floor(rnd()*128);else setVal(tracks[k],p.key,pdi(p,allPar()),Math.floor(rnd()*128));});flash(r,ui.shift?-1:c);toast((ui.shift?'ALL: ':'')+'T'+(c+1)+' '+rnd2(allLab(p),tracks[c])+' '+allValS(tracks[c]),2500);}
+      list.forEach(k=>{if(allVD(p))tracks[k].v.vd[0]=Math.floor(rnd()*128);else setVal(tracks[k],p.key,pdi(p,allPar()),Math.floor(rnd()*128));});flash(r,ui.shift?-1:c);toast(ui.shift?'ALL NEW '+rnd2(allLab(p),tracks[c]):'T'+(c+1)+' '+rnd2(allLab(p),tracks[c])+' '+allValS(tracks[c]),2500);}
     else if(r===3&&c===0){pushUndo();const p=page(),safe=p.key==='macros'?SAFE_SOUND:SAFE_PAT;
       tracks.forEach(t=>t.tlock||safe.forEach((g,i)=>{if(!(p.key==='macros'&&i===1))setVal(t,p.key,i,g());}));flash(r,c);toast('RANDOM '+p.name+' ALL TRACKS (UNDO = BACK)');   /* ALL ENGINE: DECAY stays (Lef) */}}
   else if(padsOff(r,c)){}   /* EVOLVE / DATA / DATA REC: the pads stay empty except ENGINES and ALL (Lef 18 + 24 dec) */
@@ -2980,14 +2981,15 @@ function padDown(r,c){const t=tracks[ui.sel];
       const evoPg=ui.cat===3&&['EVOLVE','DATA','DATA REC'].includes(cpage().name)&&c===7;   /* 1.0.57 (Lef 31 dec): on EVOLVE / DATA / DATA REC the ALL pad = everything back to default on ALL tracks (SHIFT = ALL RANDOM) */
       if(hasSaved()){flash(r,c);restoreSaved(c,ui.act,ui.shift||evoPg,ui.sel);return;}
       if(evoPg){only=null;DEF_BTN[c][1]();sync();flash(r,c);toast('ALL DEFAULT: ALL TRACKS (UNDO = BACK)',2500);return;}
-      onTracks(()=>DEF_BTN[c][1]());flash(r,c);toast(catNow(c),2500);}}
+      onTracks(()=>DEF_BTN[c][1]());flash(r,c);toast(catNow(c,true),2500);}}
   render();}
 /* MUTATE / DEFAULT pads: the new value of the selected track on the bottom line, ALL in front with SHIFT (Lef 22 nov) */
-function catNow(c){const t=tracks[ui.sel],P=v=>Math.round(v/127*100)+'%',T='T'+(ui.sel+1)+' ';
-  const v=c===0?'NEW SOUND':c===1?(t.gen===4?'ALG.G '+(t.grv==null?'----':GROOVES[t.grv][0]):ALGO_N[algoOf(t)]+(t.gen===6?' LEN.R '+rlenOf(t):''))+' DENS '+Math.round(t.dens/7*100)+'%'
+function catNow(c,def){const t=tracks[ui.sel],P=v=>Math.round(v/127*100)+'%',T='T'+(ui.sel+1)+' ';
+  const v=c===0?(def?'DEFAULT SOUND':'NEW SOUND'):c===1?(t.gen===4?'ALG.G '+(t.grv==null?'----':GROOVES[t.grv][0]):ALGO_N[algoOf(t)]+(t.gen===6?' LEN.R '+rlenOf(t):''))+' DENS '+Math.round(t.dens/7*100)+'%'
     :c===2?'PITCH RANGE '+(pRange(t)?(pRange(t)===36?'FULL':pRange(t)):'OFF'):c===3?'LENGTH '+t.len:c===4?'FX '+FX[t.slot[0]][0]+' + '+FX[t.slot[1]][0]
     :c===5?'PROB '+P(t.v.pat[3]):c===6?'CHAOS '+P(t.v.chs[0]):'ALL DEFAULT';
-  return(ui.shift?'ALL: ':'')+(c===7?v:T+v);}
+  /* with SHIFT the pad did every track: no track name and no value of one track (1.0.63, Lef 2 jan) */
+  return c===7?v:ui.shift?'ALL '+(def?'DEFAULT ':'NEW ')+MUT_BTN[c][0]:T+v;}
 /* ALL ENGINE / ALL TRIGGERS: a track's value of the picked parameter, as the page shows it */
 function allValS(tr){const p=page(),v=(([a,i])=>a[i])(allArr(tr,p));
   return p.key==='pat'?patShow(tr,pdi(p,allPar()),v):allVD(p)?(v===64?'0':(v>64?'+':'-')+Math.round(Math.abs(v-64)/63*100)+'%'):p.key==='macros'&&ui.param===2?filtShow(v):String(v);}

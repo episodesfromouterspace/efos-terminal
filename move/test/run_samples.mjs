@@ -355,7 +355,7 @@ midi(0x90, 3, 0); ticks(3);
   midi(0x90, 79, 127); midi(0x80, 79, 0); ticks(1); ok(E.ui.toast === 'T1 LENGTH ' + E.tracks[0].len, 'MUTATE LENGTH: ' + E.ui.toast);
   midi(0x90, 81, 127); midi(0x80, 81, 0); ticks(1); ok(/^T1 PROB \d+%$/.test(E.ui.toast), 'MUTATE PROB: ' + E.ui.toast);
   midi(0x90, 80, 127); midi(0x80, 80, 0); ticks(1); ok(/^T1 FX \S+ \+ \S+$/.test(E.ui.toast), 'MUTATE FX: ' + E.ui.toast);
-  E.ui.shift = true; midi(0x90, 82, 127); midi(0x80, 82, 0); ticks(1); E.ui.shift = false; ok(/^ALL: T1 CHAOS \d+%$/.test(E.ui.toast), 'SHIFT MUTATE CHAOS: ' + E.ui.toast);
+  E.ui.shift = true; midi(0x90, 82, 127); midi(0x80, 82, 0); ticks(1); E.ui.shift = false; ok(E.ui.toast === 'ALL NEW CHAOS', 'SHIFT MUTATE CHAOS: ' + E.ui.toast);
   midi(0x90, 71, 127); midi(0x80, 71, 0); ticks(1); ok(/^T1 LENGTH/.test(E.ui.toast), 'DEFAULT LENGTH pad (no preset, length 16): ' + E.ui.toast);
   E.tracks.forEach(t => t.v.chs = [0]);
   E.ui.toast = null; E.goPage(2, 0); E.render(); vlog.length = 0;
@@ -1024,5 +1024,14 @@ midi(0x90, 3, 0); ticks(3);
     ok(E.tracks.map(u => u.gen).join() === gens && E.tracks.map(u => u.eng).join() === eng && E.tracks.map(u => u.v.pat[7]).join() === clk && E.tracks.map(u => u.v.stu[0]).join() === stu, 'DATA keeps ALGOs, engines, CLOCK, stutter on ALL RANDOM, GEN ' + g + ': ' + gens + ' > ' + E.tracks.map(u => u.gen).join());
     E.ui.evoOn = 0; E.dataOnOff(false); }
   E.initAll(); ok(M.idx() === 0, 'INIT puts GEN back on ABSTR'); }
+{ /* 1.0.63: a new melody comes with a new RANGE 1..12; locked tracks stay; SHIFT toasts without a track name */
+  E.ui.menu = false; E.ui.shift = false; E.ui.playing = false; E.ui.dataOn = 0; E.ui.evoOn = 0; E.initAll(); E.tracks.forEach(u => u.tlock = false);
+  const rg = u => u.v.pitch[2] === 0 ? 0 : 1 + Math.round((u.v.pitch[2] - 1) / 126 * 35), all = () => E.tracks.map(rg);
+  E.allRandom(); const mel = all().map(x => x > 0), seen = new Set(); let bad = 0;
+  for (let k = 0; k < 120; k++) { E.allRandom(); all().forEach((x, i) => { if (mel[i] ? x < 1 || x > 12 : x !== 0) bad++; else if (x) seen.add(x); }); }
+  ok(mel.some(Boolean) && bad === 0 && seen.size === 12, 'ALL RANDOM: RANGE 1..12 on the melody tracks, drums stay: ' + bad + ' ' + seen.size);
+  const i = mel.indexOf(true); E.tracks[i].tlock = true; const l = JSON.stringify(E.tracks[i]); for (let k = 0; k < 10; k++) E.allRandom(); ok(JSON.stringify(E.tracks[i]) === l, 'a locked track keeps RANGE and melody on ALL RANDOM'); E.tracks[i].tlock = false;
+  E.initAll(); E.allRandom(); E.glob[10] = 127; E.glob[11] = 127; E.glob[12] = E.toV(3, 16); E.glob[13] = 0; E.ui.evoOn = 1; const ev = new Set(); for (let g = 0; g < 16 * 40; g++) { E.evoTick(g); all().forEach((x, j) => { if (mel[j]) ev.add(x); }); } E.ui.evoOn = 0; E.evoTick(0);
+  ok(ev.size > 5 && [...ev].every(x => x >= 1 && x <= 12), 'EVOLVE at EVO.IN 100 % brings a new RANGE 1..12: ' + [...ev].sort((a, b) => a - b)); }
 console.log(fails ? fails + ' FAILED' : 'all ok');
 process.exit(fails ? 1 : 0);
