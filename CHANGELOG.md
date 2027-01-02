@@ -2,6 +2,10 @@
 
 All notable changes to EFOS Terminal are listed here, newest first. The latest build is always in [`latest/`](latest/).
 
+## 1.0.66
+
+No knob is on two PERF pages any more, apart from PROB, DEC.VAR and DEC.ALL. PERFORM 2: DENS, SWING, SCL.M, ROOT.M, GEN; the KEY page is gone. CHAOS stays where you set it: ALL RANDOM, DATA and DATA OFF no longer change it. The DATA modes are renamed: TEST is DRUMS, DPLX is DRONES, SUPER is LOWEND.
+
 ## 1.0.65
 
 New layout of the PERF pages. PERFORM: PROB, COMP, CHAOS, FILTER, DELAY, WASH, DEC.VAR, DEC.ALL. PERFORM 2: EVO.ON, EVO.AM, EVO.IN, DATA, MODE, SPEED, DENS, GEN. New page KEY: SCL.M, ROOT.M, SWING. DEC.VAR is on knob 7 and DEC.ALL on knob 8 on EVOLVE and DATA REC too.

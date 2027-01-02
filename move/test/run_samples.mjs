@@ -621,7 +621,7 @@ midi(0x90, 3, 0); ticks(3);
   E.goPage(E.CATS.findIndex(c => c.name === 'PITCH'), 1); E.render(); E.ui.ownAcc = 0; const was = E.OWN.SCALE.idx(T);
   for (let i = 0; i < 2; i++) E.turn(0, 1); const i2 = E.OWN.SCALE.idx(T); E.turn(0, 1); const i3 = E.OWN.SCALE.idx(T); for (let i = 0; i < 12; i++) E.turn(0, 1); const i4 = E.OWN.SCALE.idx(T);
   ok(i2 === was && i3 === was + 1 && i4 === was + 5, 'SCALE: 3 clicks per scale, no speed-up: ' + [was, i2, i3, i4]);
-  { E.goPage(E.CATS.findIndex(c => c.name === 'PERF'), 5); E.render(); E.ui.ownAcc = 0; E.ui.gAcc = 0; const g0 = Math.floor(E.glob[0] / 128 * 41); for (let i = 0; i < 2; i++) E.turn(0, 1); const g2 = Math.floor(E.glob[0] / 128 * 41); E.turn(0, 1); const g3 = Math.floor(E.glob[0] / 128 * 41); for (let i = 0; i < 12; i++) E.turn(0, 1); const g4 = Math.floor(E.glob[0] / 128 * 41);
+  { E.goPage(E.CATS.findIndex(c => c.name === 'PERF'), 1); E.render(); E.ui.ownAcc = 0; E.ui.gAcc = 0; const g0 = Math.floor(E.glob[0] / 128 * 41); for (let i = 0; i < 2; i++) E.turn(5, 1); const g2 = Math.floor(E.glob[0] / 128 * 41); E.turn(5, 1); const g3 = Math.floor(E.glob[0] / 128 * 41); for (let i = 0; i < 12; i++) E.turn(5, 1); const g4 = Math.floor(E.glob[0] / 128 * 41);
     ok(g2 === g0 && g3 === g0 + 1 && g4 === g0 + 5, 'MAIN SCALE: 3 clicks per scale: ' + [g0, g2, g3, g4]); } }
 { /* ROM player (Lef 9 dec): an .sfz in the sample list loads its region, loop and transpose */
   const D = LIB + '/ROMtest/jv'; wav(D + '/AHH1 Samples/AHH2.wav', 44100, 1, 16, 2, t => Math.sin(2 * Math.PI * 220 * t) * 0.5);
@@ -801,11 +801,13 @@ midi(0x90, 3, 0); ticks(3);
 { /* EVOLVE on PERFORM 2 (Lef 15 dec) */
   E.ui.sel = 0; E.ui.menu = false; E.ui.shift = false; E.goPage(3, 1); E.render();
   const labs = E.knobInfos().map(k => k.lab).join(' ');
-  ok(labs === 'EVOLVE EVO.AM EVO.IN DATA MODE SPEED DENS GEN', 'PERFORM 2 knobs (1.0.65): ' + labs);
+  ok(labs === 'DENS SWING ---- ---- ---- SCL.M ROOT.M GEN', 'PERFORM 2 knobs (1.0.66): ' + labs);
   const at = pg => { E.goPage(3, pg); E.render(); return E.knobInfos().map(k => k.lab).join(' '); };
-  ok(at(0) === 'PROB COMP CHAOS FILTER DELAY WASH DEC.VAR DEC.ALL', 'PERFORM knobs (1.0.65): ' + at(0));
-  ok(/DEC\.VAR DEC\.ALL$/.test(at(2)) && /DEC\.VAR DEC\.ALL$/.test(at(4)), 'DEC.VAR, DEC.ALL on 7, 8 on EVOLVE and DATA REC: ' + at(2) + ' / ' + at(4));
-  ok(/^MAIN\.S MAIN\.R ----|^SCL\.M ROOT\.M /.test(at(5)) && /SWING$/.test(at(5)) && E.cpage().name === 'KEY', 'KEY page: ' + at(5));
+  ok(at(0) === 'PROB COMP CHAOS FILTER DELAY WASH DEC.VAR DEC.ALL', 'PERFORM knobs: ' + at(0));
+  const where = {}; E.CATS[3].pages.forEach((p, i) => { at(i).split(' ').forEach(l => { if (l !== '----') (where[l] = where[l] || []).push(p.name); }); });
+  const dup = Object.keys(where).filter(l => where[l].length > 1).sort().join(' ');
+  ok(dup === 'DEC.ALL DEC.VAR PROB' && E.CATS[3].pages.length === 6, 'PERF: only PROB, DEC.VAR, DEC.ALL on more than one page (Lef 2 jan): ' + dup);
+  E.goPage(3, 1);
   const snap = () => JSON.stringify(E.tracks.map(t => [t.v.macros, t.v.fx, t.v.pat, t.len, t.gen]));
   E.ui.evoOn = 1; E.glob[10] = 127; E.glob[11] = 60; E.glob[12] = E.toV(9, 16);   /* AMOUNT 100 %, INTENS about 50 %, EVERY 8 bars */
   const a = snap(); E.evoTick(0); const b = snap(); E.evoTick(64); const c = snap(); E.evoTick(127); const d = snap(); E.evoTick(128);
@@ -939,7 +941,7 @@ midi(0x90, 3, 0); ticks(3);
   ok(E.tracks.every(u => u.v.macros[7] !== 5), 'EVOLVE page: ALL pad resets all tracks, not only the selected one: ' + E.tracks.map(u => u.v.macros[7]).join()); E.goPage(3, 0); }
 { /* EVOLVE, DATA, DATA REC: the pads below the track row are empty (1.0.18) */
   E.ui.menu = false; E.ui.shift = false; const res = [];
-  for (const [n, pg] of [['EVOLVE', 2], ['DATA', 3], ['DATA REC', 4], ['COMP', 6], ['PERFORM', 0]]) { E.goPage(3, pg); E.render();
+  for (const [n, pg] of [['EVOLVE', 2], ['DATA', 3], ['DATA REC', 4], ['COMP', 5], ['PERFORM', 0]]) { E.goPage(3, pg); E.render();
     let lit = 0, keep = 0; for (let r = 1; r < 4; r++) for (let c = 0; c < 8; c++) if (E.pads[r][c].style.background && E.pads[r][c].style.background !== 'var(--raised)') { if (c === 7 && r >= 2) keep++; else lit++; } res.push(n + ':' + lit + ':' + keep + ':' + E.padsOff(1, 3)); }
   ok(res.slice(0, 3).every(x => /:0:2:true$/.test(x)) && /COMP:0:0:true/.test(res[3]) && /PERFORM:[1-9]/.test(res[4]), 'EVOLVE / DATA / DATA REC: only ENGINES and ALL pads lit, COMP none, PERFORM all: ' + res.join(' ')); }
 { /* TAP TEMPO: taps 500 ms apart give 120 BPM (1.0.28) */
@@ -1007,12 +1009,16 @@ midi(0x90, 3, 0); ticks(3);
       E.tracks.forEach(u => { u.slot.forEach((s, r) => { if (s === 1 && u.v.fx[r * 4 + 1]) o.fold++; }); o.tr++; if (u.v.crv[0] <= 32) o.soft++; });
       o.kits.add(JSON.stringify(E.tracks.map(u => [u.v.macros, u.v.fx, u.slot]))); } return o; };
   const within = (a, lo, hi) => a.every(x => x >= lo && x <= hi);
+  E.tracks.forEach(u => u.v.chs = [50]);
   const A = draws(0, 300); ok(within(A.main, 6, 38) && within(A.wash, 90, 110), 'ABSTR: main PROB 5-30 %, WASH 90-110: ' + [Math.min(...A.main), Math.max(...A.main), Math.min(...A.wash), Math.max(...A.wash)]);
   ok(within(A.pr.flat(), 19, 95), 'ABSTR: track PROB 15-75 %'); ok(A.fold === 0, 'ALL RANDOM: DRIVE FOLD 0: ' + A.fold); ok(A.soft > A.tr * .88 && A.soft < A.tr * .97, 'about 9 of 10 tracks CURVE up to 32 (plus chance): ' + A.soft + '/' + A.tr); ok(A.dat > 0, 'ABSTR: ALGO DATA can take part');
   const R = draws(1, 200); ok(R.main.every(x => x === 95) && R.wash.every(x => x === 5), 'RHYTHM: main PROB 75 %, WASH 5');
   ok(R.pr.every(p => p[0] >= 76 && p[0] <= 95 && p.filter(x => x >= 76).length === 2 && p.filter(x => x >= 45 && x <= 70).length === 3 && p.filter(x => x >= 13 && x <= 38).length === 3), 'RHYTHM: 2 at 60-75, 3 at 35-55, 3 at 10-30');
-  ok(R.dat === 0 && ch().every(x => !x), 'RHYTHM: no ALGO DATA, CHAOS 0');
-  const Y = draws(2, 300); ok(Y.main.every(x => x === 64) && Y.wash.every(x => x === 5) && within(Y.pr.flat(), 19, 95), 'LEGACY: main PROB 50 %, WASH 5, track PROB 15-75 %');
+  ok(R.dat === 0 && ch().every(x => x === 50), 'RHYTHM: no ALGO DATA, CHAOS stays: ' + ch());
+  const Y = draws(2, 300); ok(ch().every(x => x === 50), 'ALL RANDOM never changes CHAOS, in any GEN: ' + ch());
+  for (const g of [0, 1, 2]) { gen(g); E.tracks.forEach(u => u.v.chs = [50]); E.dataOnOff(true); const on = ch().join(); E.allRandom(); E.tracks.forEach(u => u.v.chs = [70]); E.dataOnOff(false); ok(on === '50,50,50,50,50,50,50,50' && ch().every(x => x === 70), 'DATA on and off leave CHAOS, GEN ' + g + ': ' + on + ' / ' + ch()); }
+  const DM = E.OWN['DT.MODE'], dn = [0, 1, 2, 3].map(i => { DM.setIdx(null, i); return DM.show(null, E.glob[15]); }).join(); ok(dn === 'DRUMS,DRONES,LOWEND,SYNTH', 'DATA MODE names: ' + dn); DM.setIdx(null, 0);
+  gen(2); ok(Y.main.every(x => x === 64) && Y.wash.every(x => x === 5) && within(Y.pr.flat(), 19, 95), 'LEGACY: main PROB 50 %, WASH 5, track PROB 15-75 %');
   ok(Y.kits.size < 200 && A.kits.size === 300, 'LEGACY repeats (short loop), ABSTR does not: ' + Y.kits.size + ' ' + A.kits.size);
   /* EVOLVE */
   const evo = (g, inten) => { E.initAll(); gen(g); E.tracks.forEach(u => u.v.chs[0] = 100); E.perf[6] = 0; E.perf[7] = 127; E.glob[10] = 127; E.glob[11] = inten; E.glob[12] = E.toV(3, 16); E.glob[13] = 0; E.ui.evoOn = 1; const o = { ch: 0, out: 0, w: new Set() };
