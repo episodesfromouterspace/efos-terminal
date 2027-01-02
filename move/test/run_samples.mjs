@@ -72,7 +72,7 @@ globalThis.__os = { S_IFMT: 0o170000, S_IFDIR: 0o040000,
   remove(p) { try { fs.unlinkSync(mp(p)); return 0; } catch (e) { return -1; } } };
 const src = fs.readFileSync(path.resolve('move/dist/efos/ui.js'), 'utf8')
   .replace("import * as _std from 'std';", 'const _std = globalThis.__std;').replace("import * as _os from 'os';", 'const _os = globalThis.__os;')
-  + '\nglobalThis.__efos = { setPlaying: v => setPlaying(v), m2v, dataRec, dataRecTick, engApply, getBpm: () => bpm, dataRecApply, tapTempo, DT_POOL: dtPoolE(), evoEngines, pads, padsOff, dataOnOff, radFindDo, radResIn, radResGo, typeBack, typeStr, radPend, stopStep, stU, liveHit, TQ, trackState, rowPad, capDown: () => capDown(), capUp: () => capUp(), held0, engPad: r => engPad(r), allRandom: () => allRandom(), ROLES, texE, isTex, preSnap, evoTick, wtRndTick, wrnv, glob, smE, gen, setLen, ALGOS, preStore, preRemove, presetInit, SCALES, engRnd, destNow, destAlso, trackState, ALGO_N, sync, hitMark, hitLit, HIT_MS, HIT_GAP, wtFiles: () => wtFiles, wtSlotFor: n => wtSlotFor(n), _wt, WAVE, tracks, ui, _sm, toV, presets, preSnap, nosel: () => _nosel, pageBy, goPage, initAll, SNARE, snareAlgo, knobInfos, cpage, pgVis, jogPress, condName, turn, menuBack, MENU_ITEMS, bufSrcRows: () => bufSrcRows(), SAMPLE, preDirty: () => preDirty(), preTick, lpList, ENGINES, render, trackP, OWN, kSpec, knobTouch: _knobTouch, glob, snA, FXPG, FX_LIB, fxLib, padFx: c => padFx(c), gen: t => gen(t), lisSrc: t => lisSrc(t), statusNow: () => status(), ACID, copyDown: () => copyDown(), copyUp: () => copyUp(), destListAll: t => destListAll(t), fxHead: (t, p) => fxHead(t, p), wwv: t => wwv(t), l3v: t => l3v(t), wtOst: v => wtOst(v), setLen: (t, n) => setLen(t, n), lenV: n => lenV(n), pLen: t => pLen(t), dn: (l, t) => dn(l, t), CATS, DN, ENG_GRP, FX, trackKey: c => trackKey(c), delDown: () => delDown(), delUp: () => delUp(), DEL_ROWS, padDown: (r, c) => padDown(r, c), rowPad: c => rowPad(c), preTick: g => preTick(g), altNow: t => altNow(t), fillNow: t => fillNow(t), muteDown: () => muteDown(), muteUp: () => muteUp(), setShift: v => setShift(v), condOk: () => condOk(), condOpen: () => condOpen(), padUp: (r, c) => padUp(r, c), trackState: t => trackState(t), lastBar: () => lastBar(), PADS, stepClick: i => stepClick(i), toastNow: () => ui.toast, condHint: () => condHint(), tw: s => tw(s), moveBat: () => _moveBat(), migTracks: a => migTracks(a), stepPageBy: d => stepPageBy(d), RPTS, rndLength: () => rndLength(), preRef: () => preRef(), saveState: () => saveState(), loadState: () => loadState(), preDirtyNow: () => { _cmpT = 0; return preDirty(); }, presetNewInit: () => presetNewInit(), nebSound: (t, r) => nebSound(t, r), nebSrc: t => nebSrc(t), toV, saverStart, drawSaver: () => drawSaver(), SAVERS, set, ctlSet, ctlNew, ctlLoad, ctlPrePress, ctlPreRows, ctlMidi, renameDo: n => renameDo(n), CTL_DEV, turn, setSave: () => setSave(), radioSt: () => radioSt, radPadDown, radPadUp, radMenuOpen, radMenuGo, radFindOpen, radFindDo, smRadio, smv, typeStr, smNoIn, fromCore };\n';
+  + '\nglobalThis.__efos = { perf, setPlaying: v => setPlaying(v), m2v, dataRec, dataRecTick, engApply, getBpm: () => bpm, dataRecApply, tapTempo, DT_POOL: dtPoolE(), evoEngines, pads, padsOff, dataOnOff, radFindDo, radResIn, radResGo, typeBack, typeStr, radPend, stopStep, stU, liveHit, TQ, trackState, rowPad, capDown: () => capDown(), capUp: () => capUp(), held0, engPad: r => engPad(r), allRandom: () => allRandom(), ROLES, texE, isTex, preSnap, evoTick, wtRndTick, wrnv, glob, smE, gen, setLen, ALGOS, preStore, preRemove, presetInit, SCALES, engRnd, destNow, destAlso, trackState, ALGO_N, sync, hitMark, hitLit, HIT_MS, HIT_GAP, wtFiles: () => wtFiles, wtSlotFor: n => wtSlotFor(n), _wt, WAVE, tracks, ui, _sm, toV, presets, preSnap, nosel: () => _nosel, pageBy, goPage, initAll, SNARE, snareAlgo, knobInfos, cpage, pgVis, jogPress, condName, turn, menuBack, MENU_ITEMS, bufSrcRows: () => bufSrcRows(), SAMPLE, preDirty: () => preDirty(), preTick, lpList, ENGINES, render, trackP, OWN, kSpec, knobTouch: _knobTouch, glob, snA, FXPG, FX_LIB, fxLib, padFx: c => padFx(c), gen: t => gen(t), lisSrc: t => lisSrc(t), statusNow: () => status(), ACID, copyDown: () => copyDown(), copyUp: () => copyUp(), destListAll: t => destListAll(t), fxHead: (t, p) => fxHead(t, p), wwv: t => wwv(t), l3v: t => l3v(t), wtOst: v => wtOst(v), setLen: (t, n) => setLen(t, n), lenV: n => lenV(n), pLen: t => pLen(t), dn: (l, t) => dn(l, t), CATS, DN, ENG_GRP, FX, trackKey: c => trackKey(c), delDown: () => delDown(), delUp: () => delUp(), DEL_ROWS, padDown: (r, c) => padDown(r, c), rowPad: c => rowPad(c), preTick: g => preTick(g), altNow: t => altNow(t), fillNow: t => fillNow(t), muteDown: () => muteDown(), muteUp: () => muteUp(), setShift: v => setShift(v), condOk: () => condOk(), condOpen: () => condOpen(), padUp: (r, c) => padUp(r, c), trackState: t => trackState(t), lastBar: () => lastBar(), PADS, stepClick: i => stepClick(i), toastNow: () => ui.toast, condHint: () => condHint(), tw: s => tw(s), moveBat: () => _moveBat(), migTracks: a => migTracks(a), stepPageBy: d => stepPageBy(d), RPTS, rndLength: () => rndLength(), preRef: () => preRef(), saveState: () => saveState(), loadState: () => loadState(), preDirtyNow: () => { _cmpT = 0; return preDirty(); }, presetNewInit: () => presetNewInit(), nebSound: (t, r) => nebSound(t, r), nebSrc: t => nebSrc(t), toV, saverStart, drawSaver: () => drawSaver(), SAVERS, set, ctlSet, ctlNew, ctlLoad, ctlPrePress, ctlPreRows, ctlMidi, renameDo: n => renameDo(n), CTL_DEV, turn, setSave: () => setSave(), radioSt: () => radioSt, radPadDown, radPadUp, radMenuOpen, radMenuGo, radFindOpen, radFindDo, smRadio, smv, typeStr, smNoIn, fromCore };\n';
 fs.writeFileSync(path.join(out, 'ui-node.mjs'), src);
 await import(pathToFileURL(path.join(out, 'ui-node.mjs')).href);
 const E = globalThis.__efos, ticks = n => { for (let i = 0; i < n; i++) globalThis.tick(); }, midi = (a, b, c) => globalThis.onMidiMessageInternal([a, b, c]);
@@ -355,7 +355,7 @@ midi(0x90, 3, 0); ticks(3);
   midi(0x90, 79, 127); midi(0x80, 79, 0); ticks(1); ok(E.ui.toast === 'T1 LENGTH ' + E.tracks[0].len, 'MUTATE LENGTH: ' + E.ui.toast);
   midi(0x90, 81, 127); midi(0x80, 81, 0); ticks(1); ok(/^T1 PROB \d+%$/.test(E.ui.toast), 'MUTATE PROB: ' + E.ui.toast);
   midi(0x90, 80, 127); midi(0x80, 80, 0); ticks(1); ok(/^T1 FX \S+ \+ \S+$/.test(E.ui.toast), 'MUTATE FX: ' + E.ui.toast);
-  E.ui.shift = true; midi(0x90, 82, 127); midi(0x80, 82, 0); ticks(1); E.ui.shift = false; ok(/^ALL: T1 CHAOS \d+%$/.test(E.ui.toast), 'SHIFT MUTATE CHAOS: ' + E.ui.toast);
+  E.ui.shift = true; midi(0x90, 82, 127); midi(0x80, 82, 0); ticks(1); E.ui.shift = false; ok(E.ui.toast === 'ALL NEW CHAOS', 'SHIFT MUTATE CHAOS: ' + E.ui.toast);
   midi(0x90, 71, 127); midi(0x80, 71, 0); ticks(1); ok(/^T1 LENGTH/.test(E.ui.toast), 'DEFAULT LENGTH pad (no preset, length 16): ' + E.ui.toast);
   E.tracks.forEach(t => t.v.chs = [0]);
   E.ui.toast = null; E.goPage(2, 0); E.render(); vlog.length = 0;
@@ -621,7 +621,7 @@ midi(0x90, 3, 0); ticks(3);
   E.goPage(E.CATS.findIndex(c => c.name === 'PITCH'), 1); E.render(); E.ui.ownAcc = 0; const was = E.OWN.SCALE.idx(T);
   for (let i = 0; i < 2; i++) E.turn(0, 1); const i2 = E.OWN.SCALE.idx(T); E.turn(0, 1); const i3 = E.OWN.SCALE.idx(T); for (let i = 0; i < 12; i++) E.turn(0, 1); const i4 = E.OWN.SCALE.idx(T);
   ok(i2 === was && i3 === was + 1 && i4 === was + 5, 'SCALE: 3 clicks per scale, no speed-up: ' + [was, i2, i3, i4]);
-  { E.goPage(E.CATS.findIndex(c => c.name === 'PERF'), 1); E.render(); E.ui.ownAcc = 0; E.ui.gAcc = 0; const g0 = Math.floor(E.glob[0] / 128 * 41); for (let i = 0; i < 2; i++) E.turn(1, 1); const g2 = Math.floor(E.glob[0] / 128 * 41); E.turn(1, 1); const g3 = Math.floor(E.glob[0] / 128 * 41); for (let i = 0; i < 12; i++) E.turn(1, 1); const g4 = Math.floor(E.glob[0] / 128 * 41);
+  { E.goPage(E.CATS.findIndex(c => c.name === 'PERF'), 1); E.render(); E.ui.ownAcc = 0; E.ui.gAcc = 0; const g0 = Math.floor(E.glob[0] / 128 * 41); for (let i = 0; i < 2; i++) E.turn(5, 1); const g2 = Math.floor(E.glob[0] / 128 * 41); E.turn(5, 1); const g3 = Math.floor(E.glob[0] / 128 * 41); for (let i = 0; i < 12; i++) E.turn(5, 1); const g4 = Math.floor(E.glob[0] / 128 * 41);
     ok(g2 === g0 && g3 === g0 + 1 && g4 === g0 + 5, 'MAIN SCALE: 3 clicks per scale: ' + [g0, g2, g3, g4]); } }
 { /* ROM player (Lef 9 dec): an .sfz in the sample list loads its region, loop and transpose */
   const D = LIB + '/ROMtest/jv'; wav(D + '/AHH1 Samples/AHH2.wav', 44100, 1, 16, 2, t => Math.sin(2 * Math.PI * 220 * t) * 0.5);
@@ -801,7 +801,13 @@ midi(0x90, 3, 0); ticks(3);
 { /* EVOLVE on PERFORM 2 (Lef 15 dec) */
   E.ui.sel = 0; E.ui.menu = false; E.ui.shift = false; E.goPage(3, 1); E.render();
   const labs = E.knobInfos().map(k => k.lab).join(' ');
-  ok(/^\S+ SCL\.M ROOT\.M /.test(labs), 'PERFORM 2 knobs (1.0.20): ' + labs);
+  ok(labs === 'DENS SWING ---- ---- ---- SCL.M ROOT.M GEN', 'PERFORM 2 knobs (1.0.66): ' + labs);
+  const at = pg => { E.goPage(3, pg); E.render(); return E.knobInfos().map(k => k.lab).join(' '); };
+  ok(at(0) === 'PROB COMP CHAOS FILTER DELAY WASH DEC.VAR DEC.ALL', 'PERFORM knobs: ' + at(0));
+  const where = {}; E.CATS[3].pages.forEach((p, i) => { at(i).split(' ').forEach(l => { if (l !== '----') (where[l] = where[l] || []).push(p.name); }); });
+  const dup = Object.keys(where).filter(l => where[l].length > 1).sort().join(' ');
+  ok(dup === 'DEC.ALL DEC.VAR PROB' && E.CATS[3].pages.length === 6, 'PERF: only PROB, DEC.VAR, DEC.ALL on more than one page (Lef 2 jan): ' + dup);
+  E.goPage(3, 1);
   const snap = () => JSON.stringify(E.tracks.map(t => [t.v.macros, t.v.fx, t.v.pat, t.len, t.gen]));
   E.ui.evoOn = 1; E.glob[10] = 127; E.glob[11] = 60; E.glob[12] = E.toV(9, 16);   /* AMOUNT 100 %, INTENS about 50 %, EVERY 8 bars */
   const a = snap(); E.evoTick(0); const b = snap(); E.evoTick(64); const c = snap(); E.evoTick(127); const d = snap(); E.evoTick(128);
@@ -992,5 +998,49 @@ midi(0x90, 3, 0); ticks(3);
   const C = ['/8', '/4', '/3', '/2', '1'];
   for (const dir of [-1, 1]) for (let k = 0, x0 = (n = 0); k < (dir < 0 ? 23 : 25); k++) { E.turn(2, dir); n++; const x = E.knobInfos()[2].txt; if (x !== C[Math.floor(E.tracks[0].v.pat[7] / 128 * 8)]) bad++; if (x !== last) { seen.push(x); gaps.push(n); n = 0; last = x; } }
   ok(bad === 0 && seen.join() === '/2,/3,/4,/8,/4,/3,/2,1', 'DATA SPEED: screen = real clock: ' + seen.join() + ' ' + bad); ok(gaps.every(g => g === 5), 'DATA SPEED: 5 clicks per value, also the first step back: ' + gaps.join()); E.dataOnOff(false); }
+{ /* 1.0.62: GEN ABSTR / RHYTHM / LEGACY, main PROB and WASH, EVOLVE and CHAOS, FOLD 0, soft noise, DATA stays on ALL RANDOM */
+  E.ui.menu = false; E.ui.shift = false; E.ui.playing = false; E.ui.dataOn = 0; E.ui.evoOn = 0; E.initAll(); E.tracks.forEach(u => u.tlock = false);
+  const M = E.OWN['GEN'], gen = i => M.setIdx(E.tracks[0], i), nm = () => M.show(null, E.glob[27]);
+  ok(M.idx() === 0 && nm() === 'ABSTR', 'GEN starts on ABSTR'); const names = [0, 1, 2].map(i => { gen(i); return nm(); }).join(); ok(names === 'ABSTR,RHYTHM,LEGACY', 'GEN values: ' + names); gen(0);
+  E.goPage(3, 1); const L = E.knobInfos().map(k => k.lab); ok(L[7] === 'GEN' && L[3] !== 'GEN', 'PERFORM 2 knob 8 is GEN: ' + L.join());
+  const pr = () => E.tracks.map(u => u.v.pat[3]), ch = () => E.tracks.map(u => u.v.chs[0]);
+  const draws = (g, n) => { gen(g); const o = { main: [], wash: [], pr: [], fold: 0, dat: 0, kits: new Set(), soft: 0, tr: 0 };
+    for (let k = 0; k < n; k++) { E.allRandom(); o.main.push(E.perf[7]); o.wash.push(E.perf[6]); o.pr.push(pr()); o.dat += E.tracks.filter(u => u.gen === 20).length;
+      E.tracks.forEach(u => { u.slot.forEach((s, r) => { if (s === 1 && u.v.fx[r * 4 + 1]) o.fold++; }); o.tr++; if (u.v.crv[0] <= 32) o.soft++; });
+      o.kits.add(JSON.stringify(E.tracks.map(u => [u.v.macros, u.v.fx, u.slot]))); } return o; };
+  const within = (a, lo, hi) => a.every(x => x >= lo && x <= hi);
+  E.tracks.forEach(u => u.v.chs = [50]);
+  const A = draws(0, 300); ok(within(A.main, 6, 38) && within(A.wash, 90, 110), 'ABSTR: main PROB 5-30 %, WASH 90-110: ' + [Math.min(...A.main), Math.max(...A.main), Math.min(...A.wash), Math.max(...A.wash)]);
+  ok(within(A.pr.flat(), 19, 95), 'ABSTR: track PROB 15-75 %'); ok(A.fold === 0, 'ALL RANDOM: DRIVE FOLD 0: ' + A.fold); ok(A.soft > A.tr * .88 && A.soft < A.tr * .97, 'about 9 of 10 tracks CURVE up to 32 (plus chance): ' + A.soft + '/' + A.tr); ok(A.dat > 0, 'ABSTR: ALGO DATA can take part');
+  const R = draws(1, 200); ok(R.main.every(x => x === 95) && R.wash.every(x => x === 5), 'RHYTHM: main PROB 75 %, WASH 5');
+  ok(R.pr.every(p => p[0] >= 76 && p[0] <= 95 && p.filter(x => x >= 76).length === 2 && p.filter(x => x >= 45 && x <= 70).length === 3 && p.filter(x => x >= 13 && x <= 38).length === 3), 'RHYTHM: 2 at 60-75, 3 at 35-55, 3 at 10-30');
+  ok(R.dat === 0 && ch().every(x => x === 50), 'RHYTHM: no ALGO DATA, CHAOS stays: ' + ch());
+  const Y = draws(2, 300); ok(ch().every(x => x === 50), 'ALL RANDOM never changes CHAOS, in any GEN: ' + ch());
+  for (const g of [0, 1, 2]) { gen(g); E.tracks.forEach(u => u.v.chs = [50]); E.dataOnOff(true); const on = ch().join(); E.allRandom(); E.tracks.forEach(u => u.v.chs = [70]); E.dataOnOff(false); ok(on === '50,50,50,50,50,50,50,50' && ch().every(x => x === 70), 'DATA on and off leave CHAOS, GEN ' + g + ': ' + on + ' / ' + ch()); }
+  const DM = E.OWN['DT.MODE'], dn = [0, 1, 2, 3].map(i => { DM.setIdx(null, i); return DM.show(null, E.glob[15]); }).join(); ok(dn === 'DRUMS,DRONES,LOWEND,SYNTH', 'DATA MODE names: ' + dn); DM.setIdx(null, 0);
+  gen(2); ok(Y.main.every(x => x === 64) && Y.wash.every(x => x === 5) && within(Y.pr.flat(), 19, 95), 'LEGACY: main PROB 50 %, WASH 5, track PROB 15-75 %');
+  ok(Y.kits.size < 200 && A.kits.size === 300, 'LEGACY repeats (short loop), ABSTR does not: ' + Y.kits.size + ' ' + A.kits.size);
+  /* EVOLVE */
+  const evo = (g, inten) => { E.initAll(); gen(g); E.tracks.forEach(u => u.v.chs[0] = 100); E.perf[6] = 0; E.perf[7] = 127; E.glob[10] = 127; E.glob[11] = inten; E.glob[12] = E.toV(3, 16); E.glob[13] = 0; E.ui.evoOn = 1; const o = { ch: 0, out: 0, w: new Set() };
+    for (let g2 = 0; g2 < 16 * 40; g2++) { E.evoTick(g2); if (ch().some(x => x !== 100)) o.ch++; if (g === 0) { if (E.perf[6] < 70 || E.perf[6] > 115 || E.perf[7] !== 127) o.out++; o.w.add(E.perf[6]); } } E.ui.evoOn = 0; E.evoTick(0); return o; };
+  for (const g of [0, 1, 2]) { const o = evo(g, 127); ok(o.ch === 0, 'EVOLVE never changes CHAOS, GEN ' + g + ': ' + o.ch);
+    ok(pr().every(x => x === 127) && E.perf[7] === 127, 'EVOLVE leaves the track PROB and the main PROB, GEN ' + g + ': ' + pr() + ' ' + E.perf[7]);
+    if (g === 0) ok(o.out === 0 && o.w.size > 5, 'ABSTR: EVOLVE moves WASH 70-115: ' + o.out + ' ' + o.w.size); else ok(E.perf[6] === 0, 'EVOLVE leaves WASH, GEN ' + g); }
+  { E.initAll(); gen(0); E.glob[10] = 127; E.glob[11] = 127; E.glob[12] = E.toV(7, 16); E.glob[13] = 0; E.ui.evoOn = 1; for (let g = 0; g < 8; g++) E.evoTick(g); E.perf[6] = 3; for (let g = 8; g < 15; g++) E.evoTick(g); ok(E.perf[6] === 3, 'a WASH you turn is left alone for the round: ' + E.perf[6]); E.ui.evoOn = 0; E.evoTick(0); }
+  /* ALL RANDOM keeps DATA and EVOLVE as they are, and DATA keeps its ALGOs */
+  for (const g of [0, 1, 2]) { E.initAll(); gen(g); E.glob[16] = E.toV(2, 8); E.dataOnOff(true); E.ui.evoOn = 1; const gens = E.tracks.map(u => u.gen).join(), eng = E.tracks.map(u => u.eng).join(), clk = E.tracks.map(u => u.v.pat[7]).join(), stu = E.tracks.map(u => u.v.stu[0]).join();
+    E.allRandom(); ok(E.ui.dataOn === 1 && E.ui.evoOn === 1, 'ALL RANDOM leaves DATA and EVOLVE on, GEN ' + g);
+    ok(E.tracks.map(u => u.gen).join() === gens && E.tracks.map(u => u.eng).join() === eng && E.tracks.map(u => u.v.pat[7]).join() === clk && E.tracks.map(u => u.v.stu[0]).join() === stu, 'DATA keeps ALGOs, engines, CLOCK, stutter on ALL RANDOM, GEN ' + g + ': ' + gens + ' > ' + E.tracks.map(u => u.gen).join());
+    E.ui.evoOn = 0; E.dataOnOff(false); }
+  E.initAll(); ok(M.idx() === 0, 'INIT puts GEN back on ABSTR'); }
+{ /* 1.0.63: a new melody comes with a new RANGE 1..12; locked tracks stay; SHIFT toasts without a track name */
+  E.ui.menu = false; E.ui.shift = false; E.ui.playing = false; E.ui.dataOn = 0; E.ui.evoOn = 0; E.initAll(); E.tracks.forEach(u => u.tlock = false);
+  const rg = u => u.v.pitch[2] === 0 ? 0 : 1 + Math.round((u.v.pitch[2] - 1) / 126 * 35), all = () => E.tracks.map(rg);
+  E.allRandom(); const mel = all().map(x => x > 0), seen = new Set(); let bad = 0;
+  for (let k = 0; k < 120; k++) { E.allRandom(); all().forEach((x, i) => { if (mel[i] ? x < 1 || x > 12 : x !== 0) bad++; else if (x) seen.add(x); }); }
+  ok(mel.some(Boolean) && bad === 0 && seen.size === 12, 'ALL RANDOM: RANGE 1..12 on the melody tracks, drums stay: ' + bad + ' ' + seen.size);
+  const i = mel.indexOf(true); E.tracks[i].tlock = true; const l = JSON.stringify(E.tracks[i]); for (let k = 0; k < 10; k++) E.allRandom(); ok(JSON.stringify(E.tracks[i]) === l, 'a locked track keeps RANGE and melody on ALL RANDOM'); E.tracks[i].tlock = false;
+  E.initAll(); E.allRandom(); E.glob[10] = 127; E.glob[11] = 127; E.glob[12] = E.toV(3, 16); E.glob[13] = 0; E.ui.evoOn = 1; const ev = new Set(); for (let g = 0; g < 16 * 40; g++) { E.evoTick(g); all().forEach((x, j) => { if (mel[j]) ev.add(x); }); } E.ui.evoOn = 0; E.evoTick(0);
+  ok(ev.size > 5 && [...ev].every(x => x >= 1 && x <= 12), 'EVOLVE at EVO.IN 100 % brings a new RANGE 1..12: ' + [...ev].sort((a, b) => a - b)); }
 console.log(fails ? fails + ' FAILED' : 'all ok');
 process.exit(fails ? 1 : 0);
